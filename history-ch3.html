@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSEB Class 12 History • Chapter 3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 84px;
+      z-index: 40;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    .quote {
+      background: #fefce8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      border-radius: 6px;
+      color: #713f12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--primary-light); color: var(--primary); }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .exp-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <a href="index.html" class="back-link" data-pa="← ਸਾਰੇ ਪਾਠ (Home)" data-en="← All Chapters (Home)">← ਸਾਰੇ ਪਾਠ (Home)</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">Switch to English</button>
+  </div>
+  <h1 data-pa="ਪਾਠ 3: 16ਵੀਂ ਸਦੀ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਪੰਜਾਬ ਦੀ ਸਥਿਤੀ" data-en="Chapter 3: Punjab in the Early 16th Century">ਪਾਠ 3: 16ਵੀਂ ਸਦੀ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਪੰਜਾਬ ਦੀ ਸਥਿਤੀ</h1>
+  <p data-pa="PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ" data-en="PSEB Class 12 • History of the Punjab">PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes', this)" data-pa="📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ" data-en="📖 Revision Notes">📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)" data-pa="📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)" data-en="📝 Practice Quiz (15 Qs)">📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)</button>
+</div>
+
+<div class="container">
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section active">
+    <div class="card">
+      <h2 data-pa="1. ਰਾਜਨੀਤਿਕ ਸਥਿਤੀ ਅਤੇ ਲੋਧੀ ਸ਼ਾਸਕ" data-en="1. Political Condition & Lodi Rulers">1. ਰਾਜਨੀਤਿਕ ਸਥਿਤੀ ਅਤੇ ਲੋਧੀ ਸ਼ਾਸਕ</h2>
+      <table>
+        <tr>
+          <th data-pa="ਸ਼ਾਸਕ / ਗਵਰਨਰ" data-en="Ruler / Governor">ਸ਼ਾਸਕ / ਗਵਰਨਰ</th>
+          <th data-pa="ਮੁੱਖ ਤੱਥ ਅਤੇ ਨੀਤੀਆਂ" data-en="Key Facts & Policies">ਮੁੱਖ ਤੱਥ ਅਤੇ ਨੀਤੀਆਂ</th>
+        </tr>
+        <tr>
+          <td data-pa="<b>ਬਹਿਲੋਲ ਲੋਧੀ</b><br>(1451–1489)" data-en="<b>Bahlul Lodi</b><br>(1451–1489)"><b>ਬਹਿਲੋਲ ਲੋਧੀ</b><br>(1451–1489)</td>
+          <td data-pa="ਲੋਧੀ ਵੰਸ਼ ਦੀ ਨੀਂਹ ਰੱਖੀ (1451); ਅਫ਼ਗਾਨ ਸਰਦਾਰਾਂ ਨੂੰ ਖੁਸ਼ ਕਰਨ ਦੀ ਨੀਤੀ ਅਪਣਾਈ।" data-en="Founded Lodi dynasty (1451); policy of appeasing Afghan nobles.">ਲੋਧੀ ਵੰਸ਼ ਦੀ ਨੀਂਹ ਰੱਖੀ (1451); ਅਫ਼ਗਾਨ ਸਰਦਾਰਾਂ ਨੂੰ ਖੁਸ਼ ਕਰਨ ਦੀ ਨੀਤੀ ਅਪਣਾਈ।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>ਸਿਕੰਦਰ ਲੋਧੀ</b><br>(1489–1517)" data-en="<b>Sikandar Lodi</b><br>(1489–1517)"><b>ਸਿਕੰਦਰ ਲੋਧੀ</b><br>(1489–1517)</td>
+          <td data-pa="ਅਸਲੀ ਨਾਮ: <b>ਨਿਜ਼ਾਮ ਖ਼ਾਨ</b>। ਹਿੰਦੂਆਂ ਪ੍ਰਤੀ ਕੱਟੜ: ਮੰਦਰ ਢਾਹੇ, ਨਾਈਆਂ ਨੂੰ ਹਿੰਦੂਆਂ ਦੇ ਵਾਲ/ਦਾੜ੍ਹੀ ਕੱਟਣ ਤੋਂ ਰੋਕਿਆ, ਜ਼ਬਰਦਸਤੀ ਧਰਮ ਪਰਿਵਰਤਨ।" data-en="Real name: <b>Nizam Khan</b>. Bigoted toward Hindus: destroyed temples, banned barbers from shaving Hindus, forced conversions.">ਅਸਲੀ ਨਾਮ: <b>ਨਿਜ਼ਾਮ ਖ਼ਾਨ</b>। ਹਿੰਦੂਆਂ ਪ੍ਰਤੀ ਕੱਟੜ: ਮੰਦਰ ਢਾਹੇ, ਨਾਈਆਂ ਨੂੰ ਹਿੰਦੂਆਂ ਦੇ ਵਾਲ/ਦਾੜ੍ਹੀ ਕੱਟਣ ਤੋਂ ਰੋਕਿਆ, ਜ਼ਬਰਦਸਤੀ ਧਰਮ ਪਰਿਵਰਤਨ।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>ਇਬਰਾਹਿਮ ਲੋਧੀ</b><br>(1517–1526)" data-en="<b>Ibrahim Lodi</b><br>(1517–1526)"><b>ਇਬਰਾਹਿਮ ਲੋਧੀ</b><br>(1517–1526)</td>
+          <td data-pa="ਹੰਕਾਰੀ ਤੇ ਸ਼ੱਕੀ; ਅਫ਼ਗਾਨ ਸਰਦਾਰਾਂ ਪ੍ਰਤੀ ਸਖ਼ਤ ਵਿਵਹਾਰ ਕਾਰਨ ਵਿਦਰੋਹ ਹੋਏ।" data-en="Arrogant and suspicious; harsh treatment of Afghan nobles sparked rebellions.">ਹੰਕਾਰੀ ਤੇ ਸ਼ੱਕੀ; ਅਫ਼ਗਾਨ ਸਰਦਾਰਾਂ ਪ੍ਰਤੀ ਸਖ਼ਤ ਵਿਵਹਾਰ ਕਾਰਨ ਵਿਦਰੋਹ ਹੋਏ।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ</b><br>(1500–1525)" data-en="<b>Daulat Khan Lodi</b><br>(1500–1525)"><b>ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ</b><br>(1500–1525)</td>
+          <td data-pa="ਪੰਜਾਬ ਦਾ ਗਵਰਨਰ (ਤਾਤਾਰ ਖ਼ਾਨ ਦਾ ਪੁੱਤਰ); ਪੁੱਤਰ ਦਿਲਾਵਰ ਖ਼ਾਨ ਨਾਲ ਹੋਏ ਦੁਰਵਿਵਹਾਰ ਕਾਰਨ ਇਬਰਾਹਿਮ ਵਿਰੁੱਧ <b>ਬਾਬਰ ਨੂੰ ਸੱਦਾ ਦਿੱਤਾ</b>।" data-en="Governor of Punjab (Tatar Khan's son); invited <b>Babur</b> against Ibrahim after his son Dilawar Khan was humiliated.">ਪੰਜਾਬ ਦਾ ਗਵਰਨਰ (ਤਾਤਾਰ ਖ਼ਾਨ ਦਾ ਪੁੱਤਰ); ਪੁੱਤਰ ਦਿਲਾਵਰ ਖ਼ਾਨ ਨਾਲ ਹੋਏ ਦੁਰਵਿਵਹਾਰ ਕਾਰਨ ਇਬਰਾਹਿਮ ਵਿਰੁੱਧ <b>ਬਾਬਰ ਨੂੰ ਸੱਦਾ ਦਿੱਤਾ</b>।</td>
+        </tr>
+      </table>
+      <div class="quote" data-pa="ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ (ਵਾਰ ਮਾਝ): 'ਕਲਿ ਕਾਤੀ ਰਾਜੇ ਕਾਸਾਈ ਧਰਮੁ ਪੰਖ ਕਰਿ ਉਡਰਿਆ, ਕੂੜੁ ਅਮਾਵਸ ਸਚੁ ਚੰਦ੍ਰਮਾ ਦੀਸੈ ਨਾਹੀ ਕਹ ਚੜਿਆ।'" data-en="Sri Guru Nanak Dev Ji (Vaar Majh): 'This age is a knife, kings are butchers; righteousness has taken wings and flown.'">ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ (ਵਾਰ ਮਾਝ): "ਕਲਿ ਕਾਤੀ ਰਾਜੇ ਕਾਸਾਈ ਧਰਮੁ ਪੰਖ ਕਰਿ ਉਡਰਿਆ, ਕੂੜੁ ਅਮਾਵਸ ਸਚੁ ਚੰਦ੍ਰਮਾ ਦੀਸੈ ਨਾਹੀ ਕਹ ਚੜਿਆ।"</div>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="2. ਬਾਬਰ ਦੇ 5 ਹਮਲੇ (1519–1526) ਅਤੇ ਪਾਣੀਪਤ ਦੀ ਲੜਾਈ" data-en="2. Babur's 5 Invasions (1519–1526) & Battle of Panipat">2. ਬਾਬਰ ਦੇ 5 ਹਮਲੇ (1519–1526) ਅਤੇ ਪਾਣੀਪਤ ਦੀ ਲੜਾਈ</h2>
+      <ul>
+        <li data-pa="<b>ਤਿਕੋਣਾ ਸੰਘਰਸ਼ (1519):</b> ਇਬਰਾਹਿਮ ਲੋਧੀ ਬਨਾਮ ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ ਬਨਾਮ ਬਾਬਰ (ਕਾਬੁਲ ਦਾ ਸ਼ਾਸਕ)।" data-en="<b>Triangular Struggle (1519):</b> Ibrahim Lodi vs. Daulat Khan Lodi vs. Babur (Ruler of Kabul)."><b>ਤਿਕੋਣਾ ਸੰਘਰਸ਼ (1519):</b> ਇਬਰਾਹਿਮ ਲੋਧੀ ਬਨਾਮ ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ ਬਨਾਮ ਬਾਬਰ (ਕਾਬੁਲ ਦਾ ਸ਼ਾਸਕ)।</li>
+        <li data-pa="<b>1ਲਾ ਹਮਲਾ (1519):</b> ਭੇਰਾ ਤੇ ਬਾਜੌਰ ਜਿੱਤੇ। <b>2ਜਾ ਹਮਲਾ (ਸਤੰਬਰ 1519):</b> ਪੇਸ਼ਾਵਰ 'ਤੇ ਕਬਜ਼ਾ।" data-en="<b>1st Invasion (1519):</b> Conquered Bhera & Bajaur. <b>2nd (Sep 1519):</b> Captured Peshawar."><b>1ਲਾ ਹਮਲਾ (1519):</b> ਭੇਰਾ ਤੇ ਬਾਜੌਰ ਜਿੱਤੇ। <b>2ਜਾ ਹਮਲਾ (ਸਤੰਬਰ 1519):</b> ਪੇਸ਼ਾਵਰ 'ਤੇ ਕਬਜ਼ਾ।</li>
+        <li data-pa="<b>3ਜਾ ਹਮਲਾ (1520):</b> ਸਿਆਲਕੋਟ ਜਿੱਤਿਆ; ਸੱਯਦਪੁਰ (ਏਮਨਾਬਾਦ) ਵਿੱਚ ਕਤਲੇਆਮ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਗ੍ਰਿਫ਼ਤਾਰ ਹੋਏ ਤੇ ਬਾਅਦ ਵਿੱਚ ਰਿਹਾਅ ਕੀਤੇ ਗਏ; 'ਬਾਬਰ ਬਾਣੀ' ਵਿੱਚ ਜ਼ਿਕਰ)।" data-en="<b>3rd Invasion (1520):</b> Conquered Sialkot; massacre at Sayyidpur/Eminabad (Guru Nanak Dev Ji imprisoned & released; mentioned in 'Babur Bani')."><b>3ਜਾ ਹਮਲਾ (1520):</b> ਸਿਆਲਕੋਟ ਜਿੱਤਿਆ; ਸੱਯਦਪੁਰ (ਏਮਨਾਬਾਦ) ਵਿੱਚ ਕਤਲੇਆਮ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਗ੍ਰਿਫ਼ਤਾਰ ਹੋਏ ਤੇ ਬਾਅਦ ਵਿੱਚ ਰਿਹਾਅ ਕੀਤੇ ਗਏ; 'ਬਾਬਰ ਬਾਣੀ' ਵਿੱਚ ਜ਼ਿਕਰ)।</li>
+        <li data-pa="<b>4ਥਾ ਹਮਲਾ (1524):</b> ਦੌਲਤ ਖ਼ਾਨ ਦੇ ਸੱਦੇ 'ਤੇ ਲਾਹੌਰ ਸਾੜਿਆ; ਦੌਲਤ ਖ਼ਾਨ ਨੂੰ ਸਿਰਫ਼ ਜਲੰਧਰ ਦੁਆਬ ਤੇ ਸੁਲਤਾਨਪੁਰ ਮਿਲਿਆ ਜਿਸ ਕਰਕੇ ਉਸ ਨੇ ਬਗ਼ਾਵਤ ਕੀਤੀ।" data-en="<b>4th Invasion (1524):</b> Burnt Lahore on Daulat Khan's invite; gave Daulat Khan only Jalandhar Doab & Sultanpur, sparking revolt."><b>4ਥਾ ਹਮਲਾ (1524):</b> ਦੌਲਤ ਖ਼ਾਨ ਦੇ ਸੱਦੇ 'ਤੇ ਲਾਹੌਰ ਸਾੜਿਆ; ਦੌਲਤ ਖ਼ਾਨ ਨੂੰ ਸਿਰਫ਼ ਜਲੰਧਰ ਦੁਆਬ ਤੇ ਸੁਲਤਾਨਪੁਰ ਮਿਲਿਆ ਜਿਸ ਕਰਕੇ ਉਸ ਨੇ ਬਗ਼ਾਵਤ ਕੀਤੀ।</li>
+        <li data-pa="<b>5ਵਾਂ ਹਮਲਾ ਅਤੇ ਪਾਣੀਪਤ ਦੀ ਪਹਿਲੀ ਲੜਾਈ (21 ਅਪ੍ਰੈਲ 1526):</b> ਬਾਬਰ (20,000 ਫ਼ੌਜ + ਤੋਪਖ਼ਾਨਾ + ਤੁਲੁਗਮਾ ਤੇ ਅਰਾਬਾ ਯੁੱਧ-ਨੀਤੀ) ਨੇ ਇਬਰਾਹਿਮ ਲੋਧੀ (1 ਲੱਖ ਫ਼ੌਜ) ਨੂੰ ਹਰਾ ਕੇ ਮੁਗ਼ਲ ਸਾਮਰਾਜ ਦੀ ਨੀਂਹ ਰੱਖੀ।" data-en="<b>5th Invasion & 1st Battle of Panipat (21 April 1526):</b> Babur (20,000 troops + artillery + Tulughma & Araba tactics) defeated Ibrahim Lodi (1 lakh troops) to found the Mughal Empire."><b>5ਵਾਂ ਹਮਲਾ ਅਤੇ ਪਾਣੀਪਤ ਦੀ ਪਹਿਲੀ ਲੜਾਈ (21 ਅਪ੍ਰੈਲ 1526):</b> ਬਾਬਰ (20,000 ਫ਼ੌਜ + ਤੋਪਖ਼ਾਨਾ + ਤੁਲੁਗਮਾ ਤੇ ਅਰਾਬਾ ਯੁੱਧ-ਨੀਤੀ) ਨੇ ਇਬਰਾਹਿਮ ਲੋਧੀ (1 ਲੱਖ ਫ਼ੌਜ) ਨੂੰ ਹਰਾ ਕੇ ਮੁਗ਼ਲ ਸਾਮਰਾਜ ਦੀ ਨੀਂਹ ਰੱਖੀ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="3. ਸਮਾਜਿਕ ਸਥਿਤੀ: ਮੁਸਲਿਮ ਬਨਾਮ ਹਿੰਦੂ ਸਮਾਜ" data-en="3. Social Condition: Muslim vs. Hindu Society">3. ਸਮਾਜਿਕ ਸਥਿਤੀ: ਮੁਸਲਿਮ ਬਨਾਮ ਹਿੰਦੂ ਸਮਾਜ</h2>
+      <table>
+        <tr>
+          <th data-pa="ਮੁਸਲਿਮ ਸਮਾਜ (ਹਾਕਮ ਵਰਗ)" data-en="Muslim Society (Ruling Class)">ਮੁਸਲਿਮ ਸਮਾਜ (ਹਾਕਮ ਵਰਗ)</th>
+          <th data-pa="ਹਿੰਦੂ ਸਮਾਜ (ਬਹੁ-ਗਿਣਤੀ)" data-en="Hindu Society (Majority)">ਹਿੰਦੂ ਸਮਾਜ (ਬਹੁ-ਗਿਣਤੀ)</th>
+        </tr>
+        <tr>
+          <td data-pa="• <b>3 ਸ਼੍ਰੇਣੀਆਂ:</b> ਉੱਚ (ਅਮੀਰ, ਖ਼ਾਨ, ਉਲੇਮਾ), ਮੱਧ (ਸਿਪਾਹੀ, ਵਪਾਰੀ), ਨਿਮਨ (ਗੁਲਾਮ, ਮਜ਼ਦੂਰ)।<br>• <b>ਇਸਤਰੀਆਂ:</b> ਪਰਦਾ, ਬੁਰਕਾ, ਬਹੁ-ਵਿਆਹ ਤੇ ਤਲਾਕ।<br>• <b>ਸਿੱਖਿਆ:</b> ਬਿਸਮਿੱਲਾ ਖਵਾਨੀ ਰਸਮ; ਮਕਤਬ (ਮੁੱਢਲੀ) ਤੇ ਮਦਰੱਸੇ (ਉੱਚ ਸਿੱਖਿਆ; ਲਾਹੌਰ ਤੇ ਮੁਲਤਾਨ ਪ੍ਰਸਿੱਧ ਕੇਂਦਰ)।" data-en="• <b>3 Classes:</b> Upper (Amirs, Ulema), Middle (soldiers, traders), Lower (slaves, laborers).<br>• <b>Women:</b> Purdah, burqa, polygamy & divorce.<br>• <b>Education:</b> Bismillah Khwani ritual; Maktabs (primary) & Madrasas (Lahore & Multan famous centers).">• <b>3 ਸ਼੍ਰੇਣੀਆਂ:</b> ਉੱਚ (ਅਮੀਰ, ਖ਼ਾਨ, ਉਲੇਮਾ), ਮੱਧ (ਸਿਪਾਹੀ, ਵਪਾਰੀ), ਨਿਮਨ (ਗੁਲਾਮ, ਮਜ਼ਦੂਰ)।<br>• <b>ਇਸਤਰੀਆਂ:</b> ਪਰਦਾ, ਬੁਰਕਾ, ਬਹੁ-ਵਿਆਹ ਤੇ ਤਲਾਕ।<br>• <b>ਸਿੱਖਿਆ:</b> ਬਿਸਮਿੱਲਾ ਖਵਾਨੀ ਰਸਮ; ਮਕਤਬ (ਮੁੱਢਲੀ) ਤੇ ਮਦਰੱਸੇ (ਉੱਚ ਸਿੱਖਿਆ; ਲਾਹੌਰ ਤੇ ਮੁਲਤਾਨ ਪ੍ਰਸਿੱਧ ਕੇਂਦਰ)।</td>
+          <td data-pa="• <b>ਸਥਿਤੀ:</b> ਕਾਫ਼ਰ ਤੇ ਜ਼ਿੰਮੀ ਕਿਹਾ ਜਾਂਦਾ; ਜਜ਼ੀਆ ਤੇ ਤੀਰਥ ਯਾਤਰਾ ਕਰ।<br>• <b>ਜਾਤ-ਪਾਤ:</b> 4 ਮੁੱਖ ਵਰਣ + 84 ਉਪ-ਜਾਤਾਂ (ਨਿਕੋਲੀ ਕੋਂਟੀ ਅਨੁਸਾਰ)।<br>• <b>ਇਸਤਰੀਆਂ:</b> ਸਤੀ ਪ੍ਰਥਾ, ਬਾਲ-ਵਿਆਹ, ਕੰਨਿਆ ਹੱਤਿਆ, ਪਰਦਾ, ਵਿਧਵਾ ਵਿਆਹ 'ਤੇ ਰੋਕ।" data-en="• <b>Status:</b> Called Kafirs & Zimmis; paid Jizya & pilgrimage tax.<br>• <b>Caste:</b> 4 main varnas + 84 sub-castes (per Nicolo Conti).<br>• <b>Women:</b> Sati, child marriage, female infanticide, purdah, ban on widow remarriage.">• <b>ਸਥਿਤੀ:</b> ਕਾਫ਼ਰ ਤੇ ਜ਼ਿੰਮੀ ਕਿਹਾ ਜਾਂਦਾ; ਜਜ਼ੀਆ ਤੇ ਤੀਰਥ ਯਾਤਰਾ ਕਰ।<br>• <b>ਜਾਤ-ਪਾਤ:</b> 4 ਮੁੱਖ ਵਰਣ + 84 ਉਪ-ਜਾਤਾਂ (ਨਿਕੋਲੀ ਕੋਂਟੀ ਅਨੁਸਾਰ)।<br>• <b>ਇਸਤਰੀਆਂ:</b> ਸਤੀ ਪ੍ਰਥਾ, ਬਾਲ-ਵਿਆਹ, ਕੰਨਿਆ ਹੱਤਿਆ, ਪਰਦਾ, ਵਿਧਵਾ ਵਿਆਹ 'ਤੇ ਰੋਕ।</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="4. ਆਰਥਿਕ ਅਤੇ ਧਾਰਮਿਕ ਸਥਿਤੀ" data-en="4. Economic & Religious Conditions">4. ਆਰਥਿਕ ਅਤੇ ਧਾਰਮਿਕ ਸਥਿਤੀ</h2>
+      <ul>
+        <li data-pa="<b>ਆਰਥਿਕਤਾ:</b> ਖੇਤੀਬਾੜੀ ਮੁੱਖ ਕਿੱਤਾ ('ਭਾਰਤ ਦਾ ਅੰਨ ਭੰਡਾਰ'); ਕੱਪੜਾ ਉਦਯੋਗ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ; ਵਪਾਰੀਆਂ ਵੱਲੋਂ <b>ਹੁੰਡੀ (Hundi)</b> ਬੈਂਕਿੰਗ ਪ੍ਰਣਾਲੀ ਦੀ ਵਰਤੋਂ; ਖਣਿਜ (ਖੇਵੜਾ ਤੋਂ ਨਮਕ, ਨਾਰਨੌਲ ਤੋਂ ਤਾਂਬਾ)।" data-en="<b>Economy:</b> Agriculture main occupation ('Granary of India'); textile industry most famous; <b>Hundi</b> banking system used by traders; minerals (salt from Khewra, copper from Narnaul)."><b>ਆਰਥਿਕਤਾ:</b> ਖੇਤੀਬਾੜੀ ਮੁੱਖ ਕਿੱਤਾ ('ਭਾਰਤ ਦਾ ਅੰਨ ਭੰਡਾਰ'); ਕੱਪੜਾ ਉਦਯੋਗ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ; ਵਪਾਰੀਆਂ ਵੱਲੋਂ <b>ਹੁੰਡੀ (Hundi)</b> ਬੈਂਕਿੰਗ ਪ੍ਰਣਾਲੀ ਦੀ ਵਰਤੋਂ; ਖਣਿਜ (ਖੇਵੜਾ ਤੋਂ ਨਮਕ, ਨਾਰਨੌਲ ਤੋਂ ਤਾਂਬਾ)।</li>
+        <li data-pa="<b>ਹਿੰਦੂ ਧਰਮ (3 ਸੰਪਰਦਾਵਾਂ):</b> ਸ਼ੈਵ ਮੱਤ (ਨਾਥਪੰਥੀ — ਗੋਰਖ ਨਾਥ, ਕਨਫਟੇ ਜੋਗੀ), ਵੈਸ਼ਨਵ ਮੱਤ (ਵਿਸ਼ਨੂੰ ਦੇ 24 ਅਵਤਾਰ), ਸ਼ਕਤੀ ਮੱਤ (ਦੁਰਗਾ/ਕਾਲੀ, ਜਵਾਲਾ ਜੀ ਤੇ ਚਿੰਤਪੁਰਨੀ ਮੰਦਰ)।" data-en="<b>Hinduism (3 Sects):</b> Shaivism (Nathpanthis — Gorakhnath, Kanphata yogis), Vaishnavism (24 avatars of Vishnu), Shaktism (Durga/Kali, Jwala Ji & Chintpurni temples)."><b>ਹਿੰਦੂ ਧਰਮ (3 ਸੰਪਰਦਾਵਾਂ):</b> ਸ਼ੈਵ ਮੱਤ (ਨਾਥਪੰਥੀ — ਗੋਰਖ ਨਾਥ, ਕਨਫਟੇ ਜੋਗੀ), ਵੈਸ਼ਨਵ ਮੱਤ (ਵਿਸ਼ਨੂੰ ਦੇ 24 ਅਵਤਾਰ), ਸ਼ਕਤੀ ਮੱਤ (ਦੁਰਗਾ/ਕਾਲੀ, ਜਵਾਲਾ ਜੀ ਤੇ ਚਿੰਤਪੁਰਨੀ ਮੰਦਰ)।</li>
+        <li data-pa="<b>ਇਸਲਾਮ ਤੇ ਸੂਫ਼ੀਵਾਦ:</b> ਇਸਲਾਮ ਦੇ 5 ਥੰਮ੍ਹ (ਕਲਮਾ, ਨਮਾਜ਼ 5 ਵਾਰ, ਰੋਜ਼ਾ, 2.5% ਜ਼ਕਾਤ, ਹੱਜ); ਸੂਫ਼ੀ ਸਿਲਸਿਲੇ — <b>ਚਿਸ਼ਤੀ</b> (ਸ਼ੇਖ਼ ਫ਼ਰੀਦ ਜੀ, ਪਾਕਪਟਨ) ਅਤੇ <b>ਸੁਹਰਾਵਰਦੀ</b> (ਸ਼ੇਖ਼ ਬਹਾਉੱਦੀਨ ਜ਼ਕਰੀਆ, ਮੁਲਤਾਨ)।" data-en="<b>Islam & Sufism:</b> 5 pillars of Islam (Kalma, Namaz 5x, Roza, 2.5% Zakat, Hajj); Sufi orders — <b>Chishti</b> (Sheikh Farid Ji, Pakpattan) & <b>Suhrawardi</b> (Sheikh Bahauddin Zakariya, Multan)."><b>ਇਸਲਾਮ ਤੇ ਸੂਫ਼ੀਵਾਦ:</b> ਇਸਲਾਮ ਦੇ 5 ਥੰਮ੍ਹ (ਕਲਮਾ, ਨਮਾਜ਼ 5 ਵਾਰ, ਰੋਜ਼ਾ, 2.5% ਜ਼ਕਾਤ, ਹੱਜ); ਸੂਫ਼ੀ ਸਿਲਸਿਲੇ — <b>ਚਿਸ਼ਤੀ</b> (ਸ਼ੇਖ਼ ਫ਼ਰੀਦ ਜੀ, ਪਾਕਪਟਨ) ਅਤੇ <b>ਸੁਹਰਾਵਰਦੀ</b> (ਸ਼ੇਖ਼ ਬਹਾਉੱਦੀਨ ਜ਼ਕਰੀਆ, ਮੁਲਤਾਨ)।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz" class="section">
+    <div class="quiz-header">
+      <span data-pa="ਪਾਠ 3 ਅਭਿਆਸ ਟੈਸਟ" data-en="Chapter 3 Practice Test">ਪਾਠ 3 ਅਭਿਆਸ ਟੈਸਟ</span>
+      <span id="scoreDisplay">Score: 0 / 15</span>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" onclick="renderQuiz()" data-pa="🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ" data-en="🔄 Restart Quiz">🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'pa';
+  let score = 0;
+
+  const questions = [
+    {
+      pa: "1. ਲੋਧੀ ਵੰਸ਼ ਦੀ ਨੀਂਹ 1451 ਈ. ਵਿੱਚ ਕਿਸ ਨੇ ਰੱਖੀ ਸੀ?",
+      en: "1. Who founded the Lodi dynasty in 1451 AD?",
+      opts_pa: ["ਸਿਕੰਦਰ ਲੋਧੀ", "ਬਹਿਲੋਲ ਲੋਧੀ", "ਇਬਰਾਹਿਮ ਲੋਧੀ", "ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ"],
+      opts_en: ["Sikandar Lodi", "Bahlul Lodi", "Ibrahim Lodi", "Daulat Khan Lodi"],
+      ans: 1,
+      exp_pa: "ਬਹਿਲੋਲ ਲੋਧੀ ਨੇ 1451 ਈ. ਵਿੱਚ ਦਿੱਲੀ ਵਿੱਚ ਲੋਧੀ ਵੰਸ਼ ਦੀ ਨੀਂਹ ਰੱਖੀ।",
+      exp_en: "Bahlul Lodi founded the Lodi dynasty in Delhi in 1451 AD."
+    },
+    {
+      pa: "2. ਕਿਸ ਲੋਧੀ ਸੁਲਤਾਨ ਦਾ ਅਸਲੀ ਨਾਮ 'ਨਿਜ਼ਾਮ ਖ਼ਾਨ' ਸੀ?",
+      en: "2. Which Lodi Sultan's real name was 'Nizam Khan'?",
+      opts_pa: ["ਬਹਿਲੋਲ ਲੋਧੀ", "ਸਿਕੰਦਰ ਲੋਧੀ", "ਇਬਰਾਹਿਮ ਲੋਧੀ", "ਆਲਮ ਖ਼ਾਨ ਲੋਧੀ"],
+      opts_en: ["Bahlul Lodi", "Sikandar Lodi", "Ibrahim Lodi", "Alam Khan Lodi"],
+      ans: 1,
+      exp_pa: "ਸਿਕੰਦਰ ਲੋਧੀ ਦਾ ਅਸਲੀ ਨਾਮ ਸ਼ਹਿਜ਼ਾਦਾ ਨਿਜ਼ਾਮ ਖ਼ਾਨ ਸੀ।",
+      exp_en: "Sikandar Lodi's real name was Prince Nizam Khan."
+    },
+    {
+      pa: "3. ਪੰਜਾਬ ਦੇ ਕਿਸ ਗਵਰਨਰ ਨੇ ਇਬਰਾਹਿਮ ਲੋਧੀ ਵਿਰੁੱਧ ਬਾਬਰ ਨੂੰ ਭਾਰਤ 'ਤੇ ਹਮਲਾ ਕਰਨ ਦਾ ਸੱਦਾ ਦਿੱਤਾ ਸੀ?",
+      en: "3. Which Governor of Punjab invited Babur to invade India against Ibrahim Lodi?",
+      opts_pa: ["ਤਾਤਾਰ ਖ਼ਾਨ ਲੋਧੀ", "ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ", "ਦਿਲਾਵਰ ਖ਼ਾਨ", "ਹਿੰਦੂ ਬੇਗ"],
+      opts_en: ["Tatar Khan Lodi", "Daulat Khan Lodi", "Dilawar Khan", "Hindu Beg"],
+      ans: 1,
+      exp_pa: "ਪੰਜਾਬ ਦੇ ਗਵਰਨਰ ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ (ਅਤੇ ਆਲਮ ਖ਼ਾਨ ਲੋਧੀ) ਨੇ ਬਾਬਰ ਨੂੰ ਸੱਦਾ ਭੇਜਿਆ ਸੀ।",
+      exp_en: "Governor of Punjab Daulat Khan Lodi (along with Alam Khan) invited Babur."
+    },
+    {
+      pa: "4. ਪਾਣੀਪਤ ਦੀ ਪਹਿਲੀ ਲੜਾਈ ਕਦੋਂ ਲੜੀ ਗਈ ਸੀ?",
+      en: "4. When was the First Battle of Panipat fought?",
+      opts_pa: ["21 ਅਪ੍ਰੈਲ 1519", "21 ਅਪ੍ਰੈਲ 1524", "21 ਅਪ੍ਰੈਲ 1526", "5 ਨਵੰਬਰ 1556"],
+      opts_en: ["21 April 1519", "21 April 1524", "21 April 1526", "5 November 1556"],
+      ans: 2,
+      exp_pa: "21 ਅਪ੍ਰੈਲ 1526 ਨੂੰ ਬਾਬਰ ਨੇ ਇਬਰਾਹਿਮ ਲੋਧੀ ਨੂੰ ਹਰਾ ਕੇ ਮੁਗ਼ਲ ਸਾਮਰਾਜ ਦੀ ਨੀਂਹ ਰੱਖੀ।",
+      exp_en: "On 21 April 1526, Babur defeated Ibrahim Lodi to establish the Mughal Empire."
+    },
+    {
+      pa: "5. ਬਾਬਰ ਦੇ ਕਿਸ ਹਮਲੇ ਦੌਰਾਨ ਸੱਯਦਪੁਰ (ਏਮਨਾਬਾਦ) ਦਾ ਕਤਲੇਆਮ ਹੋਇਆ ਅਤੇ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਗ੍ਰਿਫ਼ਤਾਰ ਹੋਏ?",
+      en: "5. During which invasion of Babur did the Sayyidpur massacre occur and Guru Nanak Dev Ji get imprisoned?",
+      opts_pa: ["ਪਹਿਲੇ ਹਮਲੇ (1519)", "ਤੀਜੇ ਹਮਲੇ (1520)", "ਚੌਥੇ ਹਮਲੇ (1524)", "ਪੰਜਵੇਂ ਹਮਲੇ (1526)"],
+      opts_en: ["1st Invasion (1519)", "3rd Invasion (1520)", "4th Invasion (1524)", "5th Invasion (1526)"],
+      ans: 1,
+      exp_pa: "1520 ਈ. ਦੇ ਤੀਜੇ ਹਮਲੇ ਦੌਰਾਨ ਸੱਯਦਪੁਰ (ਏਮਨਾਬਾਦ) ਵਿਖੇ ਇਹ ਘਟਨਾ ਵਾਪਰੀ, ਜਿਸ ਦਾ ਜ਼ਿਕਰ 'ਬਾਬਰ ਬਾਣੀ' ਵਿੱਚ ਹੈ।",
+      exp_en: "This occurred during Babur's 3rd invasion in 1520 AD and is described in 'Babur Bani'."
+    },
+    {
+      pa: "6. 'ਕਲਿ ਕਾਤੀ ਰਾਜੇ ਕਾਸਾਈ ਧਰਮੁ ਪੰਖ ਕਰਿ ਉਡਰਿਆ...' — ਇਹ ਸ਼ਬਦ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਹਨ?",
+      en: "6. 'Kali kati raje kasai dharam pankh kar udariya...' — These lines were uttered by which Guru?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Nanak Dev Ji", "Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 0,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਵਾਰ ਮਾਝ ਵਿੱਚ ਤਤਕਾਲੀਨ ਸ਼ਾਸਕਾਂ ਦੇ ਜ਼ੁਲਮਾਂ ਨੂੰ ਬਿਆਨ ਕਰਦਿਆਂ ਇਹ ਸ਼ਬਦ ਉਚਾਰੇ।",
+      exp_en: "Sri Guru Nanak Dev Ji uttered these lines in Vaar Majh describing the tyranny of contemporary rulers."
+    },
+    {
+      pa: "7. ਪਾਣੀਪਤ ਦੀ ਪਹਿਲੀ ਲੜਾਈ ਵਿੱਚ ਬਾਬਰ ਨੇ ਕਿਹੜੀ ਪ੍ਰਸਿੱਧ ਯੁੱਧ-ਨੀਤੀ ਵਰਤੀ ਸੀ?",
+      en: "7. Which famous military tactic did Babur use in the First Battle of Panipat?",
+      opts_pa: ["ਗੁਰੀਲਾ ਯੁੱਧ-ਨੀਤੀ", "ਤੁਲੁਗਮਾ ਅਤੇ ਅਰਾਬਾ ਯੁੱਧ-ਨੀਤੀ", "ਚੱਕਰਵਿਊ", "ਜਲ-ਸੈਨਾ"],
+      opts_en: ["Guerrilla warfare", "Tulughma and Araba tactics", "Chakravyuha", "Naval warfare"],
+      ans: 1,
+      exp_pa: "ਬਾਬਰ ਨੇ ਤੋਪਖ਼ਾਨੇ ਦੇ ਨਾਲ-ਨਾਲ ਤੁਲੁਗਮਾ (Tulughma) ਅਤੇ ਅਰਾਬਾ (Araba) ਯੁੱਧ-ਨੀਤੀ ਦੀ ਵਰਤੋਂ ਕੀਤੀ।",
+      exp_en: "Babur used artillery along with Tulughma and Araba military tactics."
+    },
+    {
+      pa: "8. 16ਵੀਂ ਸਦੀ ਵਿੱਚ ਮੁਸਲਮਾਨ ਬੱਚਿਆਂ ਦੀ ਸਿੱਖਿਆ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਰਸਮ ਨੂੰ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਸੀ?",
+      en: "8. What was the ceremony marking the start of education for Muslim children in the 16th century called?",
+      opts_pa: ["ਜਨੇਊ ਰਸਮ", "ਬਿਸਮਿੱਲਾ ਖਵਾਨੀ", "ਅੰਮ੍ਰਿਤ ਸੰਚਾਰ", "ਨੌਰੋਜ਼"],
+      opts_en: ["Janeu ceremony", "Bismillah Khwani", "Amrit Sanchar", "Nauroz"],
+      ans: 1,
+      exp_pa: "4 ਸਾਲ, 4 ਮਹੀਨੇ ਅਤੇ 4 ਦਿਨ ਦੀ ਉਮਰ ਵਿੱਚ 'ਬਿਸਮਿੱਲਾ ਖਵਾਨੀ' ਰਸਮ ਨਾਲ ਸਿੱਖਿਆ ਸ਼ੁਰੂ ਹੁੰਦੀ ਸੀ।",
+      exp_en: "Education began at age 4 years, 4 months, 4 days with the 'Bismillah Khwani' ceremony."
+    },
+    {
+      pa: "9. 16ਵੀਂ ਸਦੀ ਵਿੱਚ ਮੁਸਲਮਾਨਾਂ ਦੀ ਉੱਚ ਸਿੱਖਿਆ (ਮਦਰੱਸਿਆਂ) ਦੇ ਦੋ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ ਕੇਂਦਰ ਕਿਹੜੇ ਸਨ?",
+      en: "9. Which were the two most famous centers of Muslim higher education (Madrasas) in the 16th century?",
+      opts_pa: ["ਲਾਹੌਰ ਅਤੇ ਮੁਲਤਾਨ", "ਅੰਮ੍ਰਿਤਸਰ ਅਤੇ ਜਲੰਧਰ", "ਬਠਿੰਡਾ ਅਤੇ ਪਟਿਆਲਾ", "ਸਰਹਿੰਦ ਅਤੇ ਰੋਪੜ"],
+      opts_en: ["Lahore and Multan", "Amritsar and Jalandhar", "Bathinda and Patiala", "Sirhind and Ropar"],
+      ans: 0,
+      exp_pa: "ਲਾਹੌਰ ਅਤੇ ਮੁਲਤਾਨ ਇਸਲਾਮੀ ਉੱਚ ਸਿੱਖਿਆ ਦੇ ਸਭ ਤੋਂ ਵੱਡੇ ਕੇਂਦਰ ਸਨ।",
+      exp_en: "Lahore and Multan were the premier centers of Islamic higher education."
+    },
+    {
+      pa: "10. ਵਿਦੇਸ਼ੀ ਯਾਤਰੀ ਨਿਕੋਲੀ ਕੋਂਟੀ ਅਨੁਸਾਰ ਹਿੰਦੂ ਸਮਾਜ ਵਿੱਚ ਕਿੰਨੀਆਂ ਉਪ-ਜਾਤਾਂ ਸਨ?",
+      en: "10. According to foreign traveler Nicolo Conti, how many sub-castes existed in Hindu society?",
+      opts_pa: ["4", "36", "84", "108"],
+      opts_en: ["4", "36", "84", "108"],
+      ans: 2,
+      exp_pa: "ਨਿਕੋਲੀ ਕੋਂਟੀ ਅਨੁਸਾਰ 4 ਮੁੱਖ ਵਰਣਾਂ ਤੋਂ ਇਲਾਵਾ 84 ਉਪ-ਜਾਤਾਂ ਪ੍ਰਚਲਿਤ ਸਨ।",
+      exp_en: "According to Nicolo Conti, there were 84 sub-castes in addition to the 4 main varnas."
+    },
+    {
+      pa: "11. 16ਵੀਂ ਸਦੀ ਵਿੱਚ ਵਪਾਰੀਆਂ ਵੱਲੋਂ ਇੱਕ ਥਾਂ ਤੋਂ ਦੂਜੀ ਥਾਂ ਪੈਸੇ ਭੇਜਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਬੈਂਕਿੰਗ ਪ੍ਰਣਾਲੀ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਸਨ?",
+      en: "11. What was the banking instrument used by merchants to transfer money in the 16th century called?",
+      opts_pa: ["ਜਜ਼ੀਆ", "ਹੁੰਡੀ (Hundi)", "ਜ਼ਕਾਤ", "ਇਕਤਾ"],
+      opts_en: ["Jizya", "Hundi", "Zakat", "Iqta"],
+      ans: 1,
+      exp_pa: "ਵਪਾਰੀ ਸੁਰੱਖਿਅਤ ਲੈਣ-ਦੇਣ ਲਈ 'ਹੁੰਡੀ' (Hundi) ਪ੍ਰਣਾਲੀ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਨ।",
+      exp_en: "Merchants used the 'Hundi' system for safe money transfers."
+    },
+    {
+      pa: "12. 16ਵੀਂ ਸਦੀ ਵਿੱਚ ਪੰਜਾਬ ਵਿੱਚ ਨਮਕ (ਲੂਣ) ਦੀਆਂ ਪ੍ਰਸਿੱਧ ਖਾਣਾਂ ਕਿੱਥੇ ਸਨ?",
+      en: "12. Where were the famous salt mines located in 16th-century Punjab?",
+      opts_pa: ["ਨਾਰਨੌਲ", "ਖੇਵੜਾ", "ਜੰਮੂ", "ਕਾਂਗੜਾ"],
+      opts_en: ["Narnaul", "Khewra", "Jammu", "Kangra"],
+      ans: 1,
+      exp_pa: "ਖੇਵੜਾ ਵਿੱਚ ਨਮਕ, ਨਾਰਨੌਲ ਵਿੱਚ ਤਾਂਬਾ ਅਤੇ ਜੰਮੂ ਵਿੱਚ ਜ਼ਿੰਕ ਮਿਲਦਾ ਸੀ।",
+      exp_en: "Salt was mined at Khewra, copper at Narnaul, and zinc in Jammu."
+    },
+    {
+      pa: "13. ਨਾਥਪੰਥੀ ਸੰਪਰਦਾ (ਕਨਫਟੇ ਜੋਗੀ) ਦਾ ਸੰਸਥਾਪਕ ਕੌਣ ਸੀ?",
+      en: "13. Who was the founder of the Nathpanthi sect (Kanphata Yogis)?",
+      opts_pa: ["ਗੋਰਖ ਨਾਥ", "ਸ਼ੇਖ਼ ਫ਼ਰੀਦ ਜੀ", "ਮੁਈਨੁੱਦੀਨ ਚਿਸ਼ਤੀ", "ਬਹਾਉੱਦੀਨ ਜ਼ਕਰੀਆ"],
+      opts_en: ["Gorakhnath", "Sheikh Farid Ji", "Moinuddin Chishti", "Bahauddin Zakariya"],
+      ans: 0,
+      exp_pa: "ਗੋਰਖ ਨਾਥ ਨਾਥਪੰਥੀ ਸੰਪਰਦਾ ਦੇ ਸੰਸਥਾਪਕ ਸਨ, ਜਿਨ੍ਹਾਂ ਦਾ ਮੁੱਖ ਕੇਂਦਰ 'ਗੋਰਖ ਨਾਥ ਕਾ ਟਿੱਲਾ' (ਜੇਹਲਮ) ਸੀ।",
+      exp_en: "Gorakhnath founded the Nathpanthi sect, centered at Gorakhnath ka Tilla (Jhelum)."
+    },
+    {
+      pa: "14. ਪੰਜਾਬ ਵਿੱਚ 'ਸੁਹਰਾਵਰਦੀ' ਸੂਫ਼ੀ ਸਿਲਸਿਲੇ ਦਾ ਮੁੱਖ ਕੇਂਦਰ ਕਿਹੜਾ ਸ਼ਹਿਰ ਸੀ?",
+      en: "14. Which city was the main center of the 'Suhrawardi' Sufi order in Punjab?",
+      opts_pa: ["ਪਾਕਪਟਨ (ਅਜੋਧਨ)", "ਮੁਲਤਾਨ", "ਅਜਮੇਰ", "ਸਰਹਿੰਦ"],
+      opts_en: ["Pakpattan (Ajodhan)", "Multan", "Ajmer", "Sirhind"],
+      ans: 1,
+      exp_pa: "ਸ਼ੇਖ਼ ਬਹਾਉੱਦੀਨ ਜ਼ਕਰੀਆ ਨੇ ਮੁਲਤਾਨ ਵਿੱਚ ਸੁਹਰਾਵਰਦੀ ਸਿਲਸਿਲੇ ਦਾ ਪ੍ਰਚਾਰ ਕੀਤਾ, ਜਦਕਿ ਪਾਕਪਟਨ ਚਿਸ਼ਤੀ ਸਿਲਸਿਲੇ ਦਾ ਕੇਂਦਰ ਸੀ।",
+      exp_en: "Sheikh Bahauddin Zakariya propagated the Suhrawardi order at Multan, while Pakpattan was a Chishti center."
+    },
+    {
+      pa: "15. ਹਿੰਦੂਆਂ 'ਤੇ ਲੱਗਣ ਵਾਲਾ ਧਾਰਮਿਕ ਕਰ (ਟੈਕਸ) ਕਿਹੜਾ ਸੀ?",
+      en: "15. What was the religious tax imposed on Hindus called?",
+      opts_pa: ["ਜ਼ਕਾਤ", "ਜਜ਼ੀਆ", "ਖ਼ਰਾਜ", "ਖ਼ਮਸ"],
+      opts_en: ["Zakat", "Jizya", "Kharaj", "Khums"],
+      ans: 1,
+      exp_pa: "ਗ਼ੈਰ-ਮੁਸਲਮਾਨਾਂ (ਜ਼ਿੰਮੀਆਂ) 'ਤੇ 'ਜਜ਼ੀਆ' ਅਤੇ ਤੀਰਥ ਯਾਤਰਾ ਕਰ ਲਗਾਇਆ ਜਾਂਦਾ ਸੀ।",
+      exp_en: "'Jizya' and pilgrimage tax were imposed on non-Muslims (Zimmis)."
+    }
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pa' ? 'en' : 'pa';
+    document.getElementById('langToggle').innerText = currentLang === 'pa' ? 'Switch to English' : 'ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ';
+    document.querySelectorAll('[data-pa]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    score = 0;
+    updateScore();
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-text';
+      qTitle.innerText = currentLang === 'pa' ? q.pa : q.en;
+      card.appendChild(qTitle);
+
+      const opts = currentLang === 'pa' ? q.opts_pa : q.opts_en;
+      const exp = document.createElement('div');
+      exp.className = 'exp-box';
+      exp.innerText = (currentLang === 'pa' ? '💡 ਵਿਆਖਿਆ: ' : '💡 Explanation: ') + (currentLang === 'pa' ? q.exp_pa : q.exp_en);
+
+      opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          if (oIdx === q.ans) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+          updateScore();
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
