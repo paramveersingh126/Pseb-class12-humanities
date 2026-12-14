@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSEB Class 12 History • Chapter 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    header h1 { font-size: 19px; font-weight: 700; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 86px;
+      z-index: 40;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .card h3 {
+      font-size: 14.5px;
+      color: #1e40af;
+      margin: 12px 0 6px;
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    .quote {
+      background: #fefce8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      border-radius: 6px;
+      color: #713f12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+    th { background: var(--primary-light); color: var(--primary); }
+
+    /* Quiz Styling */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .exp-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <a href="index.html" class="back-link" data-pa="← ਸਾਰੇ ਪਾਠ (Home)" data-en="← All Chapters (Home)">← ਸਾਰੇ ਪਾਠ (Home)</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">Switch to English</button>
+  </div>
+  <h1 data-pa="ਪਾਠ 1: ਪੰਜਾਬ ਦੀਆਂ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਤੇ ਪ੍ਰਭਾਵ" data-en="Chapter 1: Physical Features of Punjab & Their Impact">ਪਾਠ 1: ਪੰਜਾਬ ਦੀਆਂ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਤੇ ਪ੍ਰਭਾਵ</h1>
+  <p data-pa="PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ" data-en="PSEB Class 12 • History of the Punjab">PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes', this)" data-pa="📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ" data-en="📖 Revision Notes">📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)" data-pa="📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)" data-en="📝 Practice Quiz (15 Qs)">📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)</button>
+</div>
+
+<div class="container">
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section active">
+    <div class="card">
+      <h2 data-pa="1. 'ਪੰਜਾਬ' ਦਾ ਅਰਥ ਅਤੇ 8 ਇਤਿਹਾਸਕ ਨਾਮ" data-en="1. Meaning of 'Punjab' & 8 Historical Names">1. 'ਪੰਜਾਬ' ਦਾ ਅਰਥ ਅਤੇ 8 ਇਤਿਹਾਸਕ ਨਾਮ</h2>
+      <p data-pa="<b>ਅਰਥ:</b> ਦੋ ਫ਼ਾਰਸੀ ਸ਼ਬਦਾਂ 'ਪੰਜ' (5) + 'ਆਬ' (ਪਾਣੀ) ਤੋਂ ਬਣਿਆ = ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ।" data-en="<b>Meaning:</b> Derived from two Persian words 'Panj' (5) + 'Aab' (Water) = Land of Five Rivers."><b>ਅਰਥ:</b> ਦੋ ਫ਼ਾਰਸੀ ਸ਼ਬਦਾਂ 'ਪੰਜ' (5) + 'ਆਬ' (ਪਾਣੀ) ਤੋਂ ਬਣਿਆ = ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ।</p>
+      <table>
+        <tr>
+          <th data-pa="ਨਾਮ" data-en="Name">ਨਾਮ</th>
+          <th data-pa="ਕਾਲ / ਸਰੋਤ" data-en="Period / Source">ਕਾਲ / ਸਰੋਤ</th>
+          <th data-pa="ਮੁੱਖ ਵੇਰਵਾ" data-en="Key Details">ਮੁੱਖ ਵੇਰਵਾ</th>
+        </tr>
+        <tr>
+          <td data-pa="1. ਸਪਤ ਸਿੰਧੂ" data-en="1. Sapta Sindhu">1. ਸਪਤ ਸਿੰਧੂ</td>
+          <td data-pa="ਰਿਗਵੇਦ ਕਾਲ" data-en="Rigvedic Period">ਰਿਗਵੇਦ ਕਾਲ</td>
+          <td data-pa="7 ਦਰਿਆ: ਸਿੰਧੂ, ਵਿਤਸਤਾ (ਜੇਹਲਮ), ਅਸਿਕਨੀ (ਚਨਾਬ), ਪਰੁਸ਼ਨੀ (ਰਾਵੀ), ਵਿਪਾਸ਼ਾ (ਬਿਆਸ), ਸ਼ਤੁਦਰੀ (ਸਤਲੁਜ), ਸਰਸਵਤੀ।" data-en="7 Rivers: Sindhu, Vitasta (Jhelum), Asikni (Chenab), Parushni (Ravi), Vipasha (Beas), Shatudri (Sutlej), Saraswati.">7 ਦਰਿਆ: ਸਿੰਧੂ, ਵਿਤਸਤਾ (ਜੇਹਲਮ), ਅਸਿਕਨੀ (ਚਨਾਬ), ਪਰੁਸ਼ਨੀ (ਰਾਵੀ), ਵਿਪਾਸ਼ਾ (ਬਿਆਸ), ਸ਼ਤੁਦਰੀ (ਸਤਲੁਜ), ਸਰਸਵਤੀ।</td>
+        </tr>
+        <tr>
+          <td data-pa="2. ਪੰਚਨਦ" data-en="2. Panchanada">2. ਪੰਚਨਦ</td>
+          <td data-pa="ਮਹਾਂਕਾਵਿ ਤੇ ਪੁਰਾਣ" data-en="Epics & Puranas">ਮਹਾਂਕਾਵਿ ਤੇ ਪੁਰਾਣ</td>
+          <td data-pa="ਮਹਾਂਭਾਰਤ ਅਤੇ ਰਾਮਾਇਣ ਵਿੱਚ 'ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ' ਲਈ ਵਰਤਿਆ ਨਾਮ।" data-en="Used in Mahabharata and Ramayana for 'Land of Five Rivers'.">ਮਹਾਂਭਾਰਤ ਅਤੇ ਰਾਮਾਇਣ ਵਿੱਚ 'ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ' ਲਈ ਵਰਤਿਆ ਨਾਮ।</td>
+        </tr>
+        <tr>
+          <td data-pa="3. ਪੈਂਟਾਪੋਟਾਮੀਆ" data-en="3. Pentapotamia">3. ਪੈਂਟਾਪੋਟਾਮੀਆ</td>
+          <td data-pa="ਯੂਨਾਨੀ (Greeks)" data-en="Greeks">ਯੂਨਾਨੀ (Greeks)</td>
+          <td data-pa="'ਪੈਂਟਾ' (ਪੰਜ) + 'ਪੋਟਾਮੀਆ' (ਦਰਿਆ) — ਯੂਨਾਨੀ ਇਤਿਹਾਸਕਾਰਾਂ ਵੱਲੋਂ ਦਿੱਤਾ ਨਾਮ।" data-en="'Penta' (Five) + 'Potamia' (Rivers) — given by Greek historians.">'ਪੈਂਟਾ' (ਪੰਜ) + 'ਪੋਟਾਮੀਆ' (ਦਰਿਆ) — ਯੂਨਾਨੀ ਇਤਿਹਾਸਕਾਰਾਂ ਵੱਲੋਂ ਦਿੱਤਾ ਨਾਮ।</td>
+        </tr>
+        <tr>
+          <td data-pa="4. ਟੱਕ ਦੇਸ਼" data-en="4. Taki / Takka Desh">4. ਟੱਕ ਦੇਸ਼</td>
+          <td data-pa="ਪ੍ਰਾਚੀਨ ਕਾਲ" data-en="Ancient Period">ਪ੍ਰਾਚੀਨ ਕਾਲ</td>
+          <td data-pa="ਟੱਕ ਕਬੀਲੇ ਦਾ ਰਾਜ; ਕਨਿੰਘਮ ਅਨੁਸਾਰ ਹੱਦਾਂ ਸਿੰਧ ਤੋਂ ਬਿਆਸ ਦਰਿਆ ਤੱਕ ਸਨ।" data-en="Rule of Takka tribe; borders from Indus to Beas (per Cunningham).">ਟੱਕ ਕਬੀਲੇ ਦਾ ਰਾਜ; ਕਨਿੰਘਮ ਅਨੁਸਾਰ ਹੱਦਾਂ ਸਿੰਧ ਤੋਂ ਬਿਆਸ ਦਰਿਆ ਤੱਕ ਸਨ।</td>
+        </tr>
+        <tr>
+          <td data-pa="5. ਤਸੇਕੀਆ (Tsehkia)" data-en="5. Tsehkia">5. ਤਸੇਕੀਆ (Tsehkia)</td>
+          <td data-pa="ਹਿਊਨ ਸਾਂਗ (7ਵੀਂ ਸਦੀ)" data-en="Hiuen Tsang (7th C.)">ਹਿਊਨ ਸਾਂਗ (7ਵੀਂ ਸਦੀ)</td>
+          <td data-pa="ਹਰਸ਼ਵਰਧਨ ਦੇ ਸਮੇਂ ਚੀਨੀ ਯਾਤਰੀ ਹਿਊਨ ਸਾਂਗ ਵੱਲੋਂ ਟਾਕੀ ਕਬੀਲੇ ਦੀ ਧਰਤੀ ਲਈ ਵਰਤਿਆ ਨਾਮ।" data-en="Name used by Chinese traveler Hiuen Tsang during Harshavardhana's reign.">ਹਰਸ਼ਵਰਧਨ ਦੇ ਸਮੇਂ ਚੀਨੀ ਯਾਤਰੀ ਹਿਊਨ ਸਾਂਗ ਵੱਲੋਂ ਟਾਕੀ ਕਬੀਲੇ ਦੀ ਧਰਤੀ ਲਈ ਵਰਤਿਆ ਨਾਮ।</td>
+        </tr>
+        <tr>
+          <td data-pa="6. ਲਾਹੌਰ ਸੂਬਾ" data-en="6. Lahore Suba">6. ਲਾਹੌਰ ਸੂਬਾ</td>
+          <td data-pa="ਮੁਗ਼ਲ ਕਾਲ (ਅਕਬਰ)" data-en="Mughal Period (Akbar)">ਮੁਗ਼ਲ ਕਾਲ (ਅਕਬਰ)</td>
+          <td data-pa="ਅਕਬਰ ਨੇ ਪੰਜਾਬ ਨੂੰ ਦੋ ਸੂਬਿਆਂ — ਲਾਹੌਰ ਅਤੇ ਮੁਲਤਾਨ ਵਿੱਚ ਵੰਡਿਆ।" data-en="Akbar divided Punjab into two provinces: Lahore and Multan.">ਅਕਬਰ ਨੇ ਪੰਜਾਬ ਨੂੰ ਦੋ ਸੂਬਿਆਂ — ਲਾਹੌਰ ਅਤੇ ਮੁਲਤਾਨ ਵਿੱਚ ਵੰਡਿਆ।</td>
+        </tr>
+        <tr>
+          <td data-pa="7. ਲਾਹੌਰ ਰਾਜ" data-en="7. Kingdom of Lahore">7. ਲਾਹੌਰ ਰਾਜ</td>
+          <td data-pa="ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ" data-en="Maharaja Ranjit Singh">ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ</td>
+          <td data-pa="ਲਾਹੌਰ ਨੂੰ ਰਾਜਧਾਨੀ ਬਣਾਇਆ; ਹੱਦਾਂ ਲੱਦਾਖ ਤੋਂ ਸ਼ਿਕਾਰਪੁਰ ਤੇ ਸਤਲੁਜ ਤੋਂ ਪੇਸ਼ਾਵਰ ਤੱਕ।" data-en="Made Lahore capital; borders from Ladakh to Shikarpur & Sutlej to Peshawar.">ਲਾਹੌਰ ਨੂੰ ਰਾਜਧਾਨੀ ਬਣਾਇਆ; ਹੱਦਾਂ ਲੱਦਾਖ ਤੋਂ ਸ਼ਿਕਾਰਪੁਰ ਤੇ ਸਤਲੁਜ ਤੋਂ ਪੇਸ਼ਾਵਰ ਤੱਕ।</td>
+        </tr>
+        <tr>
+          <td data-pa="8. ਪੰਜਾਬ ਪ੍ਰਾਂਤ" data-en="8. Punjab Province">8. ਪੰਜਾਬ ਪ੍ਰਾਂਤ</td>
+          <td data-pa="ਬ੍ਰਿਟਿਸ਼ ਕਾਲ (1849 ਈ.)" data-en="British Period (1849 AD)">ਬ੍ਰਿਟਿਸ਼ ਕਾਲ (1849 ਈ.)</td>
+          <td data-pa="1849 ਈ. ਵਿੱਚ ਅੰਗਰੇਜ਼ਾਂ ਨੇ ਪੰਜਾਬ ਨੂੰ ਬ੍ਰਿਟਿਸ਼ ਸਾਮਰਾਜ ਵਿੱਚ ਮਿਲਾ ਕੇ ਪ੍ਰਾਂਤ ਬਣਾਇਆ।" data-en="Annexed into British Empire in 1849 AD and named Punjab Province.">1849 ਈ. ਵਿੱਚ ਅੰਗਰੇਜ਼ਾਂ ਨੇ ਪੰਜਾਬ ਨੂੰ ਬ੍ਰਿਟਿਸ਼ ਸਾਮਰਾਜ ਵਿੱਚ ਮਿਲਾ ਕੇ ਪ੍ਰਾਂਤ ਬਣਾਇਆ।</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="2. ਬਦਲਦੀਆਂ ਹੱਦਾਂ (ਮਹੱਤਵਪੂਰਨ ਸਾਲ)" data-en="2. Changing Borders (Key Years)">2. ਬਦਲਦੀਆਂ ਹੱਦਾਂ (ਮਹੱਤਵਪੂਰਨ ਸਾਲ)</h2>
+      <ul>
+        <li data-pa="<b>ਮੌਰੀਆ ਕਾਲ:</b> ਉੱਤਰ-ਪੱਛਮੀ ਹੱਦ ਹਿੰਦੂਕੁਸ਼ ਪਰਬਤਾਂ ਤੱਕ ਸੀ (ਤਕਸ਼ਿਲਾ ਸ਼ਾਮਲ)।" data-en="<b>Mauryan Period:</b> North-west border extended up to Hindukush mountains (including Taxila)."><b>ਮੌਰੀਆ ਕਾਲ:</b> ਉੱਤਰ-ਪੱਛਮੀ ਹੱਦ ਹਿੰਦੂਕੁਸ਼ ਪਰਬਤਾਂ ਤੱਕ ਸੀ (ਤਕਸ਼ਿਲਾ ਸ਼ਾਮਲ)।</li>
+        <li data-pa="<b>ਇੰਡੋ-ਯੂਨਾਨੀ ਕਾਲ:</b> ਰਾਜਧਾਨੀ ਸਾਕਲਾ (ਸਿਆਲਕੋਟ) ਸੀ।" data-en="<b>Indo-Greek Period:</b> Capital was Sakala (Sialkot)."><b>ਇੰਡੋ-ਯੂਨਾਨੀ ਕਾਲ:</b> ਰਾਜਧਾਨੀ ਸਾਕਲਾ (ਸਿਆਲਕੋਟ) ਸੀ।</li>
+        <li data-pa="<b>1858 (1857 ਦੇ ਵਿਦਰੋਹ ਪਿੱਛੋਂ):</b> ਦਿੱਲੀ ਨੂੰ ਪੰਜਾਬ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।" data-en="<b>1858 (After 1857 Revolt):</b> Delhi was merged into Punjab."><b>1858 (1857 ਦੇ ਵਿਦਰੋਹ ਪਿੱਛੋਂ):</b> ਦਿੱਲੀ ਨੂੰ ਪੰਜਾਬ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ।</li>
+        <li data-pa="<b>1901:</b> ਵਾਇਸਰਾਏ ਲਾਰਡ ਕਰਜ਼ਨ ਨੇ ਨਵਾਂ 'ਉੱਤਰ-ਪੱਛਮੀ ਸਰਹੱਦੀ ਪ੍ਰਾਂਤ' (NWFP) ਬਣਾਇਆ।" data-en="<b>1901:</b> Viceroy Lord Curzon carved out the new North-West Frontier Province (NWFP)."><b>1901:</b> ਵਾਇਸਰਾਏ ਲਾਰਡ ਕਰਜ਼ਨ ਨੇ ਨਵਾਂ 'ਉੱਤਰ-ਪੱਛਮੀ ਸਰਹੱਦੀ ਪ੍ਰਾਂਤ' (NWFP) ਬਣਾਇਆ।</li>
+        <li data-pa="<b>1911:</b> ਦਿੱਲੀ ਨੂੰ ਪੰਜਾਬ ਤੋਂ ਵੱਖ ਕਰਕੇ ਭਾਰਤ ਦੀ ਰਾਜਧਾਨੀ ਬਣਾਇਆ ਗਿਆ।" data-en="<b>1911:</b> Delhi was separated from Punjab to become India's capital."><b>1911:</b> ਦਿੱਲੀ ਨੂੰ ਪੰਜਾਬ ਤੋਂ ਵੱਖ ਕਰਕੇ ਭਾਰਤ ਦੀ ਰਾਜਧਾਨੀ ਬਣਾਇਆ ਗਿਆ।</li>
+        <li data-pa="<b>1947 (ਵੰਡ):</b> ਪੂਰਬੀ ਪੰਜਾਬ (ਭਾਰਤ) ਨੂੰ 13 ਜ਼ਿਲ੍ਹੇ ਅਤੇ ਪੱਛਮੀ ਪੰਜਾਬ (ਪਾਕਿਸਤਾਨ) ਨੂੰ 16 ਜ਼ਿਲ੍ਹੇ ਮਿਲੇ।" data-en="<b>1947 (Partition):</b> East Punjab (India) got 13 districts; West Punjab (Pakistan) got 16 districts."><b>1947 (ਵੰਡ):</b> ਪੂਰਬੀ ਪੰਜਾਬ (ਭਾਰਤ) ਨੂੰ 13 ਜ਼ਿਲ੍ਹੇ ਅਤੇ ਪੱਛਮੀ ਪੰਜਾਬ (ਪਾਕਿਸਤਾਨ) ਨੂੰ 16 ਜ਼ਿਲ੍ਹੇ ਮਿਲੇ।</li>
+        <li data-pa="<b>1 ਨਵੰਬਰ 1966:</b> ਭਾਸ਼ਾ ਦੇ ਆਧਾਰ 'ਤੇ ਪੰਜਾਬ, ਹਰਿਆਣਾ ਤੇ ਹਿਮਾਚਲ ਬਣੇ; ਚੰਡੀਗੜ੍ਹ ਸਾਂਝੀ ਰਾਜਧਾਨੀ।" data-en="<b>1 Nov 1966:</b> Linguistic reorganization into Punjab, Haryana & Himachal; Chandigarh joint capital."><b>1 ਨਵੰਬਰ 1966:</b> ਭਾਸ਼ਾ ਦੇ ਆਧਾਰ 'ਤੇ ਪੰਜਾਬ, ਹਰਿਆਣਾ ਤੇ ਹਿਮਾਚਲ ਬਣੇ; ਚੰਡੀਗੜ੍ਹ ਸਾਂਝੀ ਰਾਜਧਾਨੀ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="3. ਭੌਤਿਕ ਭਾਗ ਅਤੇ ਪੰਜ ਦੁਆਬੇ" data-en="3. Physical Divisions & Five Doabs">3. ਭੌਤਿਕ ਭਾਗ ਅਤੇ ਪੰਜ ਦੁਆਬੇ</h2>
+      <div class="quote" data-pa="ਐਸ. ਐਮ. ਲਤੀਫ਼: 'ਪੂਰਬ ਵਿੱਚ ਕੋਈ ਵੀ ਦੇਸ਼ ਇੰਨੀਆਂ ਵੰਨ-ਸੁਵੰਨੀਆਂ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਪੇਸ਼ ਨਹੀਂ ਕਰਦਾ, ਜਿੰਨੀਆਂ ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਇਹ ਧਰਤੀ ਕਰਦੀ ਹੈ।'" data-en="S.M. Latif: 'No country in the East presents such varied physical features as this land of five rivers.'">ਐਸ. ਐਮ. ਲਤੀਫ਼: "ਪੂਰਬ ਵਿੱਚ ਕੋਈ ਵੀ ਦੇਸ਼ ਇੰਨੀਆਂ ਵੰਨ-ਸੁਵੰਨੀਆਂ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਪੇਸ਼ ਨਹੀਂ ਕਰਦਾ, ਜਿੰਨੀਆਂ ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਇਹ ਧਰਤੀ ਕਰਦੀ ਹੈ।"</div>
+      <ul>
+        <li data-pa="<b>(1) ਹਿਮਾਲਿਆ ('ਬਰਫ਼ ਦਾ ਘਰ'):</b> ਲੰਬਾਈ 2400 ਕਿ.ਮੀ.। 3 ਭਾਗ — ਮਹਾਨ ਹਿਮਾਲਿਆ (ਐਵਰੈਸਟ 8848 ਮੀ.), ਮੱਧ ਹਿਮਾਲਿਆ (ਪਾਂਗੀ ਪਹਾੜੀਆਂ), ਬਾਹਰੀ ਹਿਮਾਲਿਆ (ਧੌਲਾਧਾਰ)।" data-en="<b>(1) Himalayas ('Abode of Snow'):</b> Length 2400 km. 3 parts — Greater (Everest 8848m), Mid (Pangi), Outer (Dhauladhar)."><b>(1) ਹਿਮਾਲਿਆ ('ਬਰਫ਼ ਦਾ ਘਰ'):</b> ਲੰਬਾਈ 2400 ਕਿ.ਮੀ.। 3 ਭਾਗ — ਮਹਾਨ ਹਿਮਾਲਿਆ (ਐਵਰੈਸਟ 8848 ਮੀ.), ਮੱਧ ਹਿਮਾਲਿਆ (ਪਾਂਗੀ ਪਹਾੜੀਆਂ), ਬਾਹਰੀ ਹਿਮਾਲਿਆ (ਧੌਲਾਧਾਰ)।</li>
+        <li data-pa="<b>(2) ਉੱਤਰ-ਪੱਛਮੀ ਦੱਰੇ (5):</b> ਖੈਬਰ (ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ, 53 ਕਿ.ਮੀ., ਪੇਸ਼ਾਵਰ-ਕਾਬੁਲ), ਕੁਰਮ, ਬੋਲਨ (ਸਭ ਤੋਂ ਚੌੜਾ), ਟੋਚੀ, ਗੋਮਲ।" data-en="<b>(2) North-West Passes (5):</b> Khyber (most famous, 53 km, Peshawar-Kabul), Kurram, Bolan (widest), Tochi, Gomal."><b>(2) ਉੱਤਰ-ਪੱਛਮੀ ਦੱਰੇ (5):</b> ਖੈਬਰ (ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ, 53 ਕਿ.ਮੀ., ਪੇਸ਼ਾਵਰ-ਕਾਬੁਲ), ਕੁਰਮ, ਬੋਲਨ (ਸਭ ਤੋਂ ਚੌੜਾ), ਟੋਚੀ, ਗੋਮਲ।</li>
+        <li data-pa="<b>(3) ਉਪ-ਪਹਾੜੀ ਇਲਾਕਾ (ਤਰਾਈ):</b> ਸ਼ਿਵਾਲਿਕ ਤੇ ਮੈਦਾਨਾਂ ਵਿਚਕਾਰ (ਹੁਸ਼ਿਆਰਪੁਰ, ਕਾਂਗੜਾ, ਅੰਬਾਲਾ)।" data-en="<b>(3) Sub-mountainous (Terai):</b> Between Shivalik & plains (Hoshiarpur, Kangra, Ambala)."><b>(3) ਉਪ-ਪਹਾੜੀ ਇਲਾਕਾ (ਤਰਾਈ):</b> ਸ਼ਿਵਾਲਿਕ ਤੇ ਮੈਦਾਨਾਂ ਵਿਚਕਾਰ (ਹੁਸ਼ਿਆਰਪੁਰ, ਕਾਂਗੜਾ, ਅੰਬਾਲਾ)।</li>
+        <li data-pa="<b>(4) ਮੈਦਾਨੀ ਇਲਾਕਾ ('ਅਸਲੀ ਪੰਜਾਬ'):</b> ਸਿੰਧੂ ਤੇ ਜਮਨਾ ਵਿਚਕਾਰ; ਅਕਬਰ ਨੇ ਪੰਜ ਦੁਆਬੇ ('ਦੋ ਦਰਿਆਵਾਂ ਵਿਚਕਾਰਲੀ ਧਰਤੀ') ਬਣਾਏ:" data-en="<b>(4) The Plains ('Virtual Punjab'):</b> Between Indus & Yamuna; Akbar named 5 Doabs ('land between two rivers'):"><b>(4) ਮੈਦਾਨੀ ਇਲਾਕਾ ('ਅਸਲੀ ਪੰਜਾਬ'):</b> ਸਿੰਧੂ ਤੇ ਜਮਨਾ ਵਿਚਕਾਰ; ਅਕਬਰ ਨੇ ਪੰਜ ਦੁਆਬੇ ('ਦੋ ਦਰਿਆਵਾਂ ਵਿਚਕਾਰਲੀ ਧਰਤੀ') ਬਣਾਏ:</li>
+      </ul>
+      <table>
+        <tr>
+          <th data-pa="ਦੁਆਬ" data-en="Doab">ਦੁਆਬ</th>
+          <th data-pa="ਦਰਿਆਵਾਂ ਵਿਚਕਾਰ" data-en="Between Rivers">ਦਰਿਆਵਾਂ ਵਿਚਕਾਰ</th>
+          <th data-pa="ਮੁੱਖ ਸ਼ਹਿਰ" data-en="Major Cities">ਮੁੱਖ ਸ਼ਹਿਰ</th>
+        </tr>
+        <tr>
+          <td data-pa="1. ਬਿਸਤ ਜਲੰਧਰ" data-en="1. Bist Jalandhar">1. ਬਿਸਤ ਜਲੰਧਰ</td>
+          <td data-pa="ਸਤਲੁਜ – ਬਿਆਸ" data-en="Sutlej – Beas">ਸਤਲੁਜ – ਬਿਆਸ</td>
+          <td data-pa="ਜਲੰਧਰ, ਹੁਸ਼ਿਆਰਪੁਰ, ਕਪੂਰਥਲਾ (ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ)" data-en="Jalandhar, Hoshiarpur, Kapurthala (Most famous)">ਜਲੰਧਰ, ਹੁਸ਼ਿਆਰਪੁਰ, ਕਪੂਰਥਲਾ (ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ)</td>
+        </tr>
+        <tr>
+          <td data-pa="2. ਬਾਰੀ (ਮਾਝਾ)" data-en="2. Bari (Majha)">2. ਬਾਰੀ (ਮਾਝਾ)</td>
+          <td data-pa="ਬਿਆਸ – ਰਾਵੀ" data-en="Beas – Ravi">ਬਿਆਸ – ਰਾਵੀ</td>
+          <td data-pa="ਲਾਹੌਰ, ਅੰਮ੍ਰਿਤਸਰ (ਵਸਨੀਕ 'ਮਝੈਲ')" data-en="Lahore, Amritsar (Residents 'Majhail')">ਲਾਹੌਰ, ਅੰਮ੍ਰਿਤਸਰ (ਵਸਨੀਕ 'ਮਝੈਲ')</td>
+        </tr>
+        <tr>
+          <td data-pa="3. ਰਚਨਾ" data-en="3. Rechna">3. ਰਚਨਾ</td>
+          <td data-pa="ਰਾਵੀ – ਚਨਾਬ" data-en="Ravi – Chenab">ਰਾਵੀ – ਚਨਾਬ</td>
+          <td data-pa="ਗੁਜਰਾਂਵਾਲਾ, ਸਿਆਲਕੋਟ, ਸ਼ੇਖੂਪੁਰਾ" data-en="Gujranwala, Sialkot, Sheikhupura">ਗੁਜਰਾਂਵਾਲਾ, ਸਿਆਲਕੋਟ, ਸ਼ੇਖੂਪੁਰਾ</td>
+        </tr>
+        <tr>
+          <td data-pa="4. ਚੱਜ" data-en="4. Chaj">4. ਚੱਜ</td>
+          <td data-pa="ਚਨਾਬ – ਜੇਹਲਮ" data-en="Chenab – Jhelum">ਚਨਾਬ – ਜੇਹਲਮ</td>
+          <td data-pa="ਗੁਜਰਾਤ, ਸ਼ਾਹਪੁਰ, ਭੇਰਾ, ਝੰਗ" data-en="Gujrat, Shahpur, Bhera, Jhang">ਗੁਜਰਾਤ, ਸ਼ਾਹਪੁਰ, ਭੇਰਾ, ਝੰਗ</td>
+        </tr>
+        <tr>
+          <td data-pa="5. ਸਿੰਧ ਸਾਗਰ" data-en="5. Sindh Sagar">5. ਸਿੰਧ ਸਾਗਰ</td>
+          <td data-pa="ਜੇਹਲਮ – ਸਿੰਧੂ" data-en="Jhelum – Indus">ਜੇਹਲਮ – ਸਿੰਧੂ</td>
+          <td data-pa="ਰਾਵਲਪਿੰਡੀ, ਅਟਕ, ਜੇਹਲਮ (ਘੱਟ ਉਪਜਾਊ)" data-en="Rawalpindi, Attock, Jhelum (Less fertile)">ਰਾਵਲਪਿੰਡੀ, ਅਟਕ, ਜੇਹਲਮ (ਘੱਟ ਉਪਜਾਊ)</td>
+        </tr>
+      </table>
+      <p style="margin-top:8px; font-size:14px;" data-pa="<b>ਮਾਲਵਾ:</b> ਸਤਲੁਜ ਤੇ ਘੱਗਰ ਵਿਚਕਾਰ (ਵਸਨੀਕ 'ਮਲਵਈ')। <b>ਬਾਂਗਰ:</b> ਘੱਗਰ ਤੇ ਜਮਨਾ ਵਿਚਕਾਰ (ਪਾਣੀਪਤ, ਕੁਰੂਕਸ਼ੇਤਰ — ਫ਼ੈਸਲਾਕੁੰਨ ਲੜਾਈਆਂ ਦਾ ਮੈਦਾਨ)।" data-en="<b>Malwa:</b> Between Sutlej & Ghaggar (Residents 'Malwai'). <b>Bangar:</b> Between Ghaggar & Yamuna (Panipat, Kurukshetra — decisive battlefields)."><b>ਮਾਲਵਾ:</b> ਸਤਲੁਜ ਤੇ ਘੱਗਰ ਵਿਚਕਾਰ (ਵਸਨੀਕ 'ਮਲਵਈ')। <b>ਬਾਂਗਰ:</b> ਘੱਗਰ ਤੇ ਜਮਨਾ ਵਿਚਕਾਰ (ਪਾਣੀਪਤ, ਕੁਰੂਕਸ਼ੇਤਰ — ਫ਼ੈਸਲਾਕੁੰਨ ਲੜਾਈਆਂ ਦਾ ਮੈਦਾਨ)।</p>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="4. ਇਤਿਹਾਸ 'ਤੇ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਾ ਪ੍ਰਭਾਵ" data-en="4. Impact of Physical Features on History">4. ਇਤਿਹਾਸ 'ਤੇ ਭੌਤਿਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਾ ਪ੍ਰਭਾਵ</h2>
+      <ul>
+        <li data-pa="<b>ਰਾਜਨੀਤਿਕ ਪ੍ਰਭਾਵ:</b> ਭਾਰਤ ਦਾ ਪ੍ਰਵੇਸ਼ ਦੁਆਰ; ਤਰਾਇਨ ਤੇ ਪਾਣੀਪਤ ਵਰਗੀਆਂ ਫ਼ੈਸਲਾਕੁੰਨ ਲੜਾਈਆਂ; ਪਹਾੜੀਆਂ-ਜੰਗਲਾਂ ਨੇ ਸਿੱਖਾਂ ਨੂੰ ਗੁਰੀਲਾ ਯੁੱਧ ਵਿੱਚ ਮਦਦ ਦਿੱਤੀ; ਅੰਗਰੇਜ਼ਾਂ ਵੱਲੋਂ ਸਭ ਤੋਂ ਅਖੀਰ ਵਿੱਚ ਕਬਜ਼ਾ (1849)।" data-en="<b>Political:</b> Gateway of India; decisive battles (Tarain, Panipat); hills/forests aided Sikh guerrilla warfare; last annexed by British (1849)."><b>ਰਾਜਨੀਤਿਕ ਪ੍ਰਭਾਵ:</b> ਭਾਰਤ ਦਾ ਪ੍ਰਵੇਸ਼ ਦੁਆਰ; ਤਰਾਇਨ ਤੇ ਪਾਣੀਪਤ ਵਰਗੀਆਂ ਫ਼ੈਸਲਾਕੁੰਨ ਲੜਾਈਆਂ; ਪਹਾੜੀਆਂ-ਜੰਗਲਾਂ ਨੇ ਸਿੱਖਾਂ ਨੂੰ ਗੁਰੀਲਾ ਯੁੱਧ ਵਿੱਚ ਮਦਦ ਦਿੱਤੀ; ਅੰਗਰੇਜ਼ਾਂ ਵੱਲੋਂ ਸਭ ਤੋਂ ਅਖੀਰ ਵਿੱਚ ਕਬਜ਼ਾ (1849)।</li>
+        <li data-pa="<b>ਸਮਾਜਿਕ-ਸੱਭਿਆਚਾਰਕ:</b> ਬਹਾਦਰੀ, ਸਹਿਣਸ਼ੀਲਤਾ ਤੇ 'ਖਾਓ, ਪੀਓ ਤੇ ਮੌਜ ਕਰੋ' ਸੁਭਾਅ; ਵਿਦੇਸ਼ੀ ਜਾਤੀਆਂ ਦੇ ਵਸਣ ਨਾਲ ਕਈ ਜਾਤਾਂ/ਉਪ-ਜਾਤਾਂ ਬਣੀਆਂ; ਉਰਦੂ ਭਾਸ਼ਾ ਦਾ ਜਨਮ।" data-en="<b>Socio-Cultural:</b> Bravery, resilience & 'eat, drink and be merry' spirit; new castes/sub-castes from settlers; birth of Urdu."><b>ਸਮਾਜਿਕ-ਸੱਭਿਆਚਾਰਕ:</b> ਬਹਾਦਰੀ, ਸਹਿਣਸ਼ੀਲਤਾ ਤੇ 'ਖਾਓ, ਪੀਓ ਤੇ ਮੌਜ ਕਰੋ' ਸੁਭਾਅ; ਵਿਦੇਸ਼ੀ ਜਾਤੀਆਂ ਦੇ ਵਸਣ ਨਾਲ ਕਈ ਜਾਤਾਂ/ਉਪ-ਜਾਤਾਂ ਬਣੀਆਂ; ਉਰਦੂ ਭਾਸ਼ਾ ਦਾ ਜਨਮ।</li>
+        <li data-pa="<b>ਧਾਰਮਿਕ:</b> ਸਪਤ ਸਿੰਧੂ ਵਿੱਚ ਵੇਦਾਂ ਦੀ ਰਚਨਾ; ਇਸਲਾਮ ਦਾ ਤੇਜ਼ ਪ੍ਰਚਾਰ; ਸਿੱਖ ਧਰਮ ਦਾ ਜਨਮ, ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਅਤੇ ਸੁਤੰਤਰ ਸਿੱਖ ਰਾਜ।" data-en="<b>Religious:</b> Vedas composed in Sapta Sindhu; rapid spread of Islam; birth of Sikhism, Khalsa & sovereign Sikh rule."><b>ਧਾਰਮਿਕ:</b> ਸਪਤ ਸਿੰਧੂ ਵਿੱਚ ਵੇਦਾਂ ਦੀ ਰਚਨਾ; ਇਸਲਾਮ ਦਾ ਤੇਜ਼ ਪ੍ਰਚਾਰ; ਸਿੱਖ ਧਰਮ ਦਾ ਜਨਮ, ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਅਤੇ ਸੁਤੰਤਰ ਸਿੱਖ ਰਾਜ।</li>
+        <li data-pa="<b>ਆਰਥਿਕ:</b> 'ਭਾਰਤ ਦਾ ਅੰਨ ਭੰਡਾਰ'; ਆਯਾਤ (ਘੋੜੇ, ਸੁੱਕੇ ਮੇਵੇ, ਹਥਿਆਰ) ਤੇ ਨਿਰਯਾਤ (ਅਨਾਜ, ਖੰਡ, ਕੱਪੜਾ, ਸ਼ਾਲ)।" data-en="<b>Economic:</b> 'Granary of India'; Imports (horses, dry fruits, weapons) & Exports (grains, sugar, textiles, shawls)."><b>ਆਰਥਿਕ:</b> 'ਭਾਰਤ ਦਾ ਅੰਨ ਭੰਡਾਰ'; ਆਯਾਤ (ਘੋੜੇ, ਸੁੱਕੇ ਮੇਵੇ, ਹਥਿਆਰ) ਤੇ ਨਿਰਯਾਤ (ਅਨਾਜ, ਖੰਡ, ਕੱਪੜਾ, ਸ਼ਾਲ)।</li>
+      </ul>
+      <div class="quote" data-pa="ਡਾ. ਬੀ. ਐਸ. ਨਿੱਝਰ: 'ਪੰਜਾਬ ਸੱਚਮੁੱਚ ਕਈ ਰਾਜਵੰਸ਼ਾਂ ਦਾ ਪੰਘੂੜਾ ਰਿਹਾ ਹੈ।'" data-en="Dr. B.S. Nijjar: 'Punjab has truly been the cradle of many dynasties.'">ਡਾ. ਬੀ. ਐਸ. ਨਿੱਝਰ: "ਪੰਜਾਬ ਸੱਚਮੁੱਚ ਕਈ ਰਾਜਵੰਸ਼ਾਂ ਦਾ ਪੰਘੂੜਾ ਰਿਹਾ ਹੈ।"</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz" class="section">
+    <div class="quiz-header">
+      <span data-pa="ਪਾਠ 1 ਅਭਿਆਸ ਟੈਸਟ" data-en="Chapter 1 Practice Test">ਪਾਠ 1 ਅਭਿਆਸ ਟੈਸਟ</span>
+      <span id="scoreDisplay">Score: 0 / 15</span>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" onclick="renderQuiz()" data-pa="🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ" data-en="🔄 Restart Quiz">🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'pa';
+  let score = 0;
+  let answered = 0;
+
+  const questions = [
+    {
+      pa: "1. 'ਪੰਜਾਬ' ਸ਼ਬਦ ਕਿਸ ਭਾਸ਼ਾ ਦੇ ਦੋ ਸ਼ਬਦਾਂ 'ਪੰਜ' ਅਤੇ 'ਆਬ' ਤੋਂ ਬਣਿਆ ਹੈ?",
+      en: "1. The word 'Punjab' is derived from two words 'Panj' and 'Aab' of which language?",
+      opts_pa: ["ਸੰਸਕ੍ਰਿਤ", "ਫ਼ਾਰਸੀ", "ਅਰਬੀ", "ਯੂਨਾਨੀ"],
+      opts_en: ["Sanskrit", "Persian", "Arabic", "Greek"],
+      ans: 1,
+      exp_pa: "'ਪੰਜਾਬ' ਫ਼ਾਰਸੀ ਭਾਸ਼ਾ ਦੇ ਸ਼ਬਦਾਂ 'ਪੰਜ' (5) + 'ਆਬ' (ਪਾਣੀ) ਤੋਂ ਬਣਿਆ ਹੈ।",
+      exp_en: "'Punjab' comes from Persian words 'Panj' (5) and 'Aab' (Water)."
+    },
+    {
+      pa: "2. ਯੂਨਾਨੀਆਂ (Greeks) ਵੱਲੋਂ ਪੰਜਾਬ ਨੂੰ ਕੀ ਨਾਮ ਦਿੱਤਾ ਗਿਆ ਸੀ?",
+      en: "2. What name was given to Punjab by the Greeks?",
+      opts_pa: ["ਸਪਤ ਸਿੰਧੂ", "ਪੰਚਨਦ", "ਪੈਂਟਾਪੋਟਾਮੀਆ", "ਤਸੇਕੀਆ"],
+      opts_en: ["Sapta Sindhu", "Panchanada", "Pentapotamia", "Tsehkia"],
+      ans: 2,
+      exp_pa: "ਯੂਨਾਨੀਆਂ ਨੇ 'ਪੈਂਟਾ' (ਪੰਜ) + 'ਪੋਟਾਮੀਆ' (ਦਰਿਆ) ਅਰਥਾਤ ਪੈਂਟਾਪੋਟਾਮੀਆ ਨਾਮ ਦਿੱਤਾ।",
+      exp_en: "Greeks named it Pentapotamia ('Penta' = five + 'Potamia' = rivers)."
+    },
+    {
+      pa: "3. ਚੀਨੀ ਯਾਤਰੀ ਹਿਊਨ ਸਾਂਗ ਨੇ 7ਵੀਂ ਸਦੀ ਵਿੱਚ ਪੰਜਾਬ ਨੂੰ ਕੀ ਨਾਮ ਦਿੱਤਾ?",
+      en: "3. What name did Chinese traveler Hiuen Tsang give to Punjab in the 7th century?",
+      opts_pa: ["ਤਸੇਕੀਆ (Tsehkia)", "ਲਾਹੌਰ ਸੂਬਾ", "ਟੱਕ ਦੇਸ਼", "ਪੰਚਨਦ"],
+      opts_en: ["Tsehkia", "Lahore Suba", "Takka Desh", "Panchanada"],
+      ans: 0,
+      exp_pa: "ਹਿਊਨ ਸਾਂਗ ਨੇ ਟਾਕੀ ਕਬੀਲੇ ਦੀ ਧਰਤੀ ਲਈ 'ਤਸੇਕੀਆ' (Tsehkia) ਨਾਮ ਵਰਤਿਆ।",
+      exp_en: "Hiuen Tsang used 'Tsehkia' for the land of the Taki tribe."
+    },
+    {
+      pa: "4. ਅੰਗਰੇਜ਼ਾਂ ਨੇ ਪੰਜਾਬ ਨੂੰ ਬ੍ਰਿਟਿਸ਼ ਸਾਮਰਾਜ ਵਿੱਚ ਕਦੋਂ ਮਿਲਾਇਆ?",
+      en: "4. When did the British annex Punjab into the British Empire?",
+      opts_pa: ["1839 ਈ.", "1849 ਈ.", "1857 ਈ.", "1901 ਈ."],
+      opts_en: ["1839 AD", "1849 AD", "1857 AD", "1901 AD"],
+      ans: 1,
+      exp_pa: "1849 ਈ. ਵਿੱਚ ਅੰਗਰੇਜ਼ਾਂ ਨੇ ਪੰਜਾਬ ਨੂੰ ਬ੍ਰਿਟਿਸ਼ ਸਾਮਰਾਜ ਵਿੱਚ ਮਿਲਾ ਕੇ 'ਪੰਜਾਬ ਪ੍ਰਾਂਤ' ਬਣਾਇਆ।",
+      exp_en: "In 1849 AD, the British annexed Punjab and named it Punjab Province."
+    },
+    {
+      pa: "5. 1901 ਈ. ਵਿੱਚ ਕਿਸ ਵਾਇਸਰਾਏ ਨੇ 'ਉੱਤਰ-ਪੱਛਮੀ ਸਰਹੱਦੀ ਪ੍ਰਾਂਤ' (NWFP) ਬਣਾਇਆ?",
+      en: "5. Which Viceroy created the North-West Frontier Province (NWFP) in 1901?",
+      opts_pa: ["ਲਾਰਡ ਡਲਹੌਜ਼ੀ", "ਲਾਰਡ ਕਰਜ਼ਨ", "ਲਾਰਡ ਮਾਊਂਟਬੈਟਨ", "ਲਾਰਡ ਲਾਰੈਂਸ"],
+      opts_en: ["Lord Dalhousie", "Lord Curzon", "Lord Mountbatten", "Lord Lawrence"],
+      ans: 1,
+      exp_pa: "1901 ਵਿੱਚ ਵਾਇਸਰਾਏ ਲਾਰਡ ਕਰਜ਼ਨ ਨੇ ਪੰਜਾਬ ਦੇ ਉੱਤਰ-ਪੱਛਮੀ ਹਿੱਸੇ ਨੂੰ ਵੱਖ ਕਰਕੇ NWFP ਬਣਾਇਆ।",
+      exp_en: "Viceroy Lord Curzon carved out NWFP from Punjab in 1901."
+    },
+    {
+      pa: "6. 1947 ਦੀ ਵੰਡ ਸਮੇਂ ਪੂਰਬੀ ਪੰਜਾਬ (ਭਾਰਤ) ਦੇ ਹਿੱਸੇ ਕਿੰਨੇ ਜ਼ਿਲ੍ਹੇ ਆਏ ਸਨ?",
+      en: "6. How many districts did East Punjab (India) receive during the 1947 Partition?",
+      opts_pa: ["13 ਜ਼ਿਲ੍ਹੇ", "16 ਜ਼ਿਲ੍ਹੇ", "23 ਜ਼ਿਲ੍ਹੇ", "29 ਜ਼ਿਲ੍ਹੇ"],
+      opts_en: ["13 districts", "16 districts", "23 districts", "29 districts"],
+      ans: 0,
+      exp_pa: "ਕੁੱਲ 29 ਜ਼ਿਲ੍ਹਿਆਂ ਵਿੱਚੋਂ ਪੂਰਬੀ ਪੰਜਾਬ (ਭਾਰਤ) ਨੂੰ 13 ਅਤੇ ਪੱਛਮੀ ਪੰਜਾਬ (ਪਾਕਿਸਤਾਨ) ਨੂੰ 16 ਜ਼ਿਲ੍ਹੇ ਮਿਲੇ।",
+      exp_en: "Out of 29 districts, East Punjab got 13 districts and West Punjab got 16."
+    },
+    {
+      pa: "7. ਸੁਲੇਮਾਨ ਅਤੇ ਕਿਰਥਾਰ ਪਹਾੜੀਆਂ ਦਾ ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ ਦੱਰਾ ਕਿਹੜਾ ਹੈ?",
+      en: "7. Which is the most famous pass in the Sulaiman and Kirthar ranges?",
+      opts_pa: ["ਬੋਲਨ ਦੱਰਾ", "ਖੈਬਰ ਦੱਰਾ", "ਗੋਮਲ ਦੱਰਾ", "ਟੋਚੀ ਦੱਰਾ"],
+      opts_en: ["Bolan Pass", "Khyber Pass", "Gomal Pass", "Tochi Pass"],
+      ans: 1,
+      exp_pa: "ਖੈਬਰ ਦੱਰਾ (ਲੰਬਾਈ 53 ਕਿ.ਮੀ.) ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ ਹੈ, ਜੋ ਪੇਸ਼ਾਵਰ ਨੂੰ ਕਾਬੁਲ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
+      exp_en: "Khyber Pass (53 km long) is the most famous, linking Peshawar with Kabul."
+    },
+    {
+      pa: "8. ਬਿਆਸ ਅਤੇ ਰਾਵੀ ਦਰਿਆਵਾਂ ਵਿਚਕਾਰਲੇ ਇਲਾਕੇ ਨੂੰ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ?",
+      en: "8. What is the region between the Beas and Ravi rivers called?",
+      opts_pa: ["ਬਿਸਤ ਜਲੰਧਰ ਦੁਆਬ", "ਬਾਰੀ ਦੁਆਬ (ਮਾਝਾ)", "ਰਚਨਾ ਦੁਆਬ", "ਚੱਜ ਦੁਆਬ"],
+      opts_en: ["Bist Jalandhar Doab", "Bari Doab (Majha)", "Rechna Doab", "Chaj Doab"],
+      ans: 1,
+      exp_pa: "ਬਿਆਸ ਅਤੇ ਰਾਵੀ ਵਿਚਕਾਰ ਬਾਰੀ ਦੁਆਬ (ਮਾਝਾ ਇਲਾਕਾ) ਸਥਿਤ ਹੈ, ਜਿਸ ਦੇ ਵਸਨੀਕ 'ਮਝੈਲ' ਅਖਵਾਉਂਦੇ ਹਨ।",
+      exp_en: "Bari Doab (Majha) lies between Beas and Ravi; its residents are called 'Majhail'."
+    },
+    {
+      pa: "9. ਰਿਗਵੇਦ ਕਾਲ ਵਿੱਚ 'ਰਾਵੀ' ਦਰਿਆ ਦਾ ਪ੍ਰਾਚੀਨ ਨਾਮ ਕੀ ਸੀ?",
+      en: "9. What was the ancient Rigvedic name of the 'Ravi' river?",
+      opts_pa: ["ਵਿਤਸਤਾ", "ਅਸਿਕਨੀ", "ਪਰੁਸ਼ਨੀ", "ਸ਼ਤੁਦਰੀ"],
+      opts_en: ["Vitasta", "Asikni", "Parushni", "Shatudri"],
+      ans: 2,
+      exp_pa: "ਰਾਵੀ = ਪਰੁਸ਼ਨੀ, ਜੇਹਲਮ = ਵਿਤਸਤਾ, ਚਨਾਬ = ਅਸਿਕਨੀ, ਬਿਆਸ = ਵਿਪਾਸ਼ਾ, ਸਤਲੁਜ = ਸ਼ਤੁਦਰੀ।",
+      exp_en: "Ravi = Parushni, Jhelum = Vitasta, Chenab = Asikni, Beas = Vipasha, Sutlej = Shatudri."
+    },
+    {
+      pa: "10. 'ਪੰਜਾਬ ਸੱਚਮੁੱਚ ਕਈ ਰਾਜਵੰਸ਼ਾਂ ਦਾ ਪੰਘੂੜਾ ਰਿਹਾ ਹੈ।' — ਇਹ ਕਥਨ ਕਿਸ ਇਤਿਹਾਸਕਾਰ ਦਾ ਹੈ?",
+      en: "10. 'Punjab has truly been the cradle of many dynasties.' — Which historian said this?",
+      opts_pa: ["ਡਾ. ਬੀ. ਐਸ. ਨਿੱਝਰ", "ਐਸ. ਐਮ. ਲਤੀਫ਼", "ਡਾ. ਪੀ. ਭਾਟੀਆ", "ਜੇ. ਡੀ. ਕਨਿੰਘਮ"],
+      opts_en: ["Dr. B.S. Nijjar", "S.M. Latif", "Dr. P. Bhatia", "J.D. Cunningham"],
+      ans: 0,
+      exp_pa: "ਇਹ ਕਥਨ ਡਾ. ਬੀ. ਐਸ. ਨਿੱਝਰ ਦਾ ਹੈ।",
+      exp_en: "This statement was made by Dr. B.S. Nijjar."
+    },
+    {
+      pa: "11. ਘੱਗਰ ਅਤੇ ਜਮਨਾ ਦਰਿਆਵਾਂ ਵਿਚਕਾਰਲੇ ਇਲਾਕੇ ਨੂੰ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ?",
+      en: "11. What is the region between the Ghaggar and Yamuna rivers called?",
+      opts_pa: ["ਮਾਲਵਾ", "ਬਾਂਗਰ", "ਤਰਾਈ", "ਸਿੰਧ ਸਾਗਰ"],
+      opts_en: ["Malwa", "Bangar", "Terai", "Sindh Sagar"],
+      ans: 1,
+      exp_pa: "ਘੱਗਰ ਅਤੇ ਜਮਨਾ ਵਿਚਕਾਰਲਾ ਇਲਾਕਾ 'ਬਾਂਗਰ' (ਹਰਿਆਣਾ) ਹੈ, ਜਿੱਥੇ ਪਾਣੀਪਤ ਤੇ ਕੁਰੂਕਸ਼ੇਤਰ ਹਨ।",
+      exp_en: "The region between Ghaggar and Yamuna is 'Bangar' (Haryana), home to Panipat & Kurukshetra."
+    },
+    {
+      pa: "12. ਪੰਜਾਬ ਦਾ 23ਵਾਂ ਜ਼ਿਲ੍ਹਾ ਮਲੇਰਕੋਟਲਾ ਕਿਸ ਸਾਲ ਬਣਿਆ?",
+      en: "12. In which year was Malerkotla formed as Punjab's 23rd district?",
+      opts_pa: ["2011", "2015", "2021", "2025"],
+      opts_en: ["2011", "2015", "2021", "2025"],
+      ans: 2,
+      exp_pa: "2021 ਵਿੱਚ ਮਲੇਰਕੋਟਲਾ ਪੰਜਾਬ ਦਾ 23ਵਾਂ ਜ਼ਿਲ੍ਹਾ ਬਣਿਆ।",
+      exp_en: "Malerkotla was formed as the 23rd district of Punjab in 2021."
+    },
+    {
+      pa: "13. ਮਹਾਂਭਾਰਤ ਅਤੇ ਰਾਮਾਇਣ ਵਿੱਚ ਪੰਜਾਬ ਲਈ ਕਿਹੜਾ ਨਾਮ ਵਰਤਿਆ ਗਿਆ ਹੈ?",
+      en: "13. Which name is used for Punjab in the Mahabharata and Ramayana?",
+      opts_pa: ["ਪੰਚਨਦ", "ਤਸੇਕੀਆ", "ਲਾਹੌਰ ਰਾਜ", "ਸਪਤ ਸਿੰਧੂ"],
+      opts_en: ["Panchanada", "Tsehkia", "Lahore Raj", "Sapta Sindhu"],
+      ans: 0,
+      exp_pa: "ਮਹਾਂਕਾਵਾਂ (ਮਹਾਂਭਾਰਤ, ਰਾਮਾਇਣ) ਅਤੇ ਪੁਰਾਣਾਂ ਵਿੱਚ 'ਪੰਚਨਦ' ਨਾਮ ਵਰਤਿਆ ਗਿਆ ਹੈ।",
+      exp_en: "'Panchanada' is used in the Epics (Mahabharata, Ramayana) and Puranas."
+    },
+    {
+      pa: "14. ਹੇਠ ਲਿਖਿਆਂ ਵਿੱਚੋਂ ਕਿਹੜਾ ਦੁਆਬ ਸਭ ਤੋਂ ਘੱਟ ਉਪਜਾਊ ਮੰਨਿਆ ਜਾਂਦਾ ਹੈ?",
+      en: "14. Which of the following Doabs is considered the least fertile?",
+      opts_pa: ["ਬਿਸਤ ਜਲੰਧਰ ਦੁਆਬ", "ਰਚਨਾ ਦੁਆਬ", "ਬਾਰੀ ਦੁਆਬ", "ਸਿੰਧ ਸਾਗਰ ਦੁਆਬ"],
+      opts_en: ["Bist Jalandhar Doab", "Rechna Doab", "Bari Doab", "Sindh Sagar Doab"],
+      ans: 3,
+      exp_pa: "ਜੇਹਲਮ ਅਤੇ ਸਿੰਧੂ ਵਿਚਕਾਰਲਾ 'ਸਿੰਧ ਸਾਗਰ ਦੁਆਬ' ਪਥਰੀਲਾ ਹੋਣ ਕਾਰਨ ਘੱਟ ਉਪਜਾਊ ਹੈ।",
+      exp_en: "Sindh Sagar Doab (between Jhelum and Indus) is rocky and less fertile."
+    },
+    {
+      pa: "15. ਪ੍ਰਾਚੀਨ ਕਾਲ ਵਿੱਚ ਪੰਜਾਬ ਤੋਂ ਵਿਦੇਸ਼ਾਂ ਨੂੰ ਕਿਹੜੀਆਂ ਵਸਤੂਆਂ ਨਿਰਯਾਤ (Export) ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਸਨ?",
+      en: "15. Which items were exported from Punjab to foreign countries in ancient/medieval times?",
+      opts_pa: ["ਘੋੜੇ ਅਤੇ ਹਥਿਆਰ", "ਅਨਾਜ, ਖੰਡ ਅਤੇ ਸੂਤੀ/ਊਨੀ ਕੱਪੜਾ", "ਖਜੂਰਾਂ ਅਤੇ ਫ਼ਰ", "ਸੁੱਕੇ ਮੇਵੇ"],
+      opts_en: ["Horses and weapons", "Grains, sugar and cotton/woolen cloth", "Dates and fur", "Dry fruits"],
+      ans: 1,
+      exp_pa: "ਪੰਜਾਬ ਤੋਂ ਅਨਾਜ, ਖੰਡ, ਵੜੇਵੇਂ, ਸ਼ਾਲ ਤੇ ਕੱਪੜਾ ਨਿਰਯਾਤ ਹੁੰਦਾ ਸੀ, ਜਦਕਿ ਘੋੜੇ, ਮੇਵੇ ਤੇ ਹਥਿਆਰ ਆਯਾਤ ਹੁੰਦੇ ਸਨ।",
+      exp_en: "Grains, sugar, shawls & textiles were exported; horses, dry fruits & weapons were imported."
+    }
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pa' ? 'en' : 'pa';
+    document.getElementById('langToggle').innerText = currentLang === 'pa' ? 'Switch to English' : 'ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ';
+    document.querySelectorAll('[data-pa]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    score = 0;
+    answered = 0;
+    updateScore();
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-text';
+      qTitle.innerText = currentLang === 'pa' ? q.pa : q.en;
+      card.appendChild(qTitle);
+
+      const opts = currentLang === 'pa' ? q.opts_pa : q.opts_en;
+      const exp = document.createElement('div');
+      exp.className = 'exp-box';
+      exp.innerText = (currentLang === 'pa' ? '💡 ਵਿਆਖਿਆ: ' : '💡 Explanation: ') + (currentLang === 'pa' ? q.exp_pa : q.exp_en);
+
+      opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          answered++;
+          if (oIdx === q.ans) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+          updateScore();
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
