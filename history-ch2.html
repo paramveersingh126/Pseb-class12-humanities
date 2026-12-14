@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSEB Class 12 History • Chapter 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    header h1 { font-size: 19px; font-weight: 700; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 86px;
+      z-index: 40;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .card h3 {
+      font-size: 14.5px;
+      color: #1e40af;
+      margin: 12px 0 6px;
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    .quote {
+      background: #fefce8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      border-radius: 6px;
+      color: #713f12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--primary-light); color: var(--primary); }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .exp-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <a href="index.html" class="back-link" data-pa="← ਸਾਰੇ ਪਾਠ (Home)" data-en="← All Chapters (Home)">← ਸਾਰੇ ਪਾਠ (Home)</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">Switch to English</button>
+  </div>
+  <h1 data-pa="ਪਾਠ 2: ਪੰਜਾਬ ਦੇ ਇਤਿਹਾਸ ਦੇ ਸਰੋਤ" data-en="Chapter 2: Sources of the History of Punjab">ਪਾਠ 2: ਪੰਜਾਬ ਦੇ ਇਤਿਹਾਸ ਦੇ ਸਰੋਤ</h1>
+  <p data-pa="PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ" data-en="PSEB Class 12 • History of the Punjab">PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes', this)" data-pa="📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ" data-en="📖 Revision Notes">📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)" data-pa="📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)" data-en="📝 Practice Quiz (15 Qs)">📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)</button>
+</div>
+
+<div class="container">
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section active">
+    <div class="card">
+      <h2 data-pa="1. ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ ਲਿਖਣ ਵਿੱਚ 9 ਮੁੱਖ ਮੁਸ਼ਕਲਾਂ" data-en="1. 9 Major Difficulties in Writing Punjab History">1. ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ ਲਿਖਣ ਵਿੱਚ 9 ਮੁੱਖ ਮੁਸ਼ਕਲਾਂ</h2>
+      <ul>
+        <li data-pa="<b>1. ਜਨਮ ਸਾਖੀਆਂ ਦੀਆਂ ਕਮੀਆਂ:</b> ਤੱਥਾਂ ਤੇ ਕਲਪਨਾ ਦਾ ਮਿਸ਼ਰਣ; ਕਾਲਕ੍ਰਮ (chronological order) ਦੀ ਘਾਟ; ਸ਼ਰਧਾਲੂਆਂ ਲਈ ਲਿਖੀਆਂ ਗਈਆਂ।" data-en="<b>1. Limitations of Janamsakhis:</b> Mix of fact and myth; lack of chronological order; written for devotees rather than as history."><b>1. ਜਨਮ ਸਾਖੀਆਂ ਦੀਆਂ ਕਮੀਆਂ:</b> ਤੱਥਾਂ ਤੇ ਕਲਪਨਾ ਦਾ ਮਿਸ਼ਰਣ; ਕਾਲਕ੍ਰਮ (chronological order) ਦੀ ਘਾਟ; ਸ਼ਰਧਾਲੂਆਂ ਲਈ ਲਿਖੀਆਂ ਗਈਆਂ।</li>
+        <li data-pa="<b>2. ਮੁਸਲਿਮ ਇਤਿਹਾਸਕਾਰਾਂ ਦਾ ਪੱਖਪਾਤ:</b> ਫ਼ਾਰਸੀ ਲੇਖਕਾਂ ਨੇ ਸਿੱਖਾਂ ਨੂੰ ਦੁਸ਼ਮਣ ਸਮਝ ਕੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ ਨੂੰ ਤੋੜ-ਮਰੋੜ ਕੇ ਪੇਸ਼ ਕੀਤਾ।" data-en="<b>2. Bias of Muslim Historians:</b> Persian chroniclers viewed Sikhs as enemies and distorted Guru Sahib's teachings."><b>2. ਮੁਸਲਿਮ ਇਤਿਹਾਸਕਾਰਾਂ ਦਾ ਪੱਖਪਾਤ:</b> ਫ਼ਾਰਸੀ ਲੇਖਕਾਂ ਨੇ ਸਿੱਖਾਂ ਨੂੰ ਦੁਸ਼ਮਣ ਸਮਝ ਕੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ ਨੂੰ ਤੋੜ-ਮਰੋੜ ਕੇ ਪੇਸ਼ ਕੀਤਾ।</li>
+        <li data-pa="<b>3. ਹਿੰਦੂ ਪੁਜਾਰੀ ਵਰਗ ਦਾ ਵਿਰੋਧ:</b> ਮੂਰਤੀ-ਪੂਜਾ ਅਤੇ ਜਾਤ-ਪਾਤ ਦੇ ਖੰਡਨ ਕਾਰਨ ਬ੍ਰਾਹਮਣ ਵਰਗ ਸਿੱਖਾਂ ਦੇ ਵਿਰੁੱਧ ਹੋ ਗਿਆ।" data-en="<b>3. Hostility of Hindu Priestly Class:</b> Opposed Sikhism due to rejection of idol worship and caste system."><b>3. ਹਿੰਦੂ ਪੁਜਾਰੀ ਵਰਗ ਦਾ ਵਿਰੋਧ:</b> ਮੂਰਤੀ-ਪੂਜਾ ਅਤੇ ਜਾਤ-ਪਾਤ ਦੇ ਖੰਡਨ ਕਾਰਨ ਬ੍ਰਾਹਮਣ ਵਰਗ ਸਿੱਖਾਂ ਦੇ ਵਿਰੁੱਧ ਹੋ ਗਿਆ।</li>
+        <li data-pa="<b>4. ਸਿੱਖ ਵਿਰੋਧੀਆਂ ਦਾ ਵੈਰ-ਭਾਵ:</b> ਗੁਰਗੱਦੀ ਨਾ ਮਿਲਣ ਕਾਰਨ ਪ੍ਰਿਥੀ ਚੰਦ, ਰਾਮ ਰਾਏ ਅਤੇ ਧੀਰ ਮੱਲ ਨੇ ਝੂਠਾ ਪ੍ਰਚਾਰ ਕੀਤਾ।" data-en="<b>4. Enmity of Sikh Rivals:</b> Prithi Chand, Ram Rai, and Dhir Mal spread false propaganda after being denied Guruship."><b>4. ਸਿੱਖ ਵਿਰੋਧੀਆਂ ਦਾ ਵੈਰ-ਭਾਵ:</b> ਗੁਰਗੱਦੀ ਨਾ ਮਿਲਣ ਕਾਰਨ ਪ੍ਰਿਥੀ ਚੰਦ, ਰਾਮ ਰਾਏ ਅਤੇ ਧੀਰ ਮੱਲ ਨੇ ਝੂਠਾ ਪ੍ਰਚਾਰ ਕੀਤਾ।</li>
+        <li data-pa="<b>5. 18ਵੀਂ ਸਦੀ ਦੀ ਅਰਾਜਕਤਾ:</b> ਸਿੱਖਾਂ ਦੇ ਸਿਰਾਂ ਦੇ ਮੁੱਲ ਪੈਣ ਕਾਰਨ ਜੰਗਲਾਂ-ਪਹਾੜਾਂ ਵਿੱਚ ਰਹਿਣਾ ਪਿਆ—ਉਸ ਵੇਲੇ ਕਲਮ ਦੀ ਥਾਂ ਤਲਵਾਰ ਫੜਨ ਦਾ ਸਮਾਂ ਸੀ।" data-en="<b>5. 18th Century Anarchy:</b> With bounties on Sikh heads, it was an era of the sword rather than the pen."><b>5. 18ਵੀਂ ਸਦੀ ਦੀ ਅਰਾਜਕਤਾ:</b> ਸਿੱਖਾਂ ਦੇ ਸਿਰਾਂ ਦੇ ਮੁੱਲ ਪੈਣ ਕਾਰਨ ਜੰਗਲਾਂ-ਪਹਾੜਾਂ ਵਿੱਚ ਰਹਿਣਾ ਪਿਆ—ਉਸ ਵੇਲੇ ਕਲਮ ਦੀ ਥਾਂ ਤਲਵਾਰ ਫੜਨ ਦਾ ਸਮਾਂ ਸੀ।</li>
+        <li data-pa="<b>6. ਸਰੋਤਾਂ ਦਾ ਵਿਨਾਸ਼:</b> ਮੁਗ਼ਲ ਜ਼ੁਲਮਾਂ, ਨਾਦਰ ਸ਼ਾਹ (1739) ਅਤੇ ਅਹਿਮਦ ਸ਼ਾਹ ਅਬਦਾਲੀ ਦੇ 8 ਹਮਲਿਆਂ (1747–67) ਨੇ ਪਵਿੱਤਰ ਲਿਖਤਾਂ ਨਸ਼ਟ ਕੀਤੀਆਂ।" data-en="<b>6. Destruction of Sources:</b> Mughal persecution, Nadir Shah (1739), and Abdali's 8 invasions (1747–67) destroyed manuscripts."><b>6. ਸਰੋਤਾਂ ਦਾ ਵਿਨਾਸ਼:</b> ਮੁਗ਼ਲ ਜ਼ੁਲਮਾਂ, ਨਾਦਰ ਸ਼ਾਹ (1739) ਅਤੇ ਅਹਿਮਦ ਸ਼ਾਹ ਅਬਦਾਲੀ ਦੇ 8 ਹਮਲਿਆਂ (1747–67) ਨੇ ਪਵਿੱਤਰ ਲਿਖਤਾਂ ਨਸ਼ਟ ਕੀਤੀਆਂ।</li>
+        <li data-pa="<b>7. ਮੁਗ਼ਲ ਸਾਮਰਾਜ ਦਾ ਹਿੱਸਾ (1752 ਤੱਕ):</b> ਸਮਕਾਲੀ ਲੇਖਕਾਂ ਨੇ ਪੰਜਾਬ ਦੇ ਸਮਾਜਿਕ-ਆਰਥਿਕ ਜੀਵਨ ਦੀ ਥਾਂ ਸਿਰਫ਼ ਮੁਗ਼ਲ ਬਾਦਸ਼ਾਹਾਂ ਬਾਰੇ ਲਿਖਿਆ।" data-en="<b>7. Part of Mughal Empire (till 1752):</b> Court chroniclers focused on Mughal emperors rather than Punjab's socio-economic life."><b>7. ਮੁਗ਼ਲ ਸਾਮਰਾਜ ਦਾ ਹਿੱਸਾ (1752 ਤੱਕ):</b> ਸਮਕਾਲੀ ਲੇਖਕਾਂ ਨੇ ਪੰਜਾਬ ਦੇ ਸਮਾਜਿਕ-ਆਰਥਿਕ ਜੀਵਨ ਦੀ ਥਾਂ ਸਿਰਫ਼ ਮੁਗ਼ਲ ਬਾਦਸ਼ਾਹਾਂ ਬਾਰੇ ਲਿਖਿਆ।</li>
+        <li data-pa="<b>8. ਅਣਛੋਹੇ (Untapped) ਸਰੋਤ:</b> 1920 ਤੋਂ ਪਹਿਲਾਂ ਮਹੰਤ ਕਈ ਹੱਥ-ਲਿਖਤਾਂ ਲੈ ਗਏ; ਕਈ ਪੱਟੇ, ਚਿੱਠੀਆਂ ਤੇ ਭੱਟ ਵਹੀਆਂ ਅਜੇ ਵੀ ਪਰਿਵਾਰਕ ਸੰਦੂਕਾਂ ਵਿੱਚ ਬੰਦ ਹਨ।" data-en="<b>8. Untapped Sources:</b> Mahants took manuscripts pre-1920; many pattas, letters & Bhatt Vahis remain locked in private chests."><b>8. ਅਣਛੋਹੇ (Untapped) ਸਰੋਤ:</b> 1920 ਤੋਂ ਪਹਿਲਾਂ ਮਹੰਤ ਕਈ ਹੱਥ-ਲਿਖਤਾਂ ਲੈ ਗਏ; ਕਈ ਪੱਟੇ, ਚਿੱਠੀਆਂ ਤੇ ਭੱਟ ਵਹੀਆਂ ਅਜੇ ਵੀ ਪਰਿਵਾਰਕ ਸੰਦੂਕਾਂ ਵਿੱਚ ਬੰਦ ਹਨ।</li>
+        <li data-pa="<b>9. ਪੰਜਾਬ ਦੀ ਵੰਡ (1947):</b> ਲਾਹੌਰ, ਪੰਜਾਬ ਯੂਨੀਵਰਸਿਟੀ ਅਤੇ ਦੁਰਲੱਭ ਪੁਸਤਕਾਂ ਪਾਕਿਸਤਾਨ ਚਲੀਆਂ ਗਈਆਂ ਤੇ ਦੰਗਿਆਂ ਵਿੱਚ ਸਰੋਤ ਨਸ਼ਟ ਹੋਏ।" data-en="<b>9. Partition of Punjab (1947):</b> Lahore, Panjab University, and rare books went to Pakistan; riots destroyed countless records."><b>9. ਪੰਜਾਬ ਦੀ ਵੰਡ (1947):</b> ਲਾਹੌਰ, ਪੰਜਾਬ ਯੂਨੀਵਰਸਿਟੀ ਅਤੇ ਦੁਰਲੱਭ ਪੁਸਤਕਾਂ ਪਾਕਿਸਤਾਨ ਚਲੀਆਂ ਗਈਆਂ ਤੇ ਦੰਗਿਆਂ ਵਿੱਚ ਸਰੋਤ ਨਸ਼ਟ ਹੋਏ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="2. ਸਿੱਖਾਂ ਦਾ ਧਾਰਮਿਕ ਸਾਹਿਤ (5 ਮੁੱਖ ਸਰੋਤ)" data-en="2. Sikh Religious Literature (5 Core Sources)">2. ਸਿੱਖਾਂ ਦਾ ਧਾਰਮਿਕ ਸਾਹਿਤ (5 ਮੁੱਖ ਸਰੋਤ)</h2>
+      <ul>
+        <li data-pa="<b>1. ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (ਆਦਿ ਗ੍ਰੰਥ, 1604 ਈ.):</b> ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਵੱਲੋਂ ਸੰਕਲਿਤ (ਪਹਿਲੇ 5 ਗੁਰੂਆਂ ਦੀ ਬਾਣੀ); ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੀ ਬਾਣੀ ਸ਼ਾਮਲ ਕੀਤੀ (ਕੁੱਲ 6 ਗੁਰੂ + 15 ਭਗਤ + 11 ਭੱਟ + 4 ਗੁਰਸਿੱਖ)।" data-en="<b>1. Sri Guru Granth Sahib Ji (Adi Granth, 1604):</b> Compiled by Guru Arjan Dev Ji; Guru Gobind Singh Ji added Guru Tegh Bahadur Ji's Bani (6 Gurus + 15 Bhagats + 11 Bhatts + 4 Gursikhs)."><b>1. ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (ਆਦਿ ਗ੍ਰੰਥ, 1604 ਈ.):</b> ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਵੱਲੋਂ ਸੰਕਲਿਤ (ਪਹਿਲੇ 5 ਗੁਰੂਆਂ ਦੀ ਬਾਣੀ); ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਨੇ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੀ ਬਾਣੀ ਸ਼ਾਮਲ ਕੀਤੀ (ਕੁੱਲ 6 ਗੁਰੂ + 15 ਭਗਤ + 11 ਭੱਟ + 4 ਗੁਰਸਿੱਖ)।</li>
+        <li data-pa="<b>2. ਦਸਮ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (1721 ਈ.):</b> ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਵੱਲੋਂ ਸੰਕਲਿਤ (18 ਰਚਨਾਵਾਂ)। ਮੁੱਖ ਇਤਿਹਾਸਕ ਰਚਨਾਵਾਂ: <b>ਬਚਿੱਤਰ ਨਾਟਕ</b> (ਸਵੈ-ਜੀਵਨੀ) ਅਤੇ <b>ਜ਼ਫ਼ਰਨਾਮਾ</b> (ਦੀਨਾ-ਕਾਂਗੜ ਤੋਂ ਔਰੰਗਜ਼ੇਬ ਨੂੰ ਲਿਖਿਆ ਫ਼ਾਰਸੀ ਜਿੱਤ ਦਾ ਪੱਤਰ)।" data-en="<b>2. Dasam Granth Sahib Ji (1721):</b> Compiled by Bhai Mani Singh Ji (18 works). Key works: <b>Bachittar Natak</b> (autobiography) and <b>Zafarnama</b> (Persian victory letter from Dina-Kangar to Aurangzeb)."><b>2. ਦਸਮ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (1721 ਈ.):</b> ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਵੱਲੋਂ ਸੰਕਲਿਤ (18 ਰਚਨਾਵਾਂ)। ਮੁੱਖ ਇਤਿਹਾਸਕ ਰਚਨਾਵਾਂ: <b>ਬਚਿੱਤਰ ਨਾਟਕ</b> (ਸਵੈ-ਜੀਵਨੀ) ਅਤੇ <b>ਜ਼ਫ਼ਰਨਾਮਾ</b> (ਦੀਨਾ-ਕਾਂਗੜ ਤੋਂ ਔਰੰਗਜ਼ੇਬ ਨੂੰ ਲਿਖਿਆ ਫ਼ਾਰਸੀ ਜਿੱਤ ਦਾ ਪੱਤਰ)।</li>
+        <li data-pa="<b>3. ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦੀਆਂ ਵਾਰਾਂ (39 ਵਾਰਾਂ):</b> ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੇ ਪਹਿਲੇ ਜਥੇਦਾਰ; ਇਨ੍ਹਾਂ ਨੂੰ <b>'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਕੁੰਜੀ'</b> ਕਿਹਾ ਜਾਂਦਾ ਹੈ (ਪਹਿਲੀ ਵਾਰ: ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜੀਵਨ; 11ਵੀਂ ਵਾਰ: ਪ੍ਰਮੁੱਖ ਸਿੱਖ)।" data-en="<b>3. Vaars of Bhai Gurdas Ji (39 Vaars):</b> First Jathedar of Sri Akal Takht Sahib; known as the <b>'Key to Sri Guru Granth Sahib Ji'</b> (1st Vaar: Guru Nanak Dev Ji's life; 11th Vaar: prominent Sikhs)."><b>3. ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦੀਆਂ ਵਾਰਾਂ (39 ਵਾਰਾਂ):</b> ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੇ ਪਹਿਲੇ ਜਥੇਦਾਰ; ਇਨ੍ਹਾਂ ਨੂੰ <b>'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਕੁੰਜੀ'</b> ਕਿਹਾ ਜਾਂਦਾ ਹੈ (ਪਹਿਲੀ ਵਾਰ: ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜੀਵਨ; 11ਵੀਂ ਵਾਰ: ਪ੍ਰਮੁੱਖ ਸਿੱਖ)।</li>
+        <li data-pa="<b>4. ਚਾਰ ਪ੍ਰਮੁੱਖ ਜਨਮ ਸਾਖੀਆਂ:</b> (a) <b>ਪੁਰਾਤਨ ਜਨਮ ਸਾਖੀ</b> (ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤੇ ਭਰੋਸੇਯੋਗ; ਭਾਈ ਵੀਰ ਸਿੰਘ ਜੀ ਨੇ 1926 ਵਿੱਚ ਸੰਪਾਦਿਤ ਕੀਤੀ), (b) <b>ਮਿਹਰਬਾਨ ਦੀ ਜਨਮ ਸਾਖੀ</b> (ਭਰੋਸੇਯੋਗ, ਸਹੀ ਕਾਲਕ੍ਰਮ), (c) <b>ਭਾਈ ਬਾਲੇ ਵਾਲੀ ਜਨਮ ਸਾਖੀ</b> (ਕਲਪਨਾਤਮਕ ਤੇ ਅਪ੍ਰਮਾਣਿਕ), (d) <b>ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ (ਗਿਆਨ ਰਤਨਾਵਲੀ)</b> (ਬਹੁਤ ਪ੍ਰਮਾਣਿਕ)।" data-en="<b>4. Four Main Janamsakhis:</b> (a) <b>Puratan</b> (oldest & reliable; edited by Bhai Vir Singh in 1926), (b) <b>Meharban's</b> (reliable chronology), (c) <b>Bhai Bala's</b> (imaginary & unauthentic), (d) <b>Bhai Mani Singh's (Gyan Ratnavali)</b> (highly authentic)."><b>4. ਚਾਰ ਪ੍ਰਮੁੱਖ ਜਨਮ ਸਾਖੀਆਂ:</b> (a) <b>ਪੁਰਾਤਨ ਜਨਮ ਸਾਖੀ</b> (ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤੇ ਭਰੋਸੇਯੋਗ; ਭਾਈ ਵੀਰ ਸਿੰਘ ਜੀ ਨੇ 1926 ਵਿੱਚ ਸੰਪਾਦਿਤ ਕੀਤੀ), (b) <b>ਮਿਹਰਬਾਨ ਦੀ ਜਨਮ ਸਾਖੀ</b> (ਭਰੋਸੇਯੋਗ, ਸਹੀ ਕਾਲਕ੍ਰਮ), (c) <b>ਭਾਈ ਬਾਲੇ ਵਾਲੀ ਜਨਮ ਸਾਖੀ</b> (ਕਲਪਨਾਤਮਕ ਤੇ ਅਪ੍ਰਮਾਣਿਕ), (d) <b>ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ (ਗਿਆਨ ਰਤਨਾਵਲੀ)</b> (ਬਹੁਤ ਪ੍ਰਮਾਣਿਕ)।</li>
+        <li data-pa="<b>5. ਹੁਕਮਨਾਮੇ:</b> ਗੁਰੂ ਸਾਹਿਬਾਨ ਵੱਲੋਂ ਸੰਗਤਾਂ ਨੂੰ ਜਾਰੀ ਆਦੇਸ਼; ਕੁੱਲ 89 ਉਪਲਬਧ (34 ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ; 23 ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੇ)।" data-en="<b>5. Hukamnamas:</b> Edicts issued by Gurus to Sangat; 89 available (34 of Guru Gobind Singh Ji; 23 of Guru Tegh Bahadur Ji)."><b>5. ਹੁਕਮਨਾਮੇ:</b> ਗੁਰੂ ਸਾਹਿਬਾਨ ਵੱਲੋਂ ਸੰਗਤਾਂ ਨੂੰ ਜਾਰੀ ਆਦੇਸ਼; ਕੁੱਲ 89 ਉਪਲਬਧ (34 ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ; 23 ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੇ)।</li>
+      </ul>
+      <div class="quote" data-pa="ਡਾ. ਏ.ਸੀ. ਬੈਨਰਜੀ: 'ਆਦਿ ਗ੍ਰੰਥ ਪੰਜਾਬ ਦੀਆਂ ਰਾਜਨੀਤਿਕ, ਧਾਰਮਿਕ, ਸਮਾਜਿਕ ਅਤੇ ਆਰਥਿਕ ਹਾਲਤਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਦੀ ਇੱਕ ਅਮੀਰ ਖਾਣ ਹੈ।'" data-en="Dr. A.C. Banerjee: 'Adi Granth is a rich mine of information on the political, religious, social and economic conditions of Punjab.'">ਡਾ. ਏ.ਸੀ. ਬੈਨਰਜੀ: "ਆਦਿ ਗ੍ਰੰਥ ਪੰਜਾਬ ਦੀਆਂ ਰਾਜਨੀਤਿਕ, ਧਾਰਮਿਕ, ਸਮਾਜਿਕ ਅਤੇ ਆਰਥਿਕ ਹਾਲਤਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਦੀ ਇੱਕ ਅਮੀਰ ਖਾਣ ਹੈ।"</div>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="3. ਪ੍ਰਮੁੱਖ ਪੰਜਾਬੀ, ਫ਼ਾਰਸੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਰਚਨਾਵਾਂ" data-en="3. Key Punjabi, Persian & English Works">3. ਪ੍ਰਮੁੱਖ ਪੰਜਾਬੀ, ਫ਼ਾਰਸੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਰਚਨਾਵਾਂ</h2>
+      <table>
+        <tr>
+          <th data-pa="ਪੰਜਾਬੀ / ਹਿੰਦੀ" data-en="Punjabi / Hindi">ਪੰਜਾਬੀ / ਹਿੰਦੀ</th>
+          <th data-pa="ਫ਼ਾਰਸੀ (Persian)" data-en="Persian">ਫ਼ਾਰਸੀ (Persian)</th>
+          <th data-pa="ਅੰਗਰੇਜ਼ੀ / ਯੂਰਪੀ" data-en="English / European">ਅੰਗਰੇਜ਼ੀ / ਯੂਰਪੀ</th>
+        </tr>
+        <tr>
+          <td data-pa="1. <b>ਸ੍ਰੀ ਗੁਰਸੋਭਾ</b> — ਸੈਨਾਪਤਿ (1741)<br>2. <b>ਭਗਤ ਰਤਨਾਵਲੀ</b> — ਭਾਈ ਮਨੀ ਸਿੰਘ<br>3. <b>ਬੰਸਾਵਲੀਨਾਮਾ</b> — ਕੇਸਰ ਸਿੰਘ ਛਿੱਬਰ (1780)<br>4. <b>ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼</b> — ਰਤਨ ਸਿੰਘ ਭੰਗੂ (1841; ਸਿੱਖ ਵੱਲੋਂ ਪਹਿਲੀ ਇਤਿਹਾਸਕ ਪੁਸਤਕ)<br>5. <b>ਤਵਾਰੀਖ਼ ਗੁਰੂ ਖ਼ਾਲਸਾ</b> — ਗਿਆਨੀ ਗਿਆਨ ਸਿੰਘ" data-en="1. <b>Sri Gursobha</b> — Sainapati (1741)<br>2. <b>Bhagat Ratnavali</b> — Bhai Mani Singh<br>3. <b>Bansavalinama</b> — Kesar Singh Chhibber (1780)<br>4. <b>Prachin Panth Prakash</b> — Rattan Singh Bhangu (1841)<br>5. <b>Tawarikh Guru Khalsa</b> — Giani Gian Singh">1. <b>ਸ੍ਰੀ ਗੁਰਸੋਭਾ</b> — ਸੈਨਾਪਤਿ (1741)<br>2. <b>ਭਗਤ ਰਤਨਾਵਲੀ</b> — ਭਾਈ ਮਨੀ ਸਿੰਘ<br>3. <b>ਬੰਸਾਵਲੀਨਾਮਾ</b> — ਕੇਸਰ ਸਿੰਘ ਛਿੱਬਰ (1780)<br>4. <b>ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼</b> — ਰਤਨ ਸਿੰਘ ਭੰਗੂ (1841; ਸਿੱਖ ਵੱਲੋਂ ਪਹਿਲੀ ਇਤਿਹਾਸਕ ਪੁਸਤਕ)<br>5. <b>ਤਵਾਰੀਖ਼ ਗੁਰੂ ਖ਼ਾਲਸਾ</b> — ਗਿਆਨੀ ਗਿਆਨ ਸਿੰਘ</td>
+          <td data-pa="1. <b>ਬਾਬਰਨਾਮਾ</b> — ਬਾਬਰ (ਮੂਲ ਤੁਰਕੀ)<br>2. <b>ਆਈਨ-ਏ-ਅਕਬਰੀ</b> — ਅਬੁਲ ਫ਼ਜ਼ਲ<br>3. <b>ਤੁਜ਼ਕ-ਏ-ਜਹਾਂਗੀਰੀ</b> — ਜਹਾਂਗੀਰ<br>4. <b>ਜੰਗਨਾਮਾ</b> — ਕਾਜ਼ੀ ਨੂਰ ਮੁਹੰਮਦ (1764)<br>5. <b>ਉਮਦਤ-ਉਤ-ਤਵਾਰੀਖ਼</b> — ਸੋਹਣ ਲਾਲ ਸੂਰੀ (ਰਣਜੀਤ ਸਿੰਘ ਦਾ ਦਰਬਾਰੀ)" data-en="1. <b>Baburnama</b> — Babur (orig. Turkish)<br>2. <b>Ain-i-Akbari</b> — Abul Fazl<br>3. <b>Tuzuk-i-Jahangiri</b> — Jahangir<br>4. <b>Jangnama</b> — Qazi Nur Muhammad (1764)<br>5. <b>Umdat-ut-Tawarikh</b> — Sohan Lal Suri">1. <b>ਬਾਬਰਨਾਮਾ</b> — ਬਾਬਰ (ਮੂਲ ਤੁਰਕੀ)<br>2. <b>ਆਈਨ-ਏ-ਅਕਬਰੀ</b> — ਅਬੁਲ ਫ਼ਜ਼ਲ<br>3. <b>ਤੁਜ਼ਕ-ਏ-ਜਹਾਂਗੀਰੀ</b> — ਜਹਾਂਗੀਰ<br>4. <b>ਜੰਗਨਾਮਾ</b> — ਕਾਜ਼ੀ ਨੂਰ ਮੁਹੰਮਦ (1764)<br>5. <b>ਉਮਦਤ-ਉਤ-ਤਵਾਰੀਖ਼</b> — ਸੋਹਣ ਲਾਲ ਸੂਰੀ (ਰਣਜੀਤ ਸਿੰਘ ਦਾ ਦਰਬਾਰੀ)</td>
+          <td data-pa="1. <b>ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ</b> — ਜੇ.ਡੀ. ਕਨਿੰਘਮ (1849; ਸਭ ਤੋਂ ਪ੍ਰਮਾਣਿਕ)<br>2. <b>ਦ ਸਿੱਖ ਰਿਲੀਜਨ</b> — ਮੈਕਸ ਆਰਥਰ ਮੈਕਾਲਿਫ਼ (1909, 6 ਜਿਲਦਾਂ)<br>3. <b>ਜਰਨੀ ਫ਼ਰਾਮ ਬੰਗਾਲ ਟੂ ਇੰਗਲੈਂਡ</b> — ਜਾਰਜ ਫ਼ੋਰਸਟਰ<br>4. <b>ਓਰਿਜਿਨ ਆਫ਼ ਸਿੱਖ ਪਾਵਰ</b> — ਐਚ.ਟੀ. ਪ੍ਰਿੰਸੈਪ (1834)<br>5. <b>ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ</b> — ਡਾ. ਡਬਲਿਊ.ਐਲ. ਮੈਕਗ੍ਰੈਗਰ (1846)" data-en="1. <b>History of the Sikhs</b> — J.D. Cunningham (1849)<br>2. <b>The Sikh Religion</b> — M.A. Macauliffe (1909, 6 vols)<br>3. <b>Journey from Bengal to England</b> — George Forster<br>4. <b>Origin of Sikh Power</b> — H.T. Prinsep (1834)<br>5. <b>History of the Sikhs</b> — W.L. McGregor (1846)">1. <b>ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ</b> — ਜੇ.ਡੀ. ਕਨਿੰਘਮ (1849; ਸਭ ਤੋਂ ਪ੍ਰਮਾਣਿਕ)<br>2. <b>ਦ ਸਿੱਖ ਰਿਲੀਜਨ</b> — ਮੈਕਸ ਆਰਥਰ ਮੈਕਾਲਿਫ਼ (1909, 6 ਜਿਲਦਾਂ)<br>3. <b>ਜਰਨੀ ਫ਼ਰਾਮ ਬੰਗਾਲ ਟੂ ਇੰਗਲੈਂਡ</b> — ਜਾਰਜ ਫ਼ੋਰਸਟਰ<br>4. <b>ਓਰਿਜਿਨ ਆਫ਼ ਸਿੱਖ ਪਾਵਰ</b> — ਐਚ.ਟੀ. ਪ੍ਰਿੰਸੈਪ (1834)<br>5. <b>ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ</b> — ਡਾ. ਡਬਲਿਊ.ਐਲ. ਮੈਕਗ੍ਰੈਗਰ (1846)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="4. ਪੁਰਾਲੇਖ ਅਤੇ 1-ਅੰਕ ਪ੍ਰੀਖਿਆ ਬੈਂਕ" data-en="4. Archival Records & 1-Mark Exam Bank">4. ਪੁਰਾਲੇਖ ਅਤੇ 1-ਅੰਕ ਪ੍ਰੀਖਿਆ ਬੈਂਕ</h2>
+      <ul>
+        <li data-pa="<b>ਭੱਟ ਵਹੀਆਂ:</b> ਗਿਆਨੀ ਗਰਜਾ ਸਿੰਘ ਵੱਲੋਂ ਖੋਜੀਆਂ ਗਈਆਂ (ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਜੀ, ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਅਤੇ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਮਿਤੀਵਾਰ ਰਿਕਾਰਡ)।" data-en="<b>Bhatt Vahis:</b> Discovered by Giani Garja Singh (dated records of 6th, 9th, and 10th Gurus)."><b>ਭੱਟ ਵਹੀਆਂ:</b> ਗਿਆਨੀ ਗਰਜਾ ਸਿੰਘ ਵੱਲੋਂ ਖੋਜੀਆਂ ਗਈਆਂ (ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਜੀ, ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਅਤੇ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਮਿਤੀਵਾਰ ਰਿਕਾਰਡ)।</li>
+        <li data-pa="<b>ਖ਼ਾਲਸਾ ਦਰਬਾਰ ਰਿਕਾਰਡ:</b> ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦੇ ਸਮੇਂ ਦੇ 1 ਲੱਖ ਤੋਂ ਵੱਧ ਫ਼ਾਰਸੀ ਰਿਕਾਰਡ, ਜੋ <b>ਸੀਤਾ ਰਾਮ ਕੋਹਲੀ (1919)</b> ਵੱਲੋਂ ਸੂਚੀਬੱਧ ਕੀਤੇ ਗਏ।" data-en="<b>Khalsa Darbar Records:</b> Over 1 lakh Persian records of Maharaja Ranjit Singh's reign, catalogued by <b>Sita Ram Kohli (1919)</b>."><b>ਖ਼ਾਲਸਾ ਦਰਬਾਰ ਰਿਕਾਰਡ:</b> ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦੇ ਸਮੇਂ ਦੇ 1 ਲੱਖ ਤੋਂ ਵੱਧ ਫ਼ਾਰਸੀ ਰਿਕਾਰਡ, ਜੋ <b>ਸੀਤਾ ਰਾਮ ਕੋਹਲੀ (1919)</b> ਵੱਲੋਂ ਸੂਚੀਬੱਧ ਕੀਤੇ ਗਏ।</li>
+        <li data-pa="<b>1-ਅੰਕ ਸੂਖ਼ਮ ਤੱਥ:</b><br>• <i>ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ</i> — ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ (1843)<br>• <i>ਦਬਿਸਤਾਨ-ਏ-ਮਜ਼ਾਹਿਬ</i> — ਮੁਬਿਦ ਜ਼ੁਲਫ਼ਿਕਾਰ ਅਰਦਿਸਤਾਨੀ (ਪਹਿਲਾਂ ਮੋਹਸਿਨ ਫ਼ਾਨੀ ਮੰਨਿਆ ਜਾਂਦਾ ਸੀ)<br>• <i>ਖ਼ੁਲਾਸਤ-ਉਤ-ਤਵਾਰੀਖ਼</i> — ਸੁਜਾਨ ਰਾਏ ਭੰਡਾਰੀ (1696)<br>• <i>ਜ਼ਫ਼ਰਨਾਮਾ-ਏ-ਰਣਜੀਤ ਸਿੰਘ</i> — ਦੀਵਾਨ ਅਮਰਨਾਥ<br>• <i>ਚਾਰ ਬਾਗ਼-ਏ-ਪੰਜਾਬ</i> — ਗਣੇਸ਼ ਦਾਸ ਵਡੇਹਰਾ (1855)<br>• <i>ਸਕੈੱਚ ਆਫ਼ ਦ ਸਿੱਖਸ</i> — ਜੌਨ ਮੈਲਕਮ (1812)" data-en="<b>1-Mark Key Facts:</b><br>• <i>Gur Pratap Suraj Granth</i> — Bhai Santokh Singh (1843)<br>• <i>Dabistan-i-Mazahib</i> — Mubad Zulfiqar Ardistani (earlier attributed to Mohsin Fani)<br>• <i>Khulasat-ut-Tawarikh</i> — Sujan Rai Bhandari (1696)<br>• <i>Zafarnama-i-Ranjit Singh</i> — Diwan Amarnath<br>• <i>Char Bagh-i-Punjab</i> — Ganesh Das Badehra (1855)<br>• <i>Sketch of the Sikhs</i> — John Malcolm (1812)"><b>1-ਅੰਕ ਸੂਖ਼ਮ ਤੱਥ:</b><br>• <i>ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ</i> — ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ (1843)<br>• <i>ਦਬਿਸਤਾਨ-ਏ-ਮਜ਼ਾਹਿਬ</i> — ਮੁਬਿਦ ਜ਼ੁਲਫ਼ਿਕਾਰ ਅਰਦਿਸਤਾਨੀ (ਪਹਿਲਾਂ ਮੋਹਸਿਨ ਫ਼ਾਨੀ ਮੰਨਿਆ ਜਾਂਦਾ ਸੀ)<br>• <i>ਖ਼ੁਲਾਸਤ-ਉਤ-ਤਵਾਰੀਖ਼</i> — ਸੁਜਾਨ ਰਾਏ ਭੰਡਾਰੀ (1696)<br>• <i>ਜ਼ਫ਼ਰਨਾਮਾ-ਏ-ਰਣਜੀਤ ਸਿੰਘ</i> — ਦੀਵਾਨ ਅਮਰਨਾਥ<br>• <i>ਚਾਰ ਬਾਗ਼-ਏ-ਪੰਜਾਬ</i> — ਗਣੇਸ਼ ਦਾਸ ਵਡੇਹਰਾ (1855)<br>• <i>ਸਕੈੱਚ ਆਫ਼ ਦ ਸਿੱਖਸ</i> — ਜੌਨ ਮੈਲਕਮ (1812)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz" class="section">
+    <div class="quiz-header">
+      <span data-pa="ਪਾਠ 2 ਅਭਿਆਸ ਟੈਸਟ" data-en="Chapter 2 Practice Test">ਪਾਠ 2 ਅਭਿਆਸ ਟੈਸਟ</span>
+      <span id="scoreDisplay">Score: 0 / 15</span>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" onclick="renderQuiz()" data-pa="🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ" data-en="🔄 Restart Quiz">🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'pa';
+  let score = 0;
+
+  const questions = [
+    {
+      pa: "1. ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (ਆਦਿ ਗ੍ਰੰਥ) ਦਾ ਸੰਕਲਨ 1604 ਈ. ਵਿੱਚ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਕੀਤਾ?",
+      en: "1. Which Guru compiled Sri Guru Granth Sahib Ji (Adi Granth) in 1604 AD?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Arjan Dev Ji", "Sri Guru Gobind Singh Ji"],
+      ans: 2,
+      exp_pa: "1604 ਈ. ਵਿੱਚ ਪੰਜਵੇਂ ਗੁਰੂ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਨੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦਾ ਸੰਕਲਨ ਕੀਤਾ।",
+      exp_en: "Sri Guru Arjan Dev Ji compiled the Adi Granth Sahib Ji in 1604 AD."
+    },
+    {
+      pa: "2. ਕਿਸ ਦੀਆਂ ਰਚਨਾਵਾਂ ਨੂੰ 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਕੁੰਜੀ' ਕਿਹਾ ਜਾਂਦਾ ਹੈ?",
+      en: "2. Whose compositions are known as the 'Key to Sri Guru Granth Sahib Ji'?",
+      opts_pa: ["ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ", "ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦੀਆਂ ਵਾਰਾਂ", "ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ", "ਸੈਨਾਪਤਿ"],
+      opts_en: ["Bhai Mani Singh Ji", "Vaars of Bhai Gurdas Ji", "Bhai Santokh Singh", "Sainapati"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੇ ਪਹਿਲੇ ਜਥੇਦਾਰ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦੀਆਂ 39 ਵਾਰਾਂ ਨੂੰ 'ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਕੁੰਜੀ' ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
+      exp_en: "The 39 Vaars of Bhai Gurdas Ji (first Jathedar of Akal Takht) are called the Key to Sri Guru Granth Sahib Ji."
+    },
+    {
+      pa: "3. 'ਦਸਮ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ' ਦਾ ਸੰਕਲਨ 1721 ਈ. ਵਿੱਚ ਕਿਸ ਨੇ ਕੀਤਾ ਸੀ?",
+      en: "3. Who compiled 'Dasam Granth Sahib Ji' in 1721 AD?",
+      opts_pa: ["ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ", "ਭਾਈ ਗੁਰਦਾਸ ਜੀ", "ਬਾਬਾ ਦੀਪ ਸਿੰਘ ਜੀ", "ਕੇਸਰ ਸਿੰਘ ਛਿੱਬਰ"],
+      opts_en: ["Bhai Mani Singh Ji", "Bhai Gurdas Ji", "Baba Deep Singh Ji", "Kesar Singh Chhibber"],
+      ans: 0,
+      exp_pa: "ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਨੇ 1721 ਈ. ਵਿੱਚ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੀਆਂ 18 ਰਚਨਾਵਾਂ ਨੂੰ ਦਸਮ ਗ੍ਰੰਥ ਵਿੱਚ ਸੰਕਲਿਤ ਕੀਤਾ।",
+      exp_en: "Bhai Mani Singh Ji compiled 18 works of Guru Gobind Singh Ji into Dasam Granth in 1721."
+    },
+    {
+      pa: "4. ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੀ ਸਵੈ-ਜੀਵਨੀ ਦਾ ਨਾਮ ਕੀ ਹੈ?",
+      en: "4. What is the title of Sri Guru Gobind Singh Ji's autobiography?",
+      opts_pa: ["ਜ਼ਫ਼ਰਨਾਮਾ", "ਬਚਿੱਤਰ ਨਾਟਕ", "ਸ੍ਰੀ ਗੁਰਸੋਭਾ", "ਗਿਆਨ ਰਤਨਾਵਲੀ"],
+      opts_en: ["Zafarnama", "Bachittar Natak", "Sri Gursobha", "Gyan Ratnavali"],
+      ans: 1,
+      exp_pa: "'ਬਚਿੱਤਰ ਨਾਟਕ' ਦਸਮ ਗ੍ਰੰਥ ਵਿੱਚ ਦਰਜ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੀ ਸਵੈ-ਜੀਵਨੀ ਹੈ।",
+      exp_en: "'Bachittar Natak' in the Dasam Granth is Guru Gobind Singh Ji's autobiography."
+    },
+    {
+      pa: "5. ਹੇਠ ਲਿਖੀਆਂ ਜਨਮ ਸਾਖੀਆਂ ਵਿੱਚੋਂ ਕਿਹੜੀ ਜਨਮ ਸਾਖੀ ਕਲਪਨਾਤਮਕ ਅਤੇ ਅਪ੍ਰਮਾਣਿਕ ਮੰਨੀ ਜਾਂਦੀ ਹੈ?",
+      en: "5. Which of the following Janamsakhis is considered imaginary and unauthentic?",
+      opts_pa: ["ਪੁਰਾਤਨ ਜਨਮ ਸਾਖੀ", "ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਦੀ ਜਨਮ ਸਾਖੀ", "ਭਾਈ ਬਾਲੇ ਵਾਲੀ ਜਨਮ ਸਾਖੀ", "ਮਿਹਰਬਾਨ ਦੀ ਜਨਮ ਸਾਖੀ"],
+      opts_en: ["Puratan Janamsakhi", "Bhai Mani Singh's Janamsakhi", "Bhai Bala's Janamsakhi", "Meharban's Janamsakhi"],
+      ans: 2,
+      exp_pa: "ਭਾਈ ਬਾਲੇ ਵਾਲੀ ਜਨਮ ਸਾਖੀ ਬਾਅਦ ਵਿੱਚ ਲਿਖੀ ਗਈ ਅਤੇ ਕਲਪਨਾਤਮਕ ਹੋਣ ਕਾਰਨ ਅਪ੍ਰਮਾਣਿਕ ਮੰਨੀ ਜਾਂਦੀ ਹੈ।",
+      exp_en: "Bhai Bala's Janamsakhi was written much later and is considered imaginary and unauthentic."
+    },
+    {
+      pa: "6. 'ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ' (1849) ਕਿਸ ਬ੍ਰਿਟਿਸ਼ ਇਤਿਹਾਸਕਾਰ ਦੀ ਸਭ ਤੋਂ ਪ੍ਰਮਾਣਿਕ ਰਚਨਾ ਹੈ?",
+      en: "6. 'History of the Sikhs' (1849) is the most authentic work of which British historian?",
+      opts_pa: ["ਜੇ. ਡੀ. ਕਨਿੰਘਮ", "ਜੌਨ ਮੈਲਕਮ", "ਐਚ. ਟੀ. ਪ੍ਰਿੰਸੈਪ", "ਵਿਲੀਅਮ ਔਸਬੋਰਨ"],
+      opts_en: ["J.D. Cunningham", "John Malcolm", "H.T. Prinsep", "William Osborne"],
+      ans: 0,
+      exp_pa: "ਜੇ.ਡੀ. ਕਨਿੰਘਮ ਦੀ 1849 ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ 'ਹਿਸਟਰੀ ਆਫ਼ ਦ ਸਿੱਖਸ' ਸਭ ਤੋਂ ਨਿਰਪੱਖ ਤੇ ਪ੍ਰਮਾਣਿਕ ਬ੍ਰਿਟਿਸ਼ ਰਚਨਾ ਹੈ।",
+      exp_en: "J.D. Cunningham's 'History of the Sikhs' (1849) is the most objective and authentic British work."
+    },
+    {
+      pa: "7. ਕਿਸ ਵਿਦਵਾਨ ਨੇ ਗੁਰੂ ਜੀਵਨੀਆਂ ਅਤੇ ਗੁਰਬਾਣੀ ਦਾ ਅੰਗਰੇਜ਼ੀ ਅਨੁਵਾਦ ('ਦ ਸਿੱਖ ਰਿਲੀਜਨ', 6 ਜਿਲਦਾਂ) ਲਿਖਣ ਲਈ ਜੱਜ ਦੇ ਅਹੁਦੇ ਤੋਂ ਅਸਤੀਫ਼ਾ ਦਿੱਤਾ ਸੀ?",
+      en: "7. Which scholar resigned as a judge to write 'The Sikh Religion' (6 volumes)?",
+      opts_pa: ["ਜਾਰਜ ਫ਼ੋਰਸਟਰ", "ਮੈਕਸ ਆਰਥਰ ਮੈਕਾਲਿਫ਼", "ਅਲੈਗਜ਼ੈਂਡਰ ਬਰਨਜ਼", "ਡਬਲਿਊ. ਐਲ. ਮੈਕਗ੍ਰੈਗਰ"],
+      opts_en: ["George Forster", "Max Arthur Macauliffe", "Alexander Burnes", "W.L. McGregor"],
+      ans: 1,
+      exp_pa: "ਮੈਕਸ ਆਰਥਰ ਮੈਕਾਲਿਫ਼ ਨੇ 1909 ਵਿੱਚ 6 ਜਿਲਦਾਂ ਵਿੱਚ 'ਦ ਸਿੱਖ ਰਿਲੀਜਨ' ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੀ।",
+      exp_en: "Max Arthur Macauliffe resigned his judgeship and published 'The Sikh Religion' in 6 volumes in 1909."
+    },
+    {
+      pa: "8. ਕਿਸੇ ਸਿੱਖ ਵੱਲੋਂ ਲਿਖੀ ਗਈ ਪਹਿਲੀ ਕ੍ਰਮਬੱਧ ਇਤਿਹਾਸਕ ਪੁਸਤਕ 'ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼' (1841) ਦਾ ਲੇਖਕ ਕੌਣ ਹੈ?",
+      en: "8. Who wrote 'Prachin Panth Prakash' (1841), the first systematic history written by a Sikh?",
+      opts_pa: ["ਗਿਆਨੀ ਗਿਆਨ ਸਿੰਘ", "ਰਤਨ ਸਿੰਘ ਭੰਗੂ", "ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ", "ਕੇਸਰ ਸਿੰਘ ਛਿੱਬਰ"],
+      opts_en: ["Giani Gian Singh", "Rattan Singh Bhangu", "Bhai Santokh Singh", "Kesar Singh Chhibber"],
+      ans: 1,
+      exp_pa: "ਸਰਦਾਰ ਰਤਨ ਸਿੰਘ ਭੰਗੂ ਨੇ 1841 ਈ. ਵਿੱਚ 'ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼' ਦੀ ਰਚਨਾ ਕੀਤੀ।",
+      exp_en: "Sardar Rattan Singh Bhangu authored 'Prachin Panth Prakash' in 1841."
+    },
+    {
+      pa: "9. 'ਉਮਦਤ-ਉਤ-ਤਵਾਰੀਖ਼' (ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦਾ ਦਰਬਾਰੀ ਇਤਿਹਾਸ) ਕਿਸ ਨੇ ਲਿਖੀ?",
+      en: "9. Who wrote 'Umdat-ut-Tawarikh', the court chronicle of Maharaja Ranjit Singh?",
+      opts_pa: ["ਸੋਹਣ ਲਾਲ ਸੂਰੀ", "ਦੀਵਾਨ ਅਮਰਨਾਥ", "ਬੂਟੇ ਸ਼ਾਹ", "ਖੁਸ਼ਵਕਤ ਰਾਏ"],
+      opts_en: ["Sohan Lal Suri", "Diwan Amarnath", "Bute Shah", "Khushwaqt Rai"],
+      ans: 0,
+      exp_pa: "ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਦੇ ਦਰਬਾਰੀ ਅਖ਼ਬਾਰ ਨਵੀਸ ਸੋਹਣ ਲਾਲ ਸੂਰੀ ਨੇ 'ਉਮਦਤ-ਉਤ-ਤਵਾਰੀਖ਼' ਲਿਖੀ।",
+      exp_en: "Court chronicler Sohan Lal Suri wrote 'Umdat-ut-Tawarikh'."
+    },
+    {
+      pa: "10. 'ਜੰਗਨਾਮਾ' (1764) ਵਿੱਚ ਅਹਿਮਦ ਸ਼ਾਹ ਅਬਦਾਲੀ ਦੇ 7ਵੇਂ ਹਮਲੇ ਅਤੇ ਸਿੱਖਾਂ ਦੀ ਬਹਾਦਰੀ ਦਾ ਅੱਖੀਂ ਡਿੱਠਾ ਹਾਲ ਕਿਸ ਨੇ ਲਿਖਿਆ?",
+      en: "10. Who gave an eyewitness account of Abdali's 7th invasion and Sikh valor in 'Jangnama' (1764)?",
+      opts_pa: ["ਕਾਜ਼ੀ ਨੂਰ ਮੁਹੰਮਦ", "ਤਹਿਮਾਸ ਖ਼ਾਨ", "ਖ਼ਫ਼ੀ ਖ਼ਾਨ", "ਅਬੁਲ ਫ਼ਜ਼ਲ"],
+      opts_en: ["Qazi Nur Muhammad", "Tahmas Khan", "Khafi Khan", "Abul Fazl"],
+      ans: 0,
+      exp_pa: "ਕਾਜ਼ੀ ਨੂਰ ਮੁਹੰਮਦ ਅਬਦਾਲੀ ਨਾਲ ਆਇਆ ਸੀ ਅਤੇ ਉਸ ਨੇ 1764 ਵਿੱਚ 'ਜੰਗਨਾਮਾ' ਲਿਖਿਆ।",
+      exp_en: "Qazi Nur Muhammad accompanied Abdali and wrote 'Jangnama' in 1764."
+    },
+    {
+      pa: "11. 1919 ਈ. ਵਿੱਚ 'ਖ਼ਾਲਸਾ ਦਰਬਾਰ ਰਿਕਾਰਡ' (1 ਲੱਖ ਤੋਂ ਵੱਧ ਫ਼ਾਰਸੀ ਕਾਗ਼ਜ਼ਾਤ) ਕਿਸ ਇਤਿਹਾਸਕਾਰ ਨੇ ਸੂਚੀਬੱਧ ਕੀਤੇ?",
+      en: "11. Which historian catalogued the 'Khalsa Darbar Records' (over 1 lakh Persian papers) in 1919?",
+      opts_pa: ["ਸੀਤਾ ਰਾਮ ਕੋਹਲੀ", "ਗਿਆਨੀ ਗਰਜਾ ਸਿੰਘ", "ਭਾਈ ਵੀਰ ਸਿੰਘ", "ਡਾ. ਗੰਡਾ ਸਿੰਘ"],
+      opts_en: ["Sita Ram Kohli", "Giani Garja Singh", "Bhai Vir Singh", "Dr. Ganda Singh"],
+      ans: 0,
+      exp_pa: "ਪ੍ਰੋ. ਸੀਤਾ ਰਾਮ ਕੋਹਲੀ ਨੇ 1919 ਈ. ਵਿੱਚ ਖ਼ਾਲਸਾ ਦਰਬਾਰ ਰਿਕਾਰਡ ਸੂਚੀਬੱਧ ਕੀਤੇ।",
+      exp_en: "Prof. Sita Ram Kohli catalogued the Khalsa Darbar Records in 1919."
+    },
+    {
+      pa: "12. 'ਭੱਟ ਵਹੀਆਂ' ਦੀ ਖੋਜ ਕਿਸ ਇਤਿਹਾਸਕਾਰ ਨੇ ਕੀਤੀ ਸੀ?",
+      en: "12. Which scholar discovered the 'Bhatt Vahis'?",
+      opts_pa: ["ਗਿਆਨੀ ਗਰਜਾ ਸਿੰਘ", "ਸੀਤਾ ਰਾਮ ਕੋਹਲੀ", "ਭਾਈ ਕਾਨ੍ਹ ਸਿੰਘ ਨਾਭਾ", "ਡਾ. ਫ਼ੌਜਾ ਸਿੰਘ"],
+      opts_en: ["Giani Garja Singh", "Sita Ram Kohli", "Bhai Kahn Singh Nabha", "Dr. Fauja Singh"],
+      ans: 0,
+      exp_pa: "ਗਿਆਨੀ ਗਰਜਾ ਸਿੰਘ ਨੇ ਭੱਟ ਵਹੀਆਂ ਦੀ ਖੋਜ ਕੀਤੀ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ 6ਵੇਂ, 9ਵੇਂ ਤੇ 10ਵੇਂ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦਾ ਮਿਤੀਵਾਰ ਰਿਕਾਰਡ ਹੈ।",
+      exp_en: "Giani Garja Singh discovered the Bhatt Vahis containing dated records of the 6th, 9th & 10th Gurus."
+    },
+    {
+      pa: "13. 'ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ' (ਸੂਰਜ ਪ੍ਰਕਾਸ਼, 1843) ਦੀ ਰਚਨਾ ਕਿਸ ਨੇ ਕੀਤੀ?",
+      en: "13. Who authored 'Gur Pratap Suraj Granth' (Suraj Prakash, 1843)?",
+      opts_pa: ["ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ", "ਭਾਈ ਸੁੱਖਾ ਸਿੰਘ", "ਬਾਵਾ ਕਿਰਪਾਲ ਸਿੰਘ", "ਸਰੂਪ ਦਾਸ ਭੱਲਾ"],
+      opts_en: ["Bhai Santokh Singh", "Bhai Sukha Singh", "Bawa Kirpal Singh", "Sarup Das Bhalla"],
+      ans: 0,
+      exp_pa: "ਮਹਾਂਕਵੀ ਭਾਈ ਸੰਤੋਖ ਸਿੰਘ ਨੇ ਨਾਨਕ ਪ੍ਰਕਾਸ਼ (1823) ਅਤੇ ਸੂਰਜ ਪ੍ਰਕਾਸ਼ (1843) ਦੀ ਰਚਨਾ ਕੀਤੀ।",
+      exp_en: "Bhai Santokh Singh composed Nanak Prakash (1823) and Suraj Prakash (1843)."
+    },
+    {
+      pa: "14. 'ਸ੍ਰੀ ਗੁਰਸੋਭਾ' (1741) ਦਾ ਲੇਖਕ ਕੌਣ ਸੀ, ਜੋ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਦਰਬਾਰੀ ਕਵੀ ਸੀ?",
+      en: "14. Who was the court poet of Guru Gobind Singh Ji who wrote 'Sri Gursobha' (1741)?",
+      opts_pa: ["ਸੈਨਾਪਤਿ", "ਕੰਕਣ", "ਭਾਈ ਸੇਵਾ ਦਾਸ", "ਭਾਈ ਨੰਦ ਲਾਲ ਜੀ"],
+      opts_en: ["Sainapati", "Kankan", "Bhai Sewa Das", "Bhai Nand Lal Ji"],
+      ans: 0,
+      exp_pa: "ਕਵੀ ਸੈਨਾਪਤਿ ਨੇ 1741 ਈ. ਵਿੱਚ 'ਸ੍ਰੀ ਗੁਰਸੋਭਾ' ਲਿਖੀ ਜਿਸ ਵਿੱਚ ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਤੋਂ ਬਾਅਦ ਦਾ ਅੱਖੀਂ ਡਿੱਠਾ ਹਾਲ ਹੈ।",
+      exp_en: "Poet Sainapati wrote 'Sri Gursobha' in 1741 giving an eyewitness account post-Khalsa creation."
+    },
+    {
+      pa: "15. ਹੁਣ ਤੱਕ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਕਿੰਨੇ 'ਹੁਕਮਨਾਮੇ' ਉਪਲਬਧ ਹਨ?",
+      en: "15. How many 'Hukamnamas' of the Sikh Gurus are available so far?",
+      opts_pa: ["39", "52", "89", "108"],
+      opts_en: ["39", "52", "89", "108"],
+      ans: 2,
+      exp_pa: "ਕੁੱਲ 89 ਹੁਕਮਨਾਮੇ ਉਪਲਬਧ ਹਨ (ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ 34 ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦੇ ਅਤੇ 23 ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ ਦੇ ਹਨ)।",
+      exp_en: "89 Hukamnamas are available (34 of Guru Gobind Singh Ji and 23 of Guru Tegh Bahadur Ji)."
+    }
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pa' ? 'en' : 'pa';
+    document.getElementById('langToggle').innerText = currentLang === 'pa' ? 'Switch to English' : 'ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ';
+    document.querySelectorAll('[data-pa]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    score = 0;
+    updateScore();
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-text';
+      qTitle.innerText = currentLang === 'pa' ? q.pa : q.en;
+      card.appendChild(qTitle);
+
+      const opts = currentLang === 'pa' ? q.opts_pa : q.opts_en;
+      const exp = document.createElement('div');
+      exp.className = 'exp-box';
+      exp.innerText = (currentLang === 'pa' ? '💡 ਵਿਆਖਿਆ: ' : '💡 Explanation: ') + (currentLang === 'pa' ? q.exp_pa : q.exp_en);
+
+      opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          if (oIdx === q.ans) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+          updateScore();
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
