@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSEB Class 12 History • Chapter 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 84px;
+      z-index: 40;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    .quote {
+      background: #fefce8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      border-radius: 6px;
+      color: #713f12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--primary-light); color: var(--primary); }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .exp-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <a href="index.html" class="back-link" data-pa="← ਸਾਰੇ ਪਾਠ (Home)" data-en="← All Chapters (Home)">← ਸਾਰੇ ਪਾਠ (Home)</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">Switch to English</button>
+  </div>
+  <h1 data-pa="ਪਾਠ 4: ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜੀਵਨ ਅਤੇ ਸਿੱਖਿਆਵਾਂ" data-en="Chapter 4: Life & Teachings of Sri Guru Nanak Dev Ji">ਪਾਠ 4: ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜੀਵਨ ਅਤੇ ਸਿੱਖਿਆਵਾਂ</h1>
+  <p data-pa="PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ" data-en="PSEB Class 12 • History of the Punjab">PSEB ਜਮਾਤ 12ਵੀਂ • ਪੰਜਾਬ ਦਾ ਇਤਿਹਾਸ</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes', this)" data-pa="📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ" data-en="📖 Revision Notes">📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)" data-pa="📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)" data-en="📝 Practice Quiz (15 Qs)">📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)</button>
+</div>
+
+<div class="container">
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section active">
+    <div class="card">
+      <h2 data-pa="1. ਮੁੱਢਲਾ ਜੀਵਨ (1469–1499) ਅਤੇ ਕਰਤਾਰਪੁਰ ਕਾਲ (1522–1539)" data-en="1. Early Life (1469–1499) & Kartarpur Period (1522–1539)">1. ਮੁੱਢਲਾ ਜੀਵਨ (1469–1499) ਅਤੇ ਕਰਤਾਰਪੁਰ ਕਾਲ (1522–1539)</h2>
+      <ul>
+        <li data-pa="<b>ਜਨਮ (15 ਅਪ੍ਰੈਲ 1469):</b> ਰਾਇ ਭੋਇ ਦੀ ਤਲਵੰਡੀ (ਸ੍ਰੀ ਨਨਕਾਣਾ ਸਾਹਿਬ, ਪਾਕਿਸਤਾਨ); ਪਿਤਾ ਮਹਿਤਾ ਕਾਲੂ ਜੀ (ਪਟਵਾਰੀ), ਮਾਤਾ ਤ੍ਰਿਪਤਾ ਜੀ, ਭੈਣ ਬੇਬੇ ਨਾਨਕੀ ਜੀ।" data-en="<b>Birth (15 April 1469):</b> Rai Bhoi di Talwandi (Sri Nankana Sahib, Pakistan); Father Mehta Kalu Ji (Patwari), Mother Tripta Ji, Sister Bebe Nanki Ji."><b>ਜਨਮ (15 ਅਪ੍ਰੈਲ 1469):</b> ਰਾਇ ਭੋਇ ਦੀ ਤਲਵੰਡੀ (ਸ੍ਰੀ ਨਨਕਾਣਾ ਸਾਹਿਬ, ਪਾਕਿਸਤਾਨ); ਪਿਤਾ ਮਹਿਤਾ ਕਾਲੂ ਜੀ (ਪਟਵਾਰੀ), ਮਾਤਾ ਤ੍ਰਿਪਤਾ ਜੀ, ਭੈਣ ਬੇਬੇ ਨਾਨਕੀ ਜੀ।</li>
+        <li data-pa="<b>ਸਿੱਖਿਆ (ਉਮਰ 7) ਤੇ ਜਨੇਊ (ਉਮਰ 9):</b> ਪੰਡਿਤ ਗੋਪਾਲ (ਹਿਸਾਬ), ਪੰਡਿਤ ਬ੍ਰਿਜ ਨਾਥ (ਸੰਸਕ੍ਰਿਤ), ਮੌਲਵੀ ਕੁਤਬ-ਉਦ-ਦੀਨ (ਫ਼ਾਰਸੀ); ਪ੍ਰੋਹਿਤ ਹਰਦਿਆਲ ਤੋਂ ਜਨੇਊ ਪਾਉਣ ਤੋਂ ਇਨਕਾਰ ਕਰਕੇ ਦਇਆ, ਸੰਤੋਖ ਤੇ ਸੱਚਾਈ ਦਾ ਜਨੇਊ ਮੰਗਿਆ।" data-en="<b>Education (Age 7) & Janeu (Age 9):</b> Studied under Pandit Gopal, Pandit Brij Nath & Maulvi Qutb-ud-din; refused ritual thread from Pandit Hardayal, asking for compassion, contentment & truth."><b>ਸਿੱਖਿਆ (ਉਮਰ 7) ਤੇ ਜਨੇਊ (ਉਮਰ 9):</b> ਪੰਡਿਤ ਗੋਪਾਲ (ਹਿਸਾਬ), ਪੰਡਿਤ ਬ੍ਰਿਜ ਨਾਥ (ਸੰਸਕ੍ਰਿਤ), ਮੌਲਵੀ ਕੁਤਬ-ਉਦ-ਦੀਨ (ਫ਼ਾਰਸੀ); ਪ੍ਰੋਹਿਤ ਹਰਦਿਆਲ ਤੋਂ ਜਨੇਊ ਪਾਉਣ ਤੋਂ ਇਨਕਾਰ ਕਰਕੇ ਦਇਆ, ਸੰਤੋਖ ਤੇ ਸੱਚਾਈ ਦਾ ਜਨੇਊ ਮੰਗਿਆ।</li>
+        <li data-pa="<b>ਵਿਆਹ ਅਤੇ ਸੱਚਾ ਸੌਦਾ:</b> 14 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਬਟਾਲਾ ਦੇ ਮੂਲ ਚੰਦ ਦੀ ਸਪੁੱਤਰੀ <b>ਬੀਬੀ ਸੁਲੱਖਣੀ ਜੀ</b> ਨਾਲ ਵਿਆਹ (ਪੁੱਤਰ: ਸ੍ਰੀ ਚੰਦ ਤੇ ਲਖਮੀ ਦਾਸ)। ਵਪਾਰ ਲਈ ਮਿਲੇ ₹20 ਨਾਲ ਚੂਹੜਕਾਣਾ ਵਿਖੇ ਭੁੱਖੇ ਸਾਧੂਆਂ ਨੂੰ ਭੋਜਨ ਛਕਾਇਆ ('ਸੱਚਾ ਸੌਦਾ')।" data-en="<b>Marriage & Sacha Sauda:</b> Married <b>Bibi Sulakhni Ji</b> of Batala at age 14 (sons: Sri Chand & Lakhmi Das). Spent ₹20 given for trade on feeding hungry ascetics at Chuharkana ('Sacha Sauda')."><b>ਵਿਆਹ ਅਤੇ ਸੱਚਾ ਸੌਦਾ:</b> 14 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਬਟਾਲਾ ਦੇ ਮੂਲ ਚੰਦ ਦੀ ਸਪੁੱਤਰੀ <b>ਬੀਬੀ ਸੁਲੱਖਣੀ ਜੀ</b> ਨਾਲ ਵਿਆਹ (ਪੁੱਤਰ: ਸ੍ਰੀ ਚੰਦ ਤੇ ਲਖਮੀ ਦਾਸ)। ਵਪਾਰ ਲਈ ਮਿਲੇ ₹20 ਨਾਲ ਚੂਹੜਕਾਣਾ ਵਿਖੇ ਭੁੱਖੇ ਸਾਧੂਆਂ ਨੂੰ ਭੋਜਨ ਛਕਾਇਆ ('ਸੱਚਾ ਸੌਦਾ')।</li>
+        <li data-pa="<b>ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਤੇ ਗਿਆਨ ਪ੍ਰਾਪਤੀ (1499):</b> ਜੀਜਾ ਜੈ ਰਾਮ ਜੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ 'ਤੇ ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ ਦੇ ਮੋਦੀਖਾਨੇ ਵਿੱਚ ਨੌਕਰੀ ('ਤੇਰਾ ਤੇਰਾ')। ਵੇਈਂ ਨਦੀ ਵਿੱਚ 3 ਦਿਨ ਅਲੋਪ ਰਹਿ ਕੇ ਗਿਆਨ ਪ੍ਰਾਪਤ ਕੀਤਾ ਤੇ ਉਚਾਰਿਆ: <b>'ਨਾ ਕੋ ਹਿੰਦੂ, ਨਾ ਮੁਸਲਮਾਨ'</b>।" data-en="<b>Sultanpur Lodhi & Enlightenment (1499):</b> Worked in Daulat Khan Lodi's Modikhana ('Tera Tera'). Disappeared in Kali Bein for 3 days, attained enlightenment & proclaimed: <b>'Na Ko Hindu, Na Musalman'</b>."><b>ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਤੇ ਗਿਆਨ ਪ੍ਰਾਪਤੀ (1499):</b> ਜੀਜਾ ਜੈ ਰਾਮ ਜੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ 'ਤੇ ਦੌਲਤ ਖ਼ਾਨ ਲੋਧੀ ਦੇ ਮੋਦੀਖਾਨੇ ਵਿੱਚ ਨੌਕਰੀ ('ਤੇਰਾ ਤੇਰਾ')। ਵੇਈਂ ਨਦੀ ਵਿੱਚ 3 ਦਿਨ ਅਲੋਪ ਰਹਿ ਕੇ ਗਿਆਨ ਪ੍ਰਾਪਤ ਕੀਤਾ ਤੇ ਉਚਾਰਿਆ: <b>'ਨਾ ਕੋ ਹਿੰਦੂ, ਨਾ ਮੁਸਲਮਾਨ'</b>।</li>
+        <li data-pa="<b>ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ (1522–1539):</b> ਰਾਵੀ ਕੰਢੇ ਵਸਾਇਆ (18 ਸਾਲ ਰਹੇ); <b>ਸੰਗਤ ਤੇ ਪੰਗਤ (ਲੰਗਰ)</b> ਸ਼ੁਰੂ ਕੀਤੇ; 974 ਸ਼ਬਦ ਰਚੇ (ਜਪੁਜੀ ਸਾਹਿਬ, ਆਸਾ ਦੀ ਵਾਰ, ਸਿੱਧ ਗੋਸ਼ਟਿ, ਬਾਰਹ ਮਾਹਾ); ਭਾਈ ਲਹਿਣਾ ਜੀ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ) ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪ ਕੇ <b>22 ਸਤੰਬਰ 1539</b> ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।" data-en="<b>Kartarpur Sahib (1522–1539):</b> Founded on banks of Ravi (18 years); started <b>Sangat & Pangat (Langar)</b>; composed 974 hymns; appointed Bhai Lehna Ji (Guru Angad Dev Ji) as successor & merged into Eternal Light on <b>22 Sept 1539</b>."><b>ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ (1522–1539):</b> ਰਾਵੀ ਕੰਢੇ ਵਸਾਇਆ (18 ਸਾਲ ਰਹੇ); <b>ਸੰਗਤ ਤੇ ਪੰਗਤ (ਲੰਗਰ)</b> ਸ਼ੁਰੂ ਕੀਤੇ; 974 ਸ਼ਬਦ ਰਚੇ (ਜਪੁਜੀ ਸਾਹਿਬ, ਆਸਾ ਦੀ ਵਾਰ, ਸਿੱਧ ਗੋਸ਼ਟਿ, ਬਾਰਹ ਮਾਹਾ); ਭਾਈ ਲਹਿਣਾ ਜੀ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ) ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪ ਕੇ <b>22 ਸਤੰਬਰ 1539</b> ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="2. ਚਾਰ ਉਦਾਸੀਆਂ (1499–1521 ਈ.)" data-en="2. Four Udasis / Travels (1499–1521 AD)">2. ਚਾਰ ਉਦਾਸੀਆਂ (1499–1521 ਈ.)</h2>
+      <table>
+        <tr>
+          <th data-pa="ਉਦਾਸੀ ਤੇ ਸਾਥੀ" data-en="Udasi & Companions">ਉਦਾਸੀ ਤੇ ਸਾਥੀ</th>
+          <th data-pa="ਮੁੱਖ ਸਥਾਨ ਅਤੇ ਘਟਨਾਵਾਂ" data-en="Key Places & Events">ਮੁੱਖ ਸਥਾਨ ਅਤੇ ਘਟਨਾਵਾਂ</th>
+        </tr>
+        <tr>
+          <td data-pa="<b>1ਲੀ ਉਦਾਸੀ</b><br>(1499–1510, ਪੂਰਬ)<br>ਭਾਈ ਮਰਦਾਨਾ (ਰਬਾਬ)" data-en="<b>1st Udasi</b><br>(1499–1510, East)<br>Bhai Mardana (Rabab)"><b>1ਲੀ ਉਦਾਸੀ</b><br>(1499–1510, ਪੂਰਬ)<br>ਭਾਈ ਮਰਦਾਨਾ (ਰਬਾਬ)</td>
+          <td data-pa="ਸੱਯਦਪੁਰ (ਭਾਈ ਲਾਲੋ ਬਨਾਮ ਮਲਿਕ ਭਾਗੋ), ਤਾਲੰਬਾ (ਸੱਜਣ ਠੱਗ), ਕੁਰੂਕਸ਼ੇਤਰ (ਸੂਰਜ ਗ੍ਰਹਿਣ), ਹਰਿਦੁਆਰ (ਪੱਛਮ ਵੱਲ ਪਾਣੀ), ਬਨਾਰਸ (ਪੰਡਿਤ ਚਤੁਰ ਦਾਸ), ਗਯਾ, ਕਾਮਰੂਪ (ਨੂਰ ਸ਼ਾਹ), ਜਗਨਨਾਥ ਪੁਰੀ (ਆਰਤੀ)।" data-en="Sayyidpur (Bhai Lalo vs. Malik Bhago), Talamba (Sajjan Thug), Kurukshetra, Haridwar (water toward West), Banaras, Gaya, Kamrup (Nur Shah), Puri (Aarti).">ਸੱਯਦਪੁਰ (ਭਾਈ ਲਾਲੋ ਬਨਾਮ ਮਲਿਕ ਭਾਗੋ), ਤਾਲੰਬਾ (ਸੱਜਣ ਠੱਗ), ਕੁਰੂਕਸ਼ੇਤਰ (ਸੂਰਜ ਗ੍ਰਹਿਣ), ਹਰਿਦੁਆਰ (ਪੱਛਮ ਵੱਲ ਪਾਣੀ), ਬਨਾਰਸ (ਪੰਡਿਤ ਚਤੁਰ ਦਾਸ), ਗਯਾ, ਕਾਮਰੂਪ (ਨੂਰ ਸ਼ਾਹ), ਜਗਨਨਾਥ ਪੁਰੀ (ਆਰਤੀ)।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>2ਜੀ ਉਦਾਸੀ</b><br>(1510–1515, ਦੱਖਣ)<br>ਮਰਦਾਨਾ, ਸੈਦੋ, ਘੇਹੋ" data-en="<b>2nd Udasi</b><br>(1510–1515, South)<br>Mardana, Saido, Gheho"><b>2ਜੀ ਉਦਾਸੀ</b><br>(1510–1515, ਦੱਖਣ)<br>ਮਰਦਾਨਾ, ਸੈਦੋ, ਘੇਹੋ</td>
+          <td data-pa="ਬੀਕਾਨੇਰ, ਅਜਮੇਰ, ਮਾਊਂਟ ਆਬੂ, ਨਾਂਦੇੜ, ਬੀਦਰ (ਗੁਰਦੁਆਰਾ ਨਾਨਕ ਝੀਰਾ), ਸ੍ਰੀ ਲੰਕਾ / ਸਿੰਘਲਦੀਪ (ਰਾਜਾ ਸ਼ਿਵਨਾਭ)।" data-en="Bikaner, Ajmer, Mount Abu, Nanded, Bidar (Gurdwara Nanak Jhira), Sri Lanka / Sangladip (King Shivnabh).">ਬੀਕਾਨੇਰ, ਅਜਮੇਰ, ਮਾਊਂਟ ਆਬੂ, ਨਾਂਦੇੜ, ਬੀਦਰ (ਗੁਰਦੁਆਰਾ ਨਾਨਕ ਝੀਰਾ), ਸ੍ਰੀ ਲੰਕਾ / ਸਿੰਘਲਦੀਪ (ਰਾਜਾ ਸ਼ਿਵਨਾਭ)।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>3ਜੀ ਉਦਾਸੀ</b><br>(1515–1517, ਉੱਤਰ)<br>ਮਰਦਾਨਾ, ਹਸੂ, ਸੀਹਾਂ" data-en="<b>3rd Udasi</b><br>(1515–1517, North)<br>Mardana, Hassu, Sihan"><b>3ਜੀ ਉਦਾਸੀ</b><br>(1515–1517, ਉੱਤਰ)<br>ਮਰਦਾਨਾ, ਹਸੂ, ਸੀਹਾਂ</td>
+          <td data-pa="ਮਨੀਕਰਨ ਸਾਹਿਬ, ਤਿੱਬਤ ('ਰਿਨਪੋਛੇ ਨਾਨਕ ਲਾਮਾ' ਕਹਾਏ), ਕੈਲਾਸ਼ ਪਰਬਤ / ਸੁਮੇਰ (ਸਿੱਧਾਂ ਨਾਲ ਗੋਸ਼ਟਿ), ਨੇਪਾਲ, ਲੱਦਾਖ, ਕਸ਼ਮੀਰ (ਪੰਡਿਤ ਬ੍ਰਹਮਦਾਸ), ਸਿਆਲਕੋਟ (ਹਮਜ਼ਾ ਗੌਂਸ)।" data-en="Manikaran Sahib, Tibet (revered as 'Rinpoche Nanak Lama'), Mount Kailash/Sumer (Siddh Gosht), Nepal, Ladakh, Kashmir (Pandit Brahm Das), Sialkot.">ਮਨੀਕਰਨ ਸਾਹਿਬ, ਤਿੱਬਤ ('ਰਿਨਪੋਛੇ ਨਾਨਕ ਲਾਮਾ' ਕਹਾਏ), ਕੈਲਾਸ਼ ਪਰਬਤ / ਸੁਮੇਰ (ਸਿੱਧਾਂ ਨਾਲ ਗੋਸ਼ਟਿ), ਨੇਪਾਲ, ਲੱਦਾਖ, ਕਸ਼ਮੀਰ (ਪੰਡਿਤ ਬ੍ਰਹਮਦਾਸ), ਸਿਆਲਕੋਟ (ਹਮਜ਼ਾ ਗੌਂਸ)।</td>
+        </tr>
+        <tr>
+          <td data-pa="<b>4ਥੀ ਉਦਾਸੀ</b><br>(1517–1521, ਪੱਛਮੀ ਏਸ਼ੀਆ)<br>ਭਾਈ ਮਰਦਾਨਾ" data-en="<b>4th Udasi</b><br>(1517–1521, West Asia)<br>Bhai Mardana"><b>4ਥੀ ਉਦਾਸੀ</b><br>(1517–1521, ਪੱਛਮੀ ਏਸ਼ੀਆ)<br>ਭਾਈ ਮਰਦਾਨਾ</td>
+          <td data-pa="ਪਾਕਪਟਨ (ਸ਼ੇਖ਼ ਬ੍ਰਹਮ), ਮੁਲਤਾਨ (ਦੁੱਧ ਦਾ ਕਟੋਰਾ ਤੇ ਚਮੇਲੀ ਦਾ ਫੁੱਲ), ਮੱਕਾ (ਕਾਅਬੇ ਵੱਲ ਪੈਰ; ਕਾਜ਼ੀ ਰੁਕਨ-ਉਦ-ਦੀਨ), ਮਦੀਨਾ, ਬਗ਼ਦਾਦ (ਸ਼ੇਖ਼ ਬਹਿਲੋਲ), ਕੰਧਾਰ, ਕਾਬੁਲ, ਹਸਨ ਅਬਦਾਲ (ਪੰਜਾ ਸਾਹਿਬ), ਸੱਯਦਪੁਰ (1520 ਬਾਬਰ ਹਮਲਾ)।" data-en="Pakpattan (Sheikh Brahm), Multan (milk bowl & jasmine flower), Mecca (feet toward Kaaba; Qazi Rukn-ud-din), Medina, Baghdad (Sheikh Bahlol), Kabul, Hasan Abdal (Panja Sahib), Sayyidpur (1520 Babur invasion).">ਪਾਕਪਟਨ (ਸ਼ੇਖ਼ ਬ੍ਰਹਮ), ਮੁਲਤਾਨ (ਦੁੱਧ ਦਾ ਕਟੋਰਾ ਤੇ ਚਮੇਲੀ ਦਾ ਫੁੱਲ), ਮੱਕਾ (ਕਾਅਬੇ ਵੱਲ ਪੈਰ; ਕਾਜ਼ੀ ਰੁਕਨ-ਉਦ-ਦੀਨ), ਮਦੀਨਾ, ਬਗ਼ਦਾਦ (ਸ਼ੇਖ਼ ਬਹਿਲੋਲ), ਕੰਧਾਰ, ਕਾਬੁਲ, ਹਸਨ ਅਬਦਾਲ (ਪੰਜਾ ਸਾਹਿਬ), ਸੱਯਦਪੁਰ (1520 ਬਾਬਰ ਹਮਲਾ)।</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="3. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ" data-en="3. Teachings of Sri Guru Nanak Dev Ji">3. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀਆਂ ਸਿੱਖਿਆਵਾਂ</h2>
+      <ul>
+        <li data-pa="<b>ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਰੂਪ (ੴ):</b> ਪ੍ਰਮਾਤਮਾ ਇੱਕ, ਨਿਰਗੁਣ ਤੇ ਸਰਗੁਣ, ਕਰਤਾ-ਪਾਲਣਹਾਰ-ਸੰਘਾਰਕ, ਸਰਬ-ਸ਼ਕਤੀਮਾਨ, ਅਮਰ, ਨਿਰਾਕਾਰ ਅਤੇ ਸਰਬ-ਵਿਆਪਕ ('ਸਭ ਮਹਿ ਜੋਤਿ ਜੋਤਿ ਹੈ ਸੋਇ') ਹੈ।" data-en="<b>Concept of God (Ik Onkar):</b> One Supreme God, Nirgun & Sargun, Creator-Sustainer-Destroyer, Sovereign, Immortal, Formless & Omnipresent."><b>ਪ੍ਰਮਾਤਮਾ ਦਾ ਸਰੂਪ (ੴ):</b> ਪ੍ਰਮਾਤਮਾ ਇੱਕ, ਨਿਰਗੁਣ ਤੇ ਸਰਗੁਣ, ਕਰਤਾ-ਪਾਲਣਹਾਰ-ਸੰਘਾਰਕ, ਸਰਬ-ਸ਼ਕਤੀਮਾਨ, ਅਮਰ, ਨਿਰਾਕਾਰ ਅਤੇ ਸਰਬ-ਵਿਆਪਕ ('ਸਭ ਮਹਿ ਜੋਤਿ ਜੋਤਿ ਹੈ ਸੋਇ') ਹੈ।</li>
+        <li data-pa="<b>ਅਗਿਆਨੀ ਮਨੁੱਖ ਦੀਆਂ ਰੁਕਾਵਟਾਂ:</b> ਮਾਇਆ (ਸੰਸਾਰਕ ਮੋਹ), ਹਉਮੈ (ਅਹੰਕਾਰ) ਅਤੇ ਪੰਜ ਵਿਕਾਰ (ਕਾਮ, ਕ੍ਰੋਧ, ਲੋਭ, ਮੋਹ, ਅਹੰਕਾਰ)।" data-en="<b>Obstacles for Ignorant Man:</b> Maya (worldly attachment), Haumai (ego), and Five Evils (lust, anger, greed, attachment, pride)."><b>ਅਗਿਆਨੀ ਮਨੁੱਖ ਦੀਆਂ ਰੁਕਾਵਟਾਂ:</b> ਮਾਇਆ (ਸੰਸਾਰਕ ਮੋਹ), ਹਉਮੈ (ਅਹੰਕਾਰ) ਅਤੇ ਪੰਜ ਵਿਕਾਰ (ਕਾਮ, ਕ੍ਰੋਧ, ਲੋਭ, ਮੋਹ, ਅਹੰਕਾਰ)।</li>
+        <li data-pa="<b>ਖੰਡਨ ਕੀਤੀਆਂ ਬੁਰਾਈਆਂ:</b> ਜਾਤ-ਪਾਤ ਤੇ ਛੂਤ-ਛਾਤ, ਮੂਰਤੀ-ਪੂਜਾ, ਖੋਖਲੇ ਕਰਮ-ਕਾਂਡ ('ਅੰਜਨ ਮਾਹਿ ਨਿਰੰਜਨਿ ਰਹੀਐ') ਅਤੇ ਇਸਤਰੀਆਂ ਨਾਲ ਦੁਰਵਿਵਹਾਰ।" data-en="<b>Evils Condemned:</b> Caste & untouchability, idol worship, hollow rituals, and mistreatment of women."><b>ਖੰਡਨ ਕੀਤੀਆਂ ਬੁਰਾਈਆਂ:</b> ਜਾਤ-ਪਾਤ ਤੇ ਛੂਤ-ਛਾਤ, ਮੂਰਤੀ-ਪੂਜਾ, ਖੋਖਲੇ ਕਰਮ-ਕਾਂਡ ('ਅੰਜਨ ਮਾਹਿ ਨਿਰੰਜਨਿ ਰਹੀਐ') ਅਤੇ ਇਸਤਰੀਆਂ ਨਾਲ ਦੁਰਵਿਵਹਾਰ।</li>
+        <li data-pa="<b>ਮੁਕਤੀ (ਪਰਮ-ਪਦ) ਦੇ ਸਾਧਨ:</b> ਨਾਮ-ਸਿਮਰਨ, ਗੁਰੂ ਦੀ ਅਗਵਾਈ, ਹਉਮੈ ਤਿਆਗ ਕੇ ਹੁਕਮ (ਰਜ਼ਾ) ਮੰਨਣਾ, ਗ੍ਰਹਿਸਤ ਧਰਮ ਤੇ ਕਿਰਤ ਕਰਨੀ, ਅਤੇ ਪੰਜ ਖੰਡਾਂ (ਧਰਮ, ਗਿਆਨ, ਸਰਮ, ਕਰਮ ਤੇ ਸੱਚ ਖੰਡ) ਦੀ ਯਾਤਰਾ।" data-en="<b>Path to Liberation:</b> Naam Simran, Guru's guidance, surrendering ego to Hukam, householder life (Kirat Karni), and ascending the 5 Khands (Dharam, Gyan, Saram, Karam, Sach Khand)."><b>ਮੁਕਤੀ (ਪਰਮ-ਪਦ) ਦੇ ਸਾਧਨ:</b> ਨਾਮ-ਸਿਮਰਨ, ਗੁਰੂ ਦੀ ਅਗਵਾਈ, ਹਉਮੈ ਤਿਆਗ ਕੇ ਹੁਕਮ (ਰਜ਼ਾ) ਮੰਨਣਾ, ਗ੍ਰਹਿਸਤ ਧਰਮ ਤੇ ਕਿਰਤ ਕਰਨੀ, ਅਤੇ ਪੰਜ ਖੰਡਾਂ (ਧਰਮ, ਗਿਆਨ, ਸਰਮ, ਕਰਮ ਤੇ ਸੱਚ ਖੰਡ) ਦੀ ਯਾਤਰਾ।</li>
+      </ul>
+      <div class="quote" data-pa="<b>1-ਅੰਕ CEP ਤੱਥ:</b><br>• 'ਭਾਈ' ਦਾ ਸਨਮਾਨ ਪਾਉਣ ਵਾਲੇ ਪਹਿਲੇ ਸਿੱਖ: <b>ਭਾਈ ਮਰਦਾਨਾ ਜੀ</b><br>• ਸੱਚਾ ਸੌਦਾ ਗੁਰਦੁਆਰਾ ਬਣਵਾਇਆ: <b>ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ</b><br>• ਗੁਰੂ ਜੀ ਨੇ ਮੱਝਾਂ <b>ਤਲਵੰਡੀ</b> ਵਿਖੇ ਚਾਰੀਆਂ ਸਨ, ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿਖੇ ਨਹੀਂ।" data-en="<b>1-Mark CEP Facts:</b><br>• First Sikh honored with 'Bhai': <b>Bhai Mardana Ji</b><br>• Built Gurdwara Sacha Sauda: <b>Maharaja Ranjit Singh</b><br>• Guru Ji grazed buffaloes at <b>Talwandi</b>, not Sultanpur Lodhi."><b>1-ਅੰਕ CEP ਤੱਥ:</b><br>• 'ਭਾਈ' ਦਾ ਸਨਮਾਨ ਪਾਉਣ ਵਾਲੇ ਪਹਿਲੇ ਸਿੱਖ: <b>ਭਾਈ ਮਰਦਾਨਾ ਜੀ</b><br>• ਸੱਚਾ ਸੌਦਾ ਗੁਰਦੁਆਰਾ ਬਣਵਾਇਆ: <b>ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ</b><br>• ਗੁਰੂ ਜੀ ਨੇ ਮੱਝਾਂ <b>ਤਲਵੰਡੀ</b> ਵਿਖੇ ਚਾਰੀਆਂ ਸਨ, ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿਖੇ ਨਹੀਂ।</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz" class="section">
+    <div class="quiz-header">
+      <span data-pa="ਪਾਠ 4 ਅਭਿਆਸ ਟੈਸਟ" data-en="Chapter 4 Practice Test">ਪਾਠ 4 ਅਭਿਆਸ ਟੈਸਟ</span>
+      <span id="scoreDisplay">Score: 0 / 15</span>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" onclick="renderQuiz()" data-pa="🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ" data-en="🔄 Restart Quiz">🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'pa';
+  let score = 0;
+
+  const questions = [
+    {
+      pa: "1. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜਨਮ ਕਦੋਂ ਹੋਇਆ ਸੀ?",
+      en: "1. When was Sri Guru Nanak Dev Ji born?",
+      opts_pa: ["15 ਅਪ੍ਰੈਲ 1469", "31 ਮਾਰਚ 1504", "5 ਮਈ 1479", "24 ਸਤੰਬਰ 1534"],
+      opts_en: ["15 April 1469", "31 March 1504", "5 May 1479", "24 September 1534"],
+      ans: 0,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਜਨਮ 15 ਅਪ੍ਰੈਲ 1469 ਨੂੰ ਰਾਇ ਭੋਇ ਦੀ ਤਲਵੰਡੀ (ਨਨਕਾਣਾ ਸਾਹਿਬ) ਵਿਖੇ ਹੋਇਆ।",
+      exp_en: "Sri Guru Nanak Dev Ji was born on 15 April 1469 at Rai Bhoi di Talwandi (Nankana Sahib)."
+    },
+    {
+      pa: "2. 'ਸੱਚਾ ਸੌਦਾ' ਦੀ ਘਟਨਾ ਕਿਸ ਸਥਾਨ 'ਤੇ ਵਾਪਰੀ ਸੀ?",
+      en: "2. At which place did the 'Sacha Sauda' incident take place?",
+      opts_pa: ["ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ", "ਚੂਹੜਕਾਣਾ (ਫ਼ਾਰੂਖ਼ਾਬਾਦ)", "ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ", "ਸੱਯਦਪੁਰ"],
+      opts_en: ["Sultanpur Lodhi", "Chuharkana (Farooqabad)", "Kartarpur Sahib", "Sayyidpur"],
+      ans: 1,
+      exp_pa: "ਚੂਹੜਕਾਣਾ ਵਿਖੇ ਭੁੱਖੇ ਸਾਧੂਆਂ ਨੂੰ ₹20 ਦਾ ਭੋਜਨ ਛਕਾਉਣ ਦੀ ਘਟਨਾ 'ਸੱਚਾ ਸੌਦਾ' ਅਖਵਾਈ; ਇੱਥੇ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਨੇ ਗੁਰਦੁਆਰਾ ਬਣਵਾਇਆ।",
+      exp_en: "Feeding hungry ascetics for ₹20 at Chuharkana became known as 'Sacha Sauda'; Maharaja Ranjit Singh built a Gurdwara there."
+    },
+    {
+      pa: "3. ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿਖੇ ਕਿਸ ਨਦੀ ਵਿੱਚ ਇਸ਼ਨਾਨ ਕਰਨ ਉਪਰੰਤ ਗੁਰੂ ਜੀ ਨੂੰ ਗਿਆਨ ਪ੍ਰਾਪਤ ਹੋਇਆ?",
+      en: "3. After bathing in which river at Sultanpur Lodhi did Guru Ji attain enlightenment?",
+      opts_pa: ["ਰਾਵੀ ਨਦੀ", "ਵੇਈਂ ਨਦੀ", "ਬਿਆਸ ਨਦੀ", "ਸਤਲੁਜ ਨਦੀ"],
+      opts_en: ["Ravi River", "Kali Bein River", "Beas River", "Sutlej River"],
+      ans: 1,
+      exp_pa: "ਵੇਈਂ ਨਦੀ ਵਿੱਚ 3 ਦਿਨ ਅਲੋਪ ਰਹਿਣ ਪਿੱਛੋਂ ਗੁਰੂ ਜੀ ਨੇ 'ਨਾ ਕੋ ਹਿੰਦੂ, ਨਾ ਮੁਸਲਮਾਨ' ਦਾ ਉਪਦੇਸ਼ ਦਿੱਤਾ।",
+      exp_en: "After disappearing in Kali Bein for 3 days, Guru Ji proclaimed 'Na Ko Hindu, Na Musalman'."
+    },
+    {
+      pa: "4. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚ ਦਰਜ ਕਿੰਨੇ ਸ਼ਬਦਾਂ ਦੀ ਰਚਨਾ ਕੀਤੀ?",
+      en: "4. How many hymns composed by Sri Guru Nanak Dev Ji are included in Sri Guru Granth Sahib Ji?",
+      opts_pa: ["62 ਸ਼ਬਦ", "679 ਸ਼ਬਦ", "907 ਸ਼ਬਦ", "974 ਸ਼ਬਦ"],
+      opts_en: ["62 hymns", "679 hymns", "907 hymns", "974 hymns"],
+      ans: 3,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ 974 ਸ਼ਬਦ ਰਚੇ (ਜਪੁਜੀ ਸਾਹਿਬ, ਆਸਾ ਦੀ ਵਾਰ, ਸਿੱਧ ਗੋਸ਼ਟਿ, ਬਾਰਹ ਮਾਹਾ ਆਦਿ)।",
+      exp_en: "Sri Guru Nanak Dev Ji composed 974 hymns (including Japji Sahib, Asa di Vaar, Siddh Gosht, Barah Maha)."
+    },
+    {
+      pa: "5. ਤਿੱਬਤ ਯਾਤਰਾ ਦੌਰਾਨ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੂੰ ਕਿਸ ਨਾਮ ਨਾਲ ਸਤਿਕਾਰਿਆ ਗਿਆ?",
+      en: "5. By what name was Sri Guru Nanak Dev Ji revered during his visit to Tibet?",
+      opts_pa: ["ਪੀਰ ਹਿੰਦ", "ਰਿਨਪੋਛੇ ਨਾਨਕ ਲਾਮਾ", "ਵਲੀ ਹਿੰਦ", "ਨਾਨਕ ਸ਼ਾਹ ਫ਼ਕੀਰ"],
+      opts_en: ["Pir Hind", "Rinpoche Nanak Lama", "Wali Hind", "Nanak Shah Fakir"],
+      ans: 1,
+      exp_pa: "ਤੀਜੀ ਉਦਾਸੀ (ਉੱਤਰ ਦਿਸ਼ਾ) ਦੌਰਾਨ ਤਿੱਬਤ ਵਿੱਚ ਗੁਰੂ ਜੀ 'ਰਿਨਪੋਛੇ ਨਾਨਕ ਲਾਮਾ' ਕਹਾਏ।",
+      exp_en: "During the 3rd Udasi (North), Guru Ji was revered as 'Rinpoche Nanak Lama' in Tibet."
+    },
+    {
+      pa: "6. 'ਭਾਈ' ਦਾ ਸਨਮਾਨ ਪ੍ਰਾਪਤ ਕਰਨ ਵਾਲੇ ਪਹਿਲੇ ਸਿੱਖ ਕੌਣ ਸਨ?",
+      en: "6. Who was the first Sikh to be honored with the title 'Bhai'?",
+      opts_pa: ["ਭਾਈ ਲਾਲੋ ਜੀ", "ਭਾਈ ਮਰਦਾਨਾ ਜੀ", "ਭਾਈ ਬਾਲਾ ਜੀ", "ਭਾਈ ਲਹਿਣਾ ਜੀ"],
+      opts_en: ["Bhai Lalo Ji", "Bhai Mardana Ji", "Bhai Bala Ji", "Bhai Lehna Ji"],
+      ans: 1,
+      exp_pa: "ਭਾਈ ਮਰਦਾਨਾ ਜੀ 'ਭਾਈ' ਦਾ ਸਨਮਾਨ ਪਾਉਣ ਵਾਲੇ ਪਹਿਲੇ ਸਿੱਖ ਸਨ, ਜਿਨ੍ਹਾਂ ਨੇ ਚਾਰੋਂ ਉਦਾਸੀਆਂ ਵਿੱਚ ਰਬਾਬ ਵਜਾਈ।",
+      exp_en: "Bhai Mardana Ji was the first Sikh honored with 'Bhai' and accompanied Guru Ji on all four Udasis."
+    },
+    {
+      pa: "7. ਸੱਜਣ ਠੱਗ ਦੀ ਮੁਲਾਕਾਤ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨਾਲ ਕਿਸ ਸਥਾਨ 'ਤੇ ਹੋਈ ਸੀ?",
+      en: "7. Where did Sajjan Thug meet Sri Guru Nanak Dev Ji?",
+      opts_pa: ["ਤਾਲੰਬਾ", "ਕਾਮਰੂਪ", "ਬੀਦਰ", "ਬਗ਼ਦਾਦ"],
+      opts_en: ["Talamba", "Kamrup", "Bidar", "Baghdad"],
+      ans: 0,
+      exp_pa: "ਪਹਿਲੀ ਉਦਾਸੀ ਦੌਰਾਨ ਤਾਲੰਬਾ ਵਿਖੇ ਸੱਜਣ ਠੱਗ ਗੁਰੂ ਜੀ ਦੇ ਉਪਦੇਸ਼ਾਂ ਤੋਂ ਪ੍ਰਭਾਵਿਤ ਹੋ ਕੇ ਸੱਚਾ ਸਿੱਖ ਬਣਿਆ।",
+      exp_en: "During the 1st Udasi at Talamba, Sajjan Thug reformed after listening to Guru Ji."
+    },
+    {
+      pa: "8. ਮੁਲਤਾਨ ਫੇਰੀ ਦੌਰਾਨ ਸੂਫ਼ੀ ਫ਼ਕੀਰਾਂ ਨੇ ਨੱਕੋ-ਨੱਕ ਭਰਿਆ ਦੁੱਧ ਦਾ ਕਟੋਰਾ ਭੇਜਿਆ, ਜਿਸ ਉੱਪਰ ਗੁਰੂ ਜੀ ਨੇ ਕੀ ਰੱਖ ਕੇ ਵਾਪਸ ਭੇਜਿਆ?",
+      en: "8. In Multan, Sufi saints sent a brimful bowl of milk; what did Guru Ji place on it before returning it?",
+      opts_pa: ["ਗੁਲਾਬ ਦੀ ਪੱਤੀ", "ਚਮੇਲੀ ਦਾ ਫੁੱਲ", "ਤੁਲਸੀ ਦਾ ਪੱਤਾ", "ਮਿਸ਼ਰੀ"],
+      opts_en: ["Rose petal", "Jasmine flower", "Tulsi leaf", "Sugar crystal"],
+      ans: 1,
+      exp_pa: "ਗੁਰੂ ਜੀ ਨੇ ਦੁੱਧ ਦੇ ਕਟੋਰੇ ਉੱਪਰ ਚਮੇਲੀ ਦਾ ਫੁੱਲ ਰੱਖ ਕੇ ਸੰਦੇਸ਼ ਦਿੱਤਾ ਕਿ ਉਹ ਕਿਸੇ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਣਗੇ ਸਗੋਂ ਸੁਗੰਧ ਫੈਲਾਉਣਗੇ।",
+      exp_en: "Guru Ji placed a jasmine flower on the milk bowl, signifying he would blend peacefully and spread fragrance."
+    },
+    {
+      pa: "9. ਹਸਨ ਅਬਦਾਲ (ਪੰਜਾ ਸਾਹਿਬ) ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਕਿਸ ਹੰਕਾਰੀ ਫ਼ਕੀਰ ਦਾ ਹੰਕਾਰ ਤੋੜਿਆ?",
+      en: "9. At Hasan Abdal (Panja Sahib), which arrogant fakir's pride did Guru Ji humble?",
+      opts_pa: ["ਵਲੀ ਕੰਧਾਰੀ", "ਹਮਜ਼ਾ ਗੌਂਸ", "ਸ਼ੇਖ਼ ਬਹਿਲੋਲ", "ਮਲਿਕ ਭਾਗੋ"],
+      opts_en: ["Wali Qandhari", "Hamza Gaus", "Sheikh Bahlol", "Malik Bhago"],
+      ans: 0,
+      exp_pa: "ਚੌਥੀ ਉਦਾਸੀ ਦੌਰਾਨ ਹਸਨ ਅਬਦਾਲ ਵਿਖੇ ਵਲੀ ਕੰਧਾਰੀ ਵੱਲੋਂ ਸੁੱਟਿਆ ਪੱਥਰ ਗੁਰੂ ਜੀ ਨੇ ਆਪਣੇ ਪੰਜੇ ਨਾਲ ਰੋਕਿਆ (ਪੰਜਾ ਸਾਹਿਬ)।",
+      exp_en: "During the 4th Udasi at Hasan Abdal, Guru Ji stopped the boulder hurled by Wali Qandhari with his palm (Panja Sahib)."
+    },
+    {
+      pa: "10. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਆਪਣੇ ਜੀਵਨ ਦੇ ਅੰਤਿਮ 18 ਸਾਲ ਕਿਸ ਨਗਰ ਵਿੱਚ ਬਿਤਾਏ?",
+      en: "10. In which town did Sri Guru Nanak Dev Ji spend the last 18 years of his life?",
+      opts_pa: ["ਤਲਵੰਡੀ", "ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ", "ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ", "ਖਡੂਰ ਸਾਹਿਬ"],
+      opts_en: ["Talwandi", "Sultanpur Lodhi", "Kartarpur Sahib", "Khadoor Sahib"],
+      ans: 2,
+      exp_pa: "1522 ਤੋਂ 1539 ਈ. ਤੱਕ 18 ਸਾਲ ਗੁਰੂ ਜੀ ਰਾਵੀ ਕੰਢੇ ਵਸਾਏ ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਰਹੇ।",
+      exp_en: "From 1522 to 1539 AD (18 years), Guru Ji resided at Kartarpur Sahib on the banks of the Ravi."
+    },
+    {
+      pa: "11. ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਨੁਸਾਰ ਆਤਮਾ ਦੇ ਵਿਕਾਸ ਦਾ ਸਭ ਤੋਂ ਉੱਚਾ ਤੇ ਪੰਜਵਾਂ ਪੜਾਅ (ਖੰਡ) ਕਿਹੜਾ ਹੈ?",
+      en: "11. According to Guru Nanak Dev Ji, which is the fifth and highest spiritual realm (Khand)?",
+      opts_pa: ["ਧਰਮ ਖੰਡ", "ਗਿਆਨ ਖੰਡ", "ਕਰਮ ਖੰਡ", "ਸੱਚ ਖੰਡ"],
+      opts_en: ["Dharam Khand", "Gyan Khand", "Karam Khand", "Sach Khand"],
+      ans: 3,
+      exp_pa: "ਪੰਜ ਪੜਾਅ ਹਨ: ਧਰਮ ਖੰਡ, ਗਿਆਨ ਖੰਡ, ਸਰਮ ਖੰਡ, ਕਰਮ ਖੰਡ ਅਤੇ ਪੰਜਵਾਂ 'ਸੱਚ ਖੰਡ' ਜਿੱਥੇ ਆਤਮਾ ਪ੍ਰਮਾਤਮਾ ਵਿੱਚ ਲੀਨ ਹੁੰਦੀ ਹੈ।",
+      exp_en: "The five realms are Dharam, Gyan, Saram, Karam, and the highest 'Sach Khand' (Realm of Truth)."
+    },
+    {
+      pa: "12. 'ਅੰਜਨ ਮਾਹਿ ਨਿਰੰਜਨਿ ਰਹੀਐ' ਤੋਂ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦਾ ਕੀ ਭਾਵ ਹੈ?",
+      en: "12. What did Guru Nanak Dev Ji mean by 'Anjan mahi niranjani rahiye'?",
+      opts_pa: ["ਜੰਗਲਾਂ ਵਿੱਚ ਜਾ ਕੇ ਤਪੱਸਿਆ ਕਰਨੀ", "ਸੰਸਾਰਕ ਮਾਇਆ ਵਿੱਚ ਰਹਿੰਦਿਆਂ ਵੀ ਨਿਰਲੇਪ ਤੇ ਪਵਿੱਤਰ ਰਹਿਣਾ", "ਘਰ-ਪਰਿਵਾਰ ਤਿਆਗ ਦੇਣਾ", "ਮੂਰਤੀ ਪੂਜਾ ਕਰਨੀ"],
+      opts_en: ["Retiring to forests for penance", "Remaining pure and detached while living in the worldly society", "Renouncing family life", "Practicing idol worship"],
+      ans: 1,
+      exp_pa: "ਗੁਰੂ ਜੀ ਨੇ ਗ੍ਰਹਿਸਤ ਜੀਵਨ ਵਿੱਚ ਰਹਿੰਦਿਆਂ ਮਾਇਆ ਦੇ ਪ੍ਰਭਾਵ ਤੋਂ ਨਿਰਲੇਪ ਰਹਿਣ ਦਾ ਉਪਦੇਸ਼ ਦਿੱਤਾ।",
+      exp_en: "Guru Ji taught living a householder's life while remaining detached from worldly vices."
+    },
+    {
+      pa: "13. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਨੇ ਕਿਸ ਨੂੰ ਆਪਣਾ ਉੱਤਰਾਧਿਕਾਰੀ (ਦੂਜਾ ਗੁਰੂ) ਨਿਯੁਕਤ ਕੀਤਾ?",
+      en: "13. Whom did Sri Guru Nanak Dev Ji appoint as his successor (Second Guru)?",
+      opts_pa: ["ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ", "ਭਾਈ ਲਹਿਣਾ ਜੀ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ)", "ਬਾਬਾ ਬੁੱਢਾ ਜੀ", "ਭਾਈ ਮਰਦਾਨਾ ਜੀ"],
+      opts_en: ["Baba Sri Chand Ji", "Bhai Lehna Ji (Guru Angad Dev Ji)", "Baba Buddha Ji", "Bhai Mardana Ji"],
+      ans: 1,
+      exp_pa: "ਭਾਈ ਲਹਿਣਾ ਜੀ ਦੀ ਸੇਵਾ ਤੇ ਭਗਤੀ ਤੋਂ ਪ੍ਰਸੰਨ ਹੋ ਕੇ ਉਨ੍ਹਾਂ ਨੂੰ 'ਅੰਗਦ' ਨਾਮ ਦੇ ਕੇ ਦੂਜਾ ਗੁਰੂ ਥਾਪਿਆ।",
+      exp_en: "Pleased with Bhai Lehna Ji's devotion, Guru Ji named him 'Angad' and appointed him the second Guru."
+    },
+    {
+      pa: "14. ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਕਦੋਂ ਜੋਤੀ ਜੋਤ ਸਮਾਏ?",
+      en: "14. When did Sri Guru Nanak Dev Ji merge into the Eternal Light (Joti Jot)?",
+      opts_pa: ["22 ਸਤੰਬਰ 1539", "29 ਮਾਰਚ 1552", "1 ਸਤੰਬਰ 1574", "1 ਸਤੰਬਰ 1581"],
+      opts_en: ["22 September 1539", "29 March 1552", "1 September 1574", "1 September 1581"],
+      ans: 0,
+      exp_pa: "22 ਸਤੰਬਰ 1539 ਈ. ਨੂੰ ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।",
+      exp_en: "Sri Guru Nanak Dev Ji merged into the Eternal Light at Kartarpur Sahib on 22 September 1539."
+    },
+    {
+      pa: "15. ਦੂਜੀ ਉਦਾਸੀ (ਦੱਖਣ ਦਿਸ਼ਾ) ਦੌਰਾਨ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਸ੍ਰੀ ਲੰਕਾ (ਸਿੰਘਲਦੀਪ) ਦੇ ਕਿਸ ਰਾਜੇ ਨੂੰ ਮਿਲੇ ਸਨ?",
+      en: "15. During the 2nd Udasi (South), which ruler of Sri Lanka (Sangladip) did Guru Nanak Dev Ji meet?",
+      opts_pa: ["ਰਾਜਾ ਸ਼ਿਵਨਾਭ", "ਰਾਜਾ ਰਣਬੀਰ ਸਿੰਘ", "ਰਾਜਾ ਹਰੀਪੁਰ", "ਰਾਜਾ ਭਰਥਰੀ"],
+      opts_en: ["King Shivnabh", "King Ranbir Singh", "King of Haripur", "King Bhartrihari"],
+      ans: 0,
+      exp_pa: "ਲਾਹੌਰ ਦੇ ਵਪਾਰੀ ਭਾਈ ਮਨਮੁਖ ਰਾਹੀਂ ਸ੍ਰੀ ਲੰਕਾ ਦੇ ਰਾਜਾ ਸ਼ਿਵਨਾਭ ਗੁਰੂ ਜੀ ਦੇ ਸ਼ਰਧਾਲੂ ਬਣੇ ਸਨ।",
+      exp_en: "King Shivnabh of Sri Lanka became Guru Ji's devotee after hearing about him from trader Bhai Manmukh."
+    }
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pa' ? 'en' : 'pa';
+    document.getElementById('langToggle').innerText = currentLang === 'pa' ? 'Switch to English' : 'ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ';
+    document.querySelectorAll('[data-pa]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    score = 0;
+    updateScore();
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-text';
+      qTitle.innerText = currentLang === 'pa' ? q.pa : q.en;
+      card.appendChild(qTitle);
+
+      const opts = currentLang === 'pa' ? q.opts_pa : q.opts_en;
+      const exp = document.createElement('div');
+      exp.className = 'exp-box';
+      exp.innerText = (currentLang === 'pa' ? '💡 ਵਿਆਖਿਆ: ' : '💡 Explanation: ') + (currentLang === 'pa' ? q.exp_pa : q.exp_en);
+
+      opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          if (oIdx === q.ans) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+          updateScore();
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
