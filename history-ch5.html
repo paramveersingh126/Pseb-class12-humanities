@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSEB Class 12 History • Chapter 5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .back-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 13px; color: #dbeafe; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 84px;
+      z-index: 40;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    .quote {
+      background: #fefce8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      border-radius: 6px;
+      color: #713f12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--primary-light); color: var(--primary); }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .exp-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <a href="index.html" class="back-link" data-pa="← ਸਾਰੇ ਪਾਠ (Home)" data-en="← All Chapters (Home)">← ਸਾਰੇ ਪਾਠ (Home)</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">Switch to English</button>
+  </div>
+  <h1 data-pa="ਪਾਠ 5: ਸਿੱਖ ਧਰਮ ਦਾ ਵਿਕਾਸ (1539–1581 ਈ.)" data-en="Chapter 5: Evolution of Sikhism (1539–1581 AD)">ਪਾਠ 5: ਸਿੱਖ ਧਰਮ ਦਾ ਵਿਕਾਸ (1539–1581 ਈ.)</h1>
+  <p data-pa="PSEB ਜਮਾਤ 12ਵੀਂ • ਦੂਜੇ, ਤੀਜੇ ਅਤੇ ਚੌਥੇ ਗੁਰੂ ਸਾਹਿਬਾਨ" data-en="PSEB Class 12 • 2nd, 3rd & 4th Gurus">PSEB ਜਮਾਤ 12ਵੀਂ • ਦੂਜੇ, ਤੀਜੇ ਅਤੇ ਚੌਥੇ ਗੁਰੂ ਸਾਹਿਬਾਨ</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('notes', this)" data-pa="📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ" data-en="📖 Revision Notes">📖 ਰਿਵੀਜ਼ਨ ਨੋਟਸ</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)" data-pa="📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)" data-en="📝 Practice Quiz (15 Qs)">📝 ਅਭਿਆਸ ਕੁਇਜ਼ (15 ਪ੍ਰਸ਼ਨ)</button>
+</div>
+
+<div class="container">
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section active">
+    <div class="card">
+      <h2 data-pa="1. ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (1539–1552 ਈ.)" data-en="1. Sri Guru Angad Dev Ji (1539–1552 AD)">1. ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (1539–1552 ਈ.)</h2>
+      <ul>
+        <li data-pa="<b>ਮੁੱਢਲਾ ਜੀਵਨ:</b> ਜਨਮ 31 ਮਾਰਚ 1504 ਨੂੰ ਮੱਤੇ-ਦੀ-ਸਰਾਂ (ਸਰਾਂ ਨਾਗਾ, ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ); ਪਿਤਾ ਫੇਰੂ ਮੱਲ ਜੀ, ਮਾਤਾ ਸਭਰਾਈ ਜੀ, ਸੁਪਤਨੀ ਬੀਬੀ ਖੀਵੀ ਜੀ; ਪਹਿਲਾਂ ਮਾਤਾ ਦੁਰਗਾ ਦੇ ਭਗਤ ਸਨ; ਭਾਈ ਜੋਧਾ ਜੀ ਤੋਂ ਬਾਣੀ ਸੁਣ ਕੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਸਿੱਖ ਬਣੇ; 7 ਸਤੰਬਰ 1539 ਨੂੰ ਗੁਰਗੱਦੀ।" data-en="<b>Early Life:</b> Born 31 March 1504 at Matte-di-Sarai (Sarai Naga, Sri Muktsar Sahib); Father Pheru Mal Ji, Mother Sabhrai Ji, Wife Bibi Khivi Ji; earlier devotee of Goddess Durga; became Guru Nanak Dev Ji's disciple after hearing Bani from Bhai Jodha Ji; Guruship on 7 Sept 1539."><b>ਮੁੱਢਲਾ ਜੀਵਨ:</b> ਜਨਮ 31 ਮਾਰਚ 1504 ਨੂੰ ਮੱਤੇ-ਦੀ-ਸਰਾਂ (ਸਰਾਂ ਨਾਗਾ, ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ); ਪਿਤਾ ਫੇਰੂ ਮੱਲ ਜੀ, ਮਾਤਾ ਸਭਰਾਈ ਜੀ, ਸੁਪਤਨੀ ਬੀਬੀ ਖੀਵੀ ਜੀ; ਪਹਿਲਾਂ ਮਾਤਾ ਦੁਰਗਾ ਦੇ ਭਗਤ ਸਨ; ਭਾਈ ਜੋਧਾ ਜੀ ਤੋਂ ਬਾਣੀ ਸੁਣ ਕੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਸਿੱਖ ਬਣੇ; 7 ਸਤੰਬਰ 1539 ਨੂੰ ਗੁਰਗੱਦੀ।</li>
+        <li data-pa="<b>ਗੁਰਮੁਖੀ ਲਿਪੀ ਅਤੇ ਬਾਣੀ:</b> ਗੁਰਮੁਖੀ ਲਿਪੀ ਨੂੰ ਸੋਧ ਕੇ <b>ਬਾਲ-ਬੋਧ (Primer)</b> ਤਿਆਰ ਕੀਤਾ; ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀ ਬਾਣੀ ਇਕੱਠੀ ਕੀਤੀ ਅਤੇ ਖ਼ੁਦ <b>62 ਸ਼ਬਦ</b> ਰਚੇ।" data-en="<b>Gurmukhi Script & Bani:</b> Standardized Gurmukhi and prepared <b>Bal-Bodh (Primer)</b>; collected Guru Nanak Dev Ji's Bani and composed <b>62 hymns</b>."><b>ਗੁਰਮੁਖੀ ਲਿਪੀ ਅਤੇ ਬਾਣੀ:</b> ਗੁਰਮੁਖੀ ਲਿਪੀ ਨੂੰ ਸੋਧ ਕੇ <b>ਬਾਲ-ਬੋਧ (Primer)</b> ਤਿਆਰ ਕੀਤਾ; ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀ ਬਾਣੀ ਇਕੱਠੀ ਕੀਤੀ ਅਤੇ ਖ਼ੁਦ <b>62 ਸ਼ਬਦ</b> ਰਚੇ।</li>
+        <li data-pa="<b>ਲੰਗਰ ਅਤੇ ਮੱਲ ਅਖਾੜਾ:</b> ਮਾਤਾ ਖੀਵੀ ਜੀ ਨੇ ਲੰਗਰ ਦੀ ਸੇਵਾ ਸੰਭਾਲੀ; ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਸਰੀਰਕ ਕਸਰਤ ਤੇ ਕੁਸ਼ਤੀ ਲਈ <b>ਮੱਲ ਅਖਾੜਾ</b> ਬਣਵਾਇਆ।" data-en="<b>Langar & Mall Akhara:</b> Mata Khivi Ji managed Langar; established <b>Mall Akhara</b> at Khadoor Sahib for physical fitness and wrestling."><b>ਲੰਗਰ ਅਤੇ ਮੱਲ ਅਖਾੜਾ:</b> ਮਾਤਾ ਖੀਵੀ ਜੀ ਨੇ ਲੰਗਰ ਦੀ ਸੇਵਾ ਸੰਭਾਲੀ; ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਸਰੀਰਕ ਕਸਰਤ ਤੇ ਕੁਸ਼ਤੀ ਲਈ <b>ਮੱਲ ਅਖਾੜਾ</b> ਬਣਵਾਇਆ।</li>
+        <li data-pa="<b>ਉਦਾਸੀ ਮੱਤ ਦਾ ਖੰਡਨ:</b> ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦੇ ਉਦਾਸੀ ਮੱਤ (ਸੰਨਿਆਸ) ਦਾ ਖੰਡਨ ਕਰਦਿਆਂ ਸਪਸ਼ਟ ਕੀਤਾ ਕਿ ਸਿੱਖ ਧਰਮ ਗ੍ਰਹਿਸਤੀਆਂ ਦਾ ਧਰਮ ਹੈ।" data-en="<b>Rejection of Udasis:</b> Rejected Baba Sri Chand Ji's Udasi asceticism, affirming Sikhism as a householder's faith."><b>ਉਦਾਸੀ ਮੱਤ ਦਾ ਖੰਡਨ:</b> ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦੇ ਉਦਾਸੀ ਮੱਤ (ਸੰਨਿਆਸ) ਦਾ ਖੰਡਨ ਕਰਦਿਆਂ ਸਪਸ਼ਟ ਕੀਤਾ ਕਿ ਸਿੱਖ ਧਰਮ ਗ੍ਰਹਿਸਤੀਆਂ ਦਾ ਧਰਮ ਹੈ।</li>
+        <li data-pa="<b>ਹੁਮਾਯੂੰ ਨਾਲ ਮੁਲਾਕਾਤ (1540) ਤੇ ਗੋਇੰਦਵਾਲ (1546):</b> ਸ਼ੇਰ ਸ਼ਾਹ ਸੂਰੀ ਤੋਂ ਹਾਰਨ ਪਿੱਛੋਂ ਹੁਮਾਯੂੰ ਖਡੂਰ ਸਾਹਿਬ ਅਸ਼ੀਰਵਾਦ ਲੈਣ ਆਇਆ; 1546 ਈ. ਵਿੱਚ ਬਿਆਸ ਕੰਢੇ <b>ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ</b> ਦੀ ਨੀਂਹ ਰੱਖੀ; 29 ਮਾਰਚ 1552 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।" data-en="<b>Humayun's Visit (1540) & Goindwal (1546):</b> Humayun visited Khadoor Sahib after defeat by Sher Shah Suri; founded <b>Goindwal Sahib</b> on the Beas in 1546; Joti Jot on 29 March 1552."><b>ਹੁਮਾਯੂੰ ਨਾਲ ਮੁਲਾਕਾਤ (1540) ਤੇ ਗੋਇੰਦਵਾਲ (1546):</b> ਸ਼ੇਰ ਸ਼ਾਹ ਸੂਰੀ ਤੋਂ ਹਾਰਨ ਪਿੱਛੋਂ ਹੁਮਾਯੂੰ ਖਡੂਰ ਸਾਹਿਬ ਅਸ਼ੀਰਵਾਦ ਲੈਣ ਆਇਆ; 1546 ਈ. ਵਿੱਚ ਬਿਆਸ ਕੰਢੇ <b>ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ</b> ਦੀ ਨੀਂਹ ਰੱਖੀ; 29 ਮਾਰਚ 1552 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="2. ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ (1552–1574 ਈ.)" data-en="2. Sri Guru Amar Das Ji (1552–1574 AD)">2. ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ (1552–1574 ਈ.)</h2>
+      <ul>
+        <li data-pa="<b>ਮੁੱਢਲਾ ਜੀਵਨ ਤੇ ਸੇਵਾ:</b> ਜਨਮ 5 ਮਈ 1479 ਨੂੰ ਬਾਸਰਕੇ (ਅੰਮ੍ਰਿਤਸਰ); 62 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਸਿੱਖ ਬਣੇ ਤੇ 11 ਸਾਲ ਨਿਸ਼ਕਾਮ ਸੇਵਾ ਕੀਤੀ; 73 ਸਾਲ ਦੀ ਉਮਰ (16 ਮਾਰਚ 1552) ਵਿੱਚ ਤੀਜੇ ਗੁਰੂ ਬਣੇ।" data-en="<b>Early Life & Service:</b> Born 5 May 1479 at Basarke (Amritsar); became disciple at age 62 and served selflessly for 11 years; became 3rd Guru at age 73 (16 March 1552)."><b>ਮੁੱਢਲਾ ਜੀਵਨ ਤੇ ਸੇਵਾ:</b> ਜਨਮ 5 ਮਈ 1479 ਨੂੰ ਬਾਸਰਕੇ (ਅੰਮ੍ਰਿਤਸਰ); 62 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਸਿੱਖ ਬਣੇ ਤੇ 11 ਸਾਲ ਨਿਸ਼ਕਾਮ ਸੇਵਾ ਕੀਤੀ; 73 ਸਾਲ ਦੀ ਉਮਰ (16 ਮਾਰਚ 1552) ਵਿੱਚ ਤੀਜੇ ਗੁਰੂ ਬਣੇ।</li>
+        <li data-pa="<b>4 ਮੁੱਢਲੀਆਂ ਕਠਿਨਾਈਆਂ:</b> (1) ਦਾਸੂ ਤੇ ਦਾਤੂ ਦਾ ਵਿਰੋਧ, (2) ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦਾ ਉਦਾਸੀ ਵਿਰੋਧ, (3) ਗੋਇੰਦਵਾਲ ਦੇ ਮੁਸਲਮਾਨਾਂ ਵੱਲੋਂ ਘੜੇ ਭੰਨਣੇ, (4) ਉੱਚ-ਜਾਤੀ ਹਿੰਦੂਆਂ ਦੀ ਅਕਬਰ ਕੋਲ ਸ਼ਿਕਾਇਤ (ਭਾਈ ਜੇਠਾ ਜੀ ਨੇ ਜਵਾਬ ਦਿੱਤਾ)।" data-en="<b>4 Early Difficulties:</b> (1) Opposition of Dasu & Datu, (2) Baba Sri Chand Ji's Udasi opposition, (3) Breaking of pitchers by Goindwal Muslims, (4) Complaint to Akbar by upper-caste Hindus (answered by Bhai Jetha Ji)."><b>4 ਮੁੱਢਲੀਆਂ ਕਠਿਨਾਈਆਂ:</b> (1) ਦਾਸੂ ਤੇ ਦਾਤੂ ਦਾ ਵਿਰੋਧ, (2) ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦਾ ਉਦਾਸੀ ਵਿਰੋਧ, (3) ਗੋਇੰਦਵਾਲ ਦੇ ਮੁਸਲਮਾਨਾਂ ਵੱਲੋਂ ਘੜੇ ਭੰਨਣੇ, (4) ਉੱਚ-ਜਾਤੀ ਹਿੰਦੂਆਂ ਦੀ ਅਕਬਰ ਕੋਲ ਸ਼ਿਕਾਇਤ (ਭਾਈ ਜੇਠਾ ਜੀ ਨੇ ਜਵਾਬ ਦਿੱਤਾ)।</li>
+        <li data-pa="<b>ਮੁੱਖ ਕਾਰਜ:</b> ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ <b>84 ਪੌੜੀਆਂ ਵਾਲੀ ਬਾਉਲੀ</b> (1552–59); <b>'ਪਹਿਲੇ ਪੰਗਤ, ਪਾਛੇ ਸੰਗਤ'</b> ਨਿਯਮ (ਅਕਬਰ ਤੇ ਹਰੀਪੁਰ ਦੇ ਰਾਜੇ ਨੇ ਲੰਗਰ ਛਕਿਆ); <b>907 ਸ਼ਬਦ</b> ਰਚੇ; ਪ੍ਰਚਾਰ ਲਈ <b>22 ਮੰਜੀਆਂ</b> ਸਥਾਪਤ ਕੀਤੀਆਂ।" data-en="<b>Key Works:</b> Built <b>84-step Baoli</b> at Goindwal (1552–59); enforced <b>'Pehle Pangat, Pache Sangat'</b> (Akbar ate Langar); composed <b>907 hymns</b>; established <b>22 Manjis</b>."><b>ਮੁੱਖ ਕਾਰਜ:</b> ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ <b>84 ਪੌੜੀਆਂ ਵਾਲੀ ਬਾਉਲੀ</b> (1552–59); <b>'ਪਹਿਲੇ ਪੰਗਤ, ਪਾਛੇ ਸੰਗਤ'</b> ਨਿਯਮ (ਅਕਬਰ ਤੇ ਹਰੀਪੁਰ ਦੇ ਰਾਜੇ ਨੇ ਲੰਗਰ ਛਕਿਆ); <b>907 ਸ਼ਬਦ</b> ਰਚੇ; ਪ੍ਰਚਾਰ ਲਈ <b>22 ਮੰਜੀਆਂ</b> ਸਥਾਪਤ ਕੀਤੀਆਂ।</li>
+        <li data-pa="<b>7 ਸਮਾਜ ਸੁਧਾਰ:</b> ਜਾਤ-ਪਾਤ ਤੇ ਛੂਤ-ਛਾਤ ਦਾ ਖੰਡਨ, ਕੰਨਿਆ-ਹੱਤਿਆ ਦੀ ਨਿਖੇਧੀ, ਬਾਲ-ਵਿਆਹ ਦਾ ਵਿਰੋਧ, ਸਤੀ ਪ੍ਰਥਾ ਦਾ ਖੰਡਨ, ਨਸ਼ਿਆਂ ਦਾ ਤਿਆਗ, ਵਿਧਵਾ ਪੁਨਰ-ਵਿਆਹ ਦਾ ਸਮਰਥਨ, ਅਤੇ ਸਰਲ ਸਿੱਖ ਰੀਤਾਂ + <b>ਅਨੰਦ ਸਾਹਿਬ (40 ਪਉੜੀਆਂ)</b> ਦੀ ਰਚਨਾ। 1 ਸਤੰਬਰ 1574 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।" data-en="<b>7 Social Reforms:</b> Rejected caste/untouchability, female infanticide, child marriage, Sati, and intoxicants; supported widow remarriage; introduced simple Sikh rites & composed <b>Anand Sahib (40 Pauris)</b>. Joti Jot on 1 Sept 1574."><b>7 ਸਮਾਜ ਸੁਧਾਰ:</b> ਜਾਤ-ਪਾਤ ਤੇ ਛੂਤ-ਛਾਤ ਦਾ ਖੰਡਨ, ਕੰਨਿਆ-ਹੱਤਿਆ ਦੀ ਨਿਖੇਧੀ, ਬਾਲ-ਵਿਆਹ ਦਾ ਵਿਰੋਧ, ਸਤੀ ਪ੍ਰਥਾ ਦਾ ਖੰਡਨ, ਨਸ਼ਿਆਂ ਦਾ ਤਿਆਗ, ਵਿਧਵਾ ਪੁਨਰ-ਵਿਆਹ ਦਾ ਸਮਰਥਨ, ਅਤੇ ਸਰਲ ਸਿੱਖ ਰੀਤਾਂ + <b>ਅਨੰਦ ਸਾਹਿਬ (40 ਪਉੜੀਆਂ)</b> ਦੀ ਰਚਨਾ। 1 ਸਤੰਬਰ 1574 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-pa="3. ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ (1574–1581 ਈ.)" data-en="3. Sri Guru Ram Das Ji (1574–1581 AD)">3. ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ (1574–1581 ਈ.)</h2>
+      <ul>
+        <li data-pa="<b>ਮੁੱਢਲਾ ਜੀਵਨ (ਭਾਈ ਜੇਠਾ ਜੀ):</b> ਜਨਮ 24 ਸਤੰਬਰ 1534 ਨੂੰ ਚੂਨਾ ਮੰਡੀ, ਲਾਹੌਰ; ਬਚਪਨ ਵਿੱਚ ਅਨਾਥ ਹੋਣ ਕਾਰਨ ਬਾਸਰਕੇ ਵਿਖੇ ਨਾਨੀ ਕੋਲ ਰਹੇ ਤੇ ਉਬਲੇ ਛੋਲੇ (ਘੁੰਗਣੀਆਂ) ਵੇਚ ਕੇ ਗੁਜ਼ਾਰਾ ਕੀਤਾ; ਬੀਬੀ ਭਾਨੀ ਜੀ ਨਾਲ ਵਿਆਹ ਹੋਇਆ।" data-en="<b>Early Life (Bhai Jetha Ji):</b> Born 24 Sept 1534 at Chuna Mandi, Lahore; orphaned early, lived with grandmother at Basarke selling boiled grams (Ghugnian); married Bibi Bhani Ji."><b>ਮੁੱਢਲਾ ਜੀਵਨ (ਭਾਈ ਜੇਠਾ ਜੀ):</b> ਜਨਮ 24 ਸਤੰਬਰ 1534 ਨੂੰ ਚੂਨਾ ਮੰਡੀ, ਲਾਹੌਰ; ਬਚਪਨ ਵਿੱਚ ਅਨਾਥ ਹੋਣ ਕਾਰਨ ਬਾਸਰਕੇ ਵਿਖੇ ਨਾਨੀ ਕੋਲ ਰਹੇ ਤੇ ਉਬਲੇ ਛੋਲੇ (ਘੁੰਗਣੀਆਂ) ਵੇਚ ਕੇ ਗੁਜ਼ਾਰਾ ਕੀਤਾ; ਬੀਬੀ ਭਾਨੀ ਜੀ ਨਾਲ ਵਿਆਹ ਹੋਇਆ।</li>
+        <li data-pa="<b>ਰਾਮਦਾਸਪੁਰ / ਅੰਮ੍ਰਿਤਸਰ ਦੀ ਨੀਂਹ (1577 ਈ.):</b> 52 ਕਿੱਤਿਆਂ ਦੇ ਵਪਾਰੀ ਵਸਾਏ ('ਗੁਰੂ ਕਾ ਬਾਜ਼ਾਰ') ਅਤੇ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਦੀ ਨਿਗਰਾਨੀ ਹੇਠ ਅੰਮ੍ਰਿਤਸਰ ਤੇ ਸੰਤੋਖਸਰ ਸਰੋਵਰਾਂ ਦੀ ਖੁਦਾਈ ਸ਼ੁਰੂ ਕਰਵਾਈ।" data-en="<b>Foundation of Ramdaspur / Amritsar (1577 AD):</b> Settled 52 types of traders ('Guru ka Bazaar') and started excavation of Amritsar & Santokhsar tanks under Baba Buddha Ji."><b>ਰਾਮਦਾਸਪੁਰ / ਅੰਮ੍ਰਿਤਸਰ ਦੀ ਨੀਂਹ (1577 ਈ.):</b> 52 ਕਿੱਤਿਆਂ ਦੇ ਵਪਾਰੀ ਵਸਾਏ ('ਗੁਰੂ ਕਾ ਬਾਜ਼ਾਰ') ਅਤੇ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਦੀ ਨਿਗਰਾਨੀ ਹੇਠ ਅੰਮ੍ਰਿਤਸਰ ਤੇ ਸੰਤੋਖਸਰ ਸਰੋਵਰਾਂ ਦੀ ਖੁਦਾਈ ਸ਼ੁਰੂ ਕਰਵਾਈ।</li>
+        <li data-pa="<b>ਮਸੰਦ ਪ੍ਰਥਾ ਅਤੇ ਉਦਾਸੀ ਸਮਝੌਤਾ:</b> ਸਰੋਵਰਾਂ ਦੀ ਉਸਾਰੀ ਤੇ ਪ੍ਰਚਾਰ ਲਈ <b>ਮਸੰਦ ਪ੍ਰਥਾ</b> ਸ਼ੁਰੂ ਕੀਤੀ; ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਅੰਮ੍ਰਿਤਸਰ ਆਏ ਤੇ ਗੁਰੂ ਜੀ ਦੀ ਨਿਮਰਤਾ ਦੇਖ ਕੇ ਉਦਾਸੀਆਂ ਦਾ ਵਿਰੋਧ ਸਦਾ ਲਈ ਖ਼ਤਮ ਹੋ ਗਿਆ।" data-en="<b>Masand System & Udasi Reconciliation:</b> Started <b>Masand system</b> for fundraising & preaching; Baba Sri Chand Ji visited Amritsar and ended Udasi hostility forever."><b>ਮਸੰਦ ਪ੍ਰਥਾ ਅਤੇ ਉਦਾਸੀ ਸਮਝੌਤਾ:</b> ਸਰੋਵਰਾਂ ਦੀ ਉਸਾਰੀ ਤੇ ਪ੍ਰਚਾਰ ਲਈ <b>ਮਸੰਦ ਪ੍ਰਥਾ</b> ਸ਼ੁਰੂ ਕੀਤੀ; ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਅੰਮ੍ਰਿਤਸਰ ਆਏ ਤੇ ਗੁਰੂ ਜੀ ਦੀ ਨਿਮਰਤਾ ਦੇਖ ਕੇ ਉਦਾਸੀਆਂ ਦਾ ਵਿਰੋਧ ਸਦਾ ਲਈ ਖ਼ਤਮ ਹੋ ਗਿਆ।</li>
+        <li data-pa="<b>ਬਾਣੀ ਅਤੇ ਉੱਤਰਾਧਿਕਾਰੀ:</b> <b>679 ਸ਼ਬਦ</b>, ਸਿੱਖ ਵਿਆਹ ਮਰਿਆਦਾ ਲਈ <b>4 ਲਾਵਾਂ</b> ਅਤੇ ਘੋੜੀਆਂ ਦੀ ਰਚਨਾ ਕੀਤੀ; ਅਕਬਰ ਨੇ ਗੁਰੂ ਜੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ 'ਤੇ ਕਿਸਾਨਾਂ ਦਾ 1 ਸਾਲ ਦਾ ਲਗਾਨ ਮੁਆਫ਼ ਕੀਤਾ; ਸਭ ਤੋਂ ਛੋਟੇ ਪੁੱਤਰ <b>ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ</b> ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪ ਕੇ 1 ਸਤੰਬਰ 1581 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।" data-en="<b>Bani & Successor:</b> Composed <b>679 hymns</b>, <b>4 Laavan</b> for Sikh marriage & Ghorian; Akbar remitted 1 year's land revenue on Guru Ji's advice; appointed youngest son <b>Guru Arjan Dev Ji</b> as 5th Guru & Joti Jot on 1 Sept 1581."><b>ਬਾਣੀ ਅਤੇ ਉੱਤਰਾਧਿਕਾਰੀ:</b> <b>679 ਸ਼ਬਦ</b>, ਸਿੱਖ ਵਿਆਹ ਮਰਿਆਦਾ ਲਈ <b>4 ਲਾਵਾਂ</b> ਅਤੇ ਘੋੜੀਆਂ ਦੀ ਰਚਨਾ ਕੀਤੀ; ਅਕਬਰ ਨੇ ਗੁਰੂ ਜੀ ਦੀ ਸਿਫ਼ਾਰਸ਼ 'ਤੇ ਕਿਸਾਨਾਂ ਦਾ 1 ਸਾਲ ਦਾ ਲਗਾਨ ਮੁਆਫ਼ ਕੀਤਾ; ਸਭ ਤੋਂ ਛੋਟੇ ਪੁੱਤਰ <b>ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ</b> ਨੂੰ ਗੁਰਗੱਦੀ ਸੌਂਪ ਕੇ 1 ਸਤੰਬਰ 1581 ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।</li>
+      </ul>
+      <table>
+        <tr>
+          <th data-pa="ਗੁਰੂ ਸਾਹਿਬਾਨ" data-en="Guru Sahib">ਗੁਰੂ ਸਾਹਿਬਾਨ</th>
+          <th data-pa="ਗੁਰਗੱਦੀ ਕਾਲ" data-en="Guruship Period">ਗੁਰਗੱਦੀ ਕਾਲ</th>
+          <th data-pa="ਕੁੱਲ ਸ਼ਬਦ" data-en="Total Hymns">ਕੁੱਲ ਸ਼ਬਦ</th>
+          <th data-pa="ਪ੍ਰਮੁੱਖ ਸੰਸਥਾ / ਨਗਰ" data-en="Key Institution / Town">ਪ੍ਰਮੁੱਖ ਸੰਸਥਾ / ਨਗਰ</th>
+        </tr>
+        <tr>
+          <td data-pa="ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ" data-en="Sri Guru Angad Dev Ji">ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ</td>
+          <td>1539–1552</td>
+          <td>62</td>
+          <td data-pa="ਗੁਰਮੁਖੀ ਬਾਲ-ਬੋਧ, ਮੱਲ ਅਖਾੜਾ, ਗੋਇੰਦਵਾਲ (1546)" data-en="Gurmukhi Primer, Mall Akhara, Goindwal (1546)">ਗੁਰਮੁਖੀ ਬਾਲ-ਬੋਧ, ਮੱਲ ਅਖਾੜਾ, ਗੋਇੰਦਵਾਲ (1546)</td>
+        </tr>
+        <tr>
+          <td data-pa="ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ" data-en="Sri Guru Amar Das Ji">ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ</td>
+          <td>1552–1574</td>
+          <td>907</td>
+          <td data-pa="84 ਪੌੜੀਆਂ ਬਾਉਲੀ, 22 ਮੰਜੀਆਂ, ਅਨੰਦ ਸਾਹਿਬ" data-en="84-step Baoli, 22 Manjis, Anand Sahib">84 ਪੌੜੀਆਂ ਬਾਉਲੀ, 22 ਮੰਜੀਆਂ, ਅਨੰਦ ਸਾਹਿਬ</td>
+        </tr>
+        <tr>
+          <td data-pa="ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ" data-en="Sri Guru Ram Das Ji">ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ</td>
+          <td>1574–1581</td>
+          <td>679</td>
+          <td data-pa="ਅੰਮ੍ਰਿਤਸਰ (1577), ਮਸੰਦ ਪ੍ਰਥਾ, 4 ਲਾਵਾਂ" data-en="Amritsar (1577), Masand System, 4 Laavan">ਅੰਮ੍ਰਿਤਸਰ (1577), ਮਸੰਦ ਪ੍ਰਥਾ, 4 ਲਾਵਾਂ</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz" class="section">
+    <div class="quiz-header">
+      <span data-pa="ਪਾਠ 5 ਅਭਿਆਸ ਟੈਸਟ" data-en="Chapter 5 Practice Test">ਪਾਠ 5 ਅਭਿਆਸ ਟੈਸਟ</span>
+      <span id="scoreDisplay">Score: 0 / 15</span>
+    </div>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" onclick="renderQuiz()" data-pa="🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ" data-en="🔄 Restart Quiz">🔄 ਕੁਇਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</button>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'pa';
+  let score = 0;
+
+  const questions = [
+    {
+      pa: "1. ਗੁਰਮੁਖੀ ਲਿਪੀ ਨੂੰ ਸੋਧ ਕੇ 'ਬਾਲ-ਬੋਧ' (Primer) ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਤਿਆਰ ਕੀਤਾ?",
+      en: "1. Which Guru standardized the Gurmukhi script and prepared the 'Bal-Bodh' (Primer)?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ"],
+      opts_en: ["Sri Guru Nanak Dev Ji", "Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ ਗੁਰਮੁਖੀ ਲਿਪੀ ਨੂੰ ਸੋਧ ਕੇ ਬਾਲ-ਬੋਧ ਤਿਆਰ ਕੀਤਾ ਤਾਂ ਜੋ ਆਮ ਲੋਕ ਬਾਣੀ ਪੜ੍ਹ ਸਕਣ।",
+      exp_en: "Sri Guru Angad Dev Ji standardized Gurmukhi and prepared Bal-Bodh so common people could read Gurbani."
+    },
+    {
+      pa: "2. 1540 ਈ. ਵਿੱਚ ਸ਼ੇਰ ਸ਼ਾਹ ਸੂਰੀ ਤੋਂ ਹਾਰਨ ਪਿੱਛੋਂ ਕਿਹੜਾ ਮੁਗ਼ਲ ਬਾਦਸ਼ਾਹ ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਦਾ ਅਸ਼ੀਰਵਾਦ ਲੈਣ ਆਇਆ ਸੀ?",
+      en: "2. Which Mughal emperor visited Guru Angad Dev Ji at Khadoor Sahib in 1540 AD after being defeated by Sher Shah Suri?",
+      opts_pa: ["ਬਾਬਰ", "ਹੁਮਾਯੂੰ", "ਅਕਬਰ", "ਜਹਾਂਗੀਰ"],
+      opts_en: ["Babur", "Humayun", "Akbar", "Jahangir"],
+      ans: 1,
+      exp_pa: "ਕਨੌਜ ਦੀ ਲੜਾਈ ਵਿੱਚ ਹਾਰਨ ਉਪਰੰਤ ਮੁਗ਼ਲ ਬਾਦਸ਼ਾਹ ਹੁਮਾਯੂੰ 1540 ਈ. ਵਿੱਚ ਖਡੂਰ ਸਾਹਿਬ ਆਇਆ ਸੀ।",
+      exp_en: "After his defeat at Kannauj, Mughal Emperor Humayun visited Khadoor Sahib in 1540 AD."
+    },
+    {
+      pa: "3. ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਸਰੀਰਕ ਕਸਰਤ ਅਤੇ ਕੁਸ਼ਤੀ ਲਈ 'ਮੱਲ ਅਖਾੜਾ' ਕਿਸ ਨੇ ਬਣਵਾਇਆ?",
+      en: "3. Who established the 'Mall Akhara' at Khadoor Sahib for physical exercise and wrestling?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Hargobind Ji"],
+      ans: 0,
+      exp_pa: "ਨਰੋਏ ਸਰੀਰ ਵਿੱਚ ਨਰੋਏ ਮਨ ਦੇ ਸਿਧਾਂਤ ਤਹਿਤ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਮੱਲ ਅਖਾੜਾ ਬਣਵਾਇਆ।",
+      exp_en: "Sri Guru Angad Dev Ji established the Mall Akhara at Khadoor Sahib."
+    },
+    {
+      pa: "4. ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ 84 ਪੌੜੀਆਂ ਵਾਲੀ ਬਾਉਲੀ ਦਾ ਨਿਰਮਾਣ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਕਰਵਾਇਆ?",
+      en: "4. Which Guru constructed the 84-step Baoli at Goindwal Sahib?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ 1552–1559 ਈ. ਦੌਰਾਨ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ 84 ਪੌੜੀਆਂ ਵਾਲੀ ਬਾਉਲੀ ਬਣਵਾਈ।",
+      exp_en: "Sri Guru Amar Das Ji constructed the 84-step Baoli at Goindwal Sahib between 1552 and 1559 AD."
+    },
+    {
+      pa: "5. ਸਿੱਖ ਧਰਮ ਦੇ ਪ੍ਰਚਾਰ ਲਈ '22 ਮੰਜੀਆਂ' ਦੀ ਸਥਾਪਨਾ ਕਿਸ ਨੇ ਕੀਤੀ ਸੀ?",
+      en: "5. Who established the '22 Manjis' (preaching districts) for the spread of Sikhism?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ"],
+      opts_en: ["Sri Guru Nanak Dev Ji", "Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji"],
+      ans: 2,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ ਸਿੱਖ ਸੰਗਤ ਦੇ ਵਧਦੇ ਘੇਰੇ ਨੂੰ ਸੰਭਾਲਣ ਲਈ 22 ਮੰਜੀਆਂ ਸਥਾਪਤ ਕੀਤੀਆਂ।",
+      exp_en: "Sri Guru Amar Das Ji established 22 Manjis to organize the growing Sikh Sangat."
+    },
+    {
+      pa: "6. 'ਪਹਿਲੇ ਪੰਗਤ, ਪਾਛੇ ਸੰਗਤ' ਦਾ ਨਿਯਮ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਲਾਗੂ ਕੀਤਾ?",
+      en: "6. Which Guru enforced the rule of 'Pehle Pangat, Pache Sangat'?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ 'ਪਹਿਲੇ ਪੰਗਤ, ਪਾਛੇ ਸੰਗਤ' ਲਾਜ਼ਮੀ ਕੀਤਾ, ਜਿਸ ਤਹਿਤ ਬਾਦਸ਼ਾਹ ਅਕਬਰ ਨੇ ਵੀ ਪੰਗਤ ਵਿੱਚ ਲੰਗਰ ਛਕਿਆ।",
+      exp_en: "Sri Guru Amar Das Ji enforced 'Pehle Pangat, Pache Sangat', under which even Emperor Akbar ate in Pangat."
+    },
+    {
+      pa: "7. 'ਅਨੰਦ ਸਾਹਿਬ' (40 ਪਉੜੀਆਂ) ਦੀ ਰਚਨਾ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਕੀਤੀ?",
+      en: "7. Which Guru composed 'Anand Sahib' (40 Pauris)?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ 40 ਪਉੜੀਆਂ ਵਾਲੇ 'ਅਨੰਦ ਸਾਹਿਬ' ਦੀ ਰਚਨਾ ਕੀਤੀ ਅਤੇ 907 ਸ਼ਬਦ ਉਚਾਰੇ।",
+      exp_en: "Sri Guru Amar Das Ji composed 'Anand Sahib' (40 Pauris) and 907 hymns in total."
+    },
+    {
+      pa: "8. ਕਿਹੜੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਬਚਪਨ ਵਿੱਚ ਅਨਾਥ ਹੋਣ ਕਾਰਨ ਬਾਸਰਕੇ ਵਿਖੇ ਉਬਲੇ ਛੋਲੇ (ਘੁੰਗਣੀਆਂ) ਵੇਚ ਕੇ ਗੁਜ਼ਾਰਾ ਕਰਦੇ ਸਨ?",
+      en: "8. Which Guru, orphaned in childhood, lived at Basarke selling boiled grams (Ghugnian)?",
+      opts_pa: ["ਭਾਈ ਲਹਿਣਾ ਜੀ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ)", "ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਭਾਈ ਜੇਠਾ ਜੀ (ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ)", "ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Bhai Lehna Ji (Guru Angad Dev Ji)", "Guru Amar Das Ji", "Bhai Jetha Ji (Guru Ram Das Ji)", "Guru Arjan Dev Ji"],
+      ans: 2,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ (ਭਾਈ ਜੇਠਾ ਜੀ) ਬਚਪਨ ਵਿੱਚ ਬਾਸਰਕੇ ਵਿਖੇ ਆਪਣੀ ਨਾਨੀ ਕੋਲ ਰਹਿੰਦੇ ਹੋਏ ਘੁੰਗਣੀਆਂ ਵੇਚਦੇ ਸਨ।",
+      exp_en: "Sri Guru Ram Das Ji (Bhai Jetha Ji) lived with his grandmother at Basarke and sold boiled grams."
+    },
+    {
+      pa: "9. 1577 ਈ. ਵਿੱਚ ਰਾਮਦਾਸਪੁਰ (ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਸਾਹਿਬ) ਦੀ ਨੀਂਹ ਕਿਸ ਨੇ ਰੱਖੀ?",
+      en: "9. Who laid the foundation of Ramdaspur (Sri Amritsar Sahib) in 1577 AD?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 2,
+      exp_pa: "ਚੌਥੇ ਗੁਰੂ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ 1577 ਈ. ਵਿੱਚ 52 ਕਿੱਤਿਆਂ ਦੇ ਵਪਾਰੀ ਵਸਾ ਕੇ ਰਾਮਦਾਸਪੁਰ (ਅੰਮ੍ਰਿਤਸਰ) ਦੀ ਨੀਂਹ ਰੱਖੀ।",
+      exp_en: "Fourth Guru Sri Guru Ram Das Ji founded Ramdaspur (Amritsar) in 1577 AD by settling 52 types of traders."
+    },
+    {
+      pa: "10. ਸਰੋਵਰਾਂ ਦੀ ਉਸਾਰੀ ਅਤੇ ਸਿੱਖੀ ਪ੍ਰਚਾਰ ਲਈ 'ਮਸੰਦ ਪ੍ਰਥਾ' ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਸ਼ੁਰੂ ਕੀਤੀ?",
+      en: "10. Which Guru started the 'Masand System' for tank construction and Sikh preaching?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਜੀ"],
+      opts_en: ["Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji", "Sri Guru Hargobind Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ ਦੂਰ-ਦੁਰਾਡੇ ਸੰਗਤਾਂ ਤੋਂ ਭੇਟਾ ਇਕੱਠੀ ਕਰਨ ਤੇ ਪ੍ਰਚਾਰ ਕਰਨ ਲਈ 'ਮਸੰਦ ਪ੍ਰਥਾ' ਆਰੰਭ ਕੀਤੀ।",
+      exp_en: "Sri Guru Ram Das Ji initiated the 'Masand System' to collect offerings and spread Sikhism."
+    },
+    {
+      pa: "11. ਸਿੱਖ ਵਿਆਹ ਮਰਿਆਦਾ ਲਈ '4 ਲਾਵਾਂ' ਅਤੇ ਘੋੜੀਆਂ ਦੀ ਰਚਨਾ ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਨੇ ਕੀਤੀ?",
+      en: "11. Which Guru composed the '4 Laavan' for the Sikh marriage ceremony and Ghorian?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Arjan Dev Ji"],
+      ans: 2,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੁਆਲੇ ਚਾਰ ਫੇਰਿਆਂ ਦੀ ਵਿਆਹ ਮਰਿਆਦਾ ਲਈ 4 ਲਾਵਾਂ ਰਚੀਆਂ।",
+      exp_en: "Sri Guru Ram Das Ji composed the 4 Laavan for the Sikh marriage ceremony."
+    },
+    {
+      pa: "12. ਕਿਸ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀ ਨਿਮਰਤਾ ਤੋਂ ਪ੍ਰਭਾਵਿਤ ਹੋ ਕੇ ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਨੇ ਉਦਾਸੀਆਂ ਦਾ ਵਿਰੋਧ ਸਦਾ ਲਈ ਖ਼ਤਮ ਕਰ ਦਿੱਤਾ?",
+      en: "12. Impressed by which Guru's humility did Baba Sri Chand Ji permanently end Udasi opposition?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਜੀ"],
+      opts_en: ["Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji", "Sri Guru Hargobind Ji"],
+      ans: 2,
+      exp_pa: "ਅੰਮ੍ਰਿਤਸਰ ਫੇਰੀ ਦੌਰਾਨ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਦੀ ਨਿਮਰਤਾ ਦੇਖ ਕੇ ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦਾ ਦਿਲ ਪਿਘਲ ਗਿਆ।",
+      exp_en: "During his visit to Amritsar, Baba Sri Chand Ji was deeply moved by Sri Guru Ram Das Ji's humility."
+    },
+    {
+      pa: "13. ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿੱਚ ਦਰਜ ਕਿੰਨੇ ਸ਼ਬਦਾਂ ਦੀ ਰਚਨਾ ਕੀਤੀ?",
+      en: "13. How many hymns composed by Sri Guru Angad Dev Ji are recorded in Sri Guru Granth Sahib Ji?",
+      opts_pa: ["62 ਸ਼ਬਦ", "679 ਸ਼ਬਦ", "907 ਸ਼ਬਦ", "974 ਸ਼ਬਦ"],
+      opts_en: ["62 hymns", "679 hymns", "907 hymns", "974 hymns"],
+      ans: 0,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ 62, ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ 907 ਅਤੇ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ 679 ਸ਼ਬਦ ਰਚੇ।",
+      exp_en: "Guru Angad Dev Ji composed 62, Guru Amar Das Ji 907, and Guru Ram Das Ji 679 hymns."
+    },
+    {
+      pa: "14. 1546 ਈ. ਵਿੱਚ ਬਿਆਸ ਨਦੀ ਦੇ ਕੰਢੇ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਨਗਰ ਦੀ ਨੀਂਹ ਕਿਸ ਨੇ ਰੱਖੀ ਸੀ?",
+      en: "14. Who laid the foundation of Goindwal Sahib on the banks of the Beas in 1546 AD?",
+      opts_pa: ["ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ", "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ"],
+      opts_en: ["Sri Guru Nanak Dev Ji", "Sri Guru Angad Dev Ji", "Sri Guru Amar Das Ji", "Sri Guru Ram Das Ji"],
+      ans: 1,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ 1546 ਈ. ਵਿੱਚ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਸਾਇਆ ਅਤੇ ਉਸਾਰੀ ਦੀ ਸੇਵਾ ਅਮਰਦਾਸ ਜੀ ਨੂੰ ਸੌਂਪੀ।",
+      exp_en: "Sri Guru Angad Dev Ji founded Goindwal Sahib in 1546 AD and entrusted its construction to Amar Das Ji."
+    },
+    {
+      pa: "15. ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ ਕਿਸ ਨੂੰ ਪੰਜਵਾਂ ਗੁਰੂ ਥਾਪਿਆ?",
+      en: "15. Whom did Sri Guru Ram Das Ji appoint as the Fifth Guru?",
+      opts_pa: ["ਪ੍ਰਿਥੀ ਚੰਦ", "ਮਹਾਂਦੇਵ", "ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ", "ਬਾਬਾ ਬੁੱਢਾ ਜੀ"],
+      opts_en: ["Prithi Chand", "Mahadev", "Sri Guru Arjan Dev Ji", "Baba Buddha Ji"],
+      ans: 2,
+      exp_pa: "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ ਆਪਣੇ ਸਭ ਤੋਂ ਛੋਟੇ ਪੁੱਤਰ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਨੂੰ 1581 ਈ. ਵਿੱਚ ਪੰਜਵਾਂ ਗੁਰੂ ਨਿਯੁਕਤ ਕੀਤਾ।",
+      exp_en: "Sri Guru Ram Das Ji appointed his youngest son Sri Guru Arjan Dev Ji as the fifth Guru in 1581 AD."
+    }
+  ];
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'pa' ? 'en' : 'pa';
+    document.getElementById('langToggle').innerText = currentLang === 'pa' ? 'Switch to English' : 'ਪੰਜਾਬੀ ਵਿੱਚ ਦੇਖੋ';
+    document.querySelectorAll('[data-pa]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    score = 0;
+    updateScore();
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const qTitle = document.createElement('div');
+      qTitle.className = 'q-text';
+      qTitle.innerText = currentLang === 'pa' ? q.pa : q.en;
+      card.appendChild(qTitle);
+
+      const opts = currentLang === 'pa' ? q.opts_pa : q.opts_en;
+      const exp = document.createElement('div');
+      exp.className = 'exp-box';
+      exp.innerText = (currentLang === 'pa' ? '💡 ਵਿਆਖਿਆ: ' : '💡 Explanation: ') + (currentLang === 'pa' ? q.exp_pa : q.exp_en);
+
+      opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => {
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          if (oIdx === q.ans) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+          updateScore();
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').innerText = `Score: ${score} / ${questions.length}`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
